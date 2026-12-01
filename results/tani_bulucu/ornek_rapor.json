@@ -1,0 +1,88 @@
+{
+  "goruntu": "ornek_rapor.png",
+  "genislik": 1400,
+  "yukseklik": 700,
+  "model": {
+    "dis": "dis_bulucu_final.pt",
+    "tani": "tani_bulucu_final.pt",
+    "conf_rapor": 0.3
+  },
+  "bulgular": [
+    {
+      "dis": 36,
+      "tani": "derin çürük",
+      "guven": 0.81,
+      "kutu": [
+        825.0,
+        390.0,
+        935.0,
+        610.0
+      ],
+      "dis_kutusu": [
+        820.0,
+        380.0,
+        940.0,
+        620.0
+      ],
+      "eslesme_iou": 0.8403,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 37,
+      "tani": "periapikal lezyon",
+      "guven": 0.55,
+      "kutu": [
+        950.0,
+        400.0,
+        1065.0,
+        612.0
+      ],
+      "dis_kutusu": [
+        945.0,
+        385.0,
+        1070.0,
+        615.0
+      ],
+      "eslesme_iou": 0.848,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 48,
+      "tani": "gömülü diş",
+      "guven": 0.92,
+      "kutu": [
+        295.0,
+        345.0,
+        425.0,
+        605.0
+      ],
+      "dis_kutusu": [
+        300.0,
+        350.0,
+        420.0,
+        600.0
+      ],
+      "eslesme_iou": 0.8876,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 37,
+      "tani": "çürük",
+      "guven": 0.34,
+      "kutu": [
+        1180.0,
+        300.0,
+        1210.0,
+        340.0
+      ],
+      "dis_kutusu": [
+        945.0,
+        385.0,
+        1070.0,
+        615.0
+      ],
+      "eslesme_iou": 0.0,
+      "dusuk_guven": true
+    }
+  ]
+}
