@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
 | K2 | Diş bulucu ve numaralandırma | _(ekip yazar)_ | `k2/` | K3 | ⬜ | %0 | K2-A Eğitim sarmalayıcısı + duman testi |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %20 | K4-A1 Tufts'u Drive'a kısıtlı paylaşımla koy + K4-A8 bildirimi; sonra K4-B yükleyici |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %27 | K4-B1 `src/tufts/yukle.py` (S8 yükleyici) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %6 | K6-B ortak modül (S0) + K6-A3 `requirements.txt` sürüm sabitleme |
 
@@ -75,7 +75,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | ⬜ |
 | K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | ⬜ |
 | K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
-| K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | 🟦 |
+| K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | ✅ |
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ⬜ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ⬜ |
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ⬜ |
