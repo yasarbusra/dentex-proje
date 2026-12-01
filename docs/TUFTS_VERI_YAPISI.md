@@ -171,7 +171,7 @@ Tutarsızlık: 449 numaralı görüntü uzman JSON'unda "Non-Odontogenic" (2 pol
 
 - Öğrenci etiketlerinde 6 nesnenin `polygons` alanı yok.
 - Görüntü başına kategori kümesi uzmanla **743 / 1000** görüntüde aynı. 620 görüntüyü ikisi de normal saymış.
-- Kaç öğrenci olduğu, ve her görüntüye bir mi birden fazla mı öğrencinin baktığı veride yazmıyor. Dosya yapısı görüntü başına tek bir öğrenci kaydı gösteriyor.
+- Makalenin ResearchGate sayfasında görünen alıntıya göre görüntüleri **bir uzman ve bir öğrenci** etiketlemiş (§10.4). Dosya yapısı da görüntü başına tek öğrenci kaydı gösteriyor.
 
 Sonuç: **K5-G (öğrenci–uzman tavan kıyası) yapılabilir.**
 
@@ -268,15 +268,15 @@ Bu durum `PROJECT_STATUS.md` §8'e açık soru olarak yazılmalı ve K3, K5 ve K
 | # | Madde | Sonuç |
 |---|---|---|
 | 1 | Kutu koordinat sırası | ✅ Görsel olarak doğrulandı: `[y1, x1, y2, x2]` |
-| 2 | Göz haritasının üretimi | 🟨 Kısmen. Düşük değerlerin ağırlığı ölçüldü; üretim yöntemi kaynakta yok |
-| 3 | Perikoronal ↔ gömülü diş | 🟨 Veriyle ilişki gösterildi; eşleme kararı insanda |
-| 4 | Öğrenci sayısı, sesli düşünme | ❓ Veride ve resmi sayfada yok |
+| 2 | Göz haritasının üretimi | 🟨 Tam metne erişilemedi; özet ve şekil açıklamalarında yöntem yok. Ham harita birikimli bakış yoğunluğu **varsayımıyla** kullanılıyor |
+| 3 | Perikoronal ↔ gömülü diş | 🟨 Veriyle ilişki gösterildi; eşleme ekip ve danışman kararı (§11.2) |
+| 4 | Öğrenci sayısı, sesli düşünme | ✅ Bir uzman, bir öğrenci (makalenin ResearchGate sayfasındaki alıntı) |
 | 5 | Görüntü 449 | ✅ İncelendi: JSON poligonu geçerli, maske dosyası hatalı |
 | 6 | Drive kaynak klasörü | ❓ Buradan erişilemez |
 | 7 | Erişim şartları | ❓ Resmi sayfada yok |
 | 8 | Düzey başlıklarının anlamı | ✅ Resmi sayfadaki beş düzeyle doğrulandı |
 
-**İnsan kontrolü gerekenler** §10.9'da listelendi.
+**İnsan kontrolü gerekenler** §10.9'da listelendi. Açık kalan yalnızca 6 ve 7 numaralı maddeler.
 
 ---
 
@@ -298,15 +298,17 @@ Bütün çizimler ve görsel kontroller **depo dışında**, K4'ün bilgisayarı
   - 181: 30 ve 31 numaralı dişlerin kökleri arasında.
 - **Kusur:** 797'de 4, 10, 15, 21, 22 ve 23 numaralı dişlerin kutuları 1–4 piksel büyüklüğünde. Dişler diş maskesinde görünüyor ama kutuları bozuk. Veri genelinde 117 kutu, 99 görüntü (§5).
 
-### 10.2 Göz haritasının üretimi — 🟨 kısmen
-**Veride ve resmi sayfada olmayanlar:** göz izleme cihazı, kaç uzmanın baktığı, Gauss genişliği, bakış süresi ağırlığı, "gray" ile "quantized" sürümlerin tanımı. Resmi sayfa yalnızca verinin "göz izleme ve sesli düşünme protokolü" içerdiğini söylüyor.
+### 10.2 Göz haritasının üretimi — 🟨 varsayımla ilerleniyor
+**Makalenin tam metnine erişilemedi; özet ve şekil açıklamalarında üretim yöntemi verilmiyor.** Gauss genişliği, bakış süresi ağırlığı ve "gray" ile "quantized" sürümlerin tanımı ne veride, ne resmi sayfada, ne de erişilebilen özet ve şekil açıklamalarında var.
+
+**Varsayım:** Ham gri harita (`gaze_map/gray/`), uzmanın o röntgen üzerindeki **birikimli bakış yoğunluğu** olarak kabul edilir. Bu doğrulanmış bir bilgi değil, bir varsayımdır. Tam metne erişilirse kontrol edilmelidir. Toplamı 1 yapılarak olasılık dağılımı gibi kullanılır. Haritada zaman bilgisi olmadığı için bakış sırası hakkında yorum yapılmaz. Bu varsayım raporun yöntem ve sınırlılık bölümlerinde açıkça yazılmalı.
 
 **Ölçülenler** (her 20. görüntüden biri, 50 uzman gri haritası):
 - 1–4 değerli piksellerin ortanca **%61'i**, 20 ve üstü değerli bölgelerden 40 pikselden daha uzakta. Yani bu düşük değerlerin çoğu bakış lekelerinin kuyruğu değil, büyük olasılıkla JPEG gürültüsü ya da zemin.
 - Bu düşük değerler, toplamı 1 yapılmış haritada **ortanca %1,25, en fazla %6,1** ağırlık taşıyor. Göz oranı sonucunu ancak küçük ölçüde etkilerler.
 - En yoğun noktadan geçen yatay çizgide yarı yükseklik genişliği ortanca **147 piksel** (aralık 123–372). Tek bir Gauss varsayımıyla bu yaklaşık 60 piksellik bir standart sapmaya karşılık gelir. Komşu lekeler birleştiği için bu yalnızca kaba bir tahmindir.
 
-**Öneri (K5 ile kararlaştırılacak):** Ana analiz ham haritayla yapılsın. Duyarlılık analizi olarak 5'in altındaki değerler sıfırlanıp sonuç tekrarlansın. Merkez haritasındaki Gauss genişliği gibi ayarlar bu ölçüme göre seçilmemeli, önceden sabitlenmeli.
+**Öneri:** Ana analiz ham haritayla yapılsın. 5'in altındaki değerleri sıfırlamanın sonucu değiştirmediği ölçüldü (sıra korelasyonu 0,9998; bkz. §11.4), bu yüzden ayrı bir kırpma kararı gerekmiyor. Merkez haritasındaki Gauss genişliği gibi ayarlar bu ölçüme göre seçilmemeli, önceden sabitlenmeli.
 
 ### 10.3 Perikoronal ↔ gömülü diş — 🟨 veri kanıtı var, karar insanda
 Uzman etiketlerinde perikoronal lezyon içeren 46 görüntü üzerinde:
@@ -318,10 +320,10 @@ Uzman etiketlerinde perikoronal lezyon içeren 46 görüntü üzerinde:
 - (a) Tufts'ta **lezyonsuz gömülü dişler hiç etiketlenmemiş**. Bu yüzden "gömülü diş" için duyarlılık Tufts'ta ölçülemez.
 - (b) Etiketlenen şey lezyondur, diş değil. "Değiyor" kuralıyla, modelin gömülü diş kutusu perikoronal maskeye değerse doğru sayılabilir. Ama bu, "gömülü diş" değil, "**lezyonlu** gömülü diş" duyarlılığı olur.
 
-### 10.4 Öğrenci sayısı ve sesli düşünme — ❓ belirlenemedi
-- Veride kişi bilgisi alanı yok. Görüntü başına tek öğrenci kaydı var.
-- Resmi sayfada uzman ve öğrenci sayısı yazmıyor.
-- Öğrenci açıklamaları konuşmadan yazıya geçirilmiş gibi duruyor (tekrarlanan kelimeler, "görüntü numarası …" kalıbı). Uzman açıklamaları kısa rapor üslubunda. Hangisinin sesli düşünme dökümü olduğu belgelenmemiş.
+### 10.4 Öğrenci sayısı ve sesli düşünme — ✅ öğrenci sayısı netleşti
+- **Makalenin ResearchGate sayfasında görünen alıntıya göre görüntüleri bir uzman ve bir öğrenci etiketlemiş.** Öğrenci sayısı **bir**. Bu, verideki yapıyla da uyumlu: görüntü başına tek uzman ve tek öğrenci kaydı var. Resmi sayfa bu sayıyı vermiyor. Kaynak: https://www.researchgate.net/publication/355050877 (tam metin okunmadı).
+- Sonuç: K5-G'deki öğrenci–uzman kıyası **tek bir öğrenciye** dayanır. Bu, öğrenci grubunu temsil eden bir "tavan" değil, tek bir gözlemcinin uzmanla uyumudur; raporda sınırlılık olarak yazılmalı.
+- Sesli düşünme: Öğrenci açıklamaları konuşmadan yazıya geçirilmiş gibi duruyor (tekrarlanan kelimeler, "görüntü numarası …" kalıbı). Uzman açıklamaları kısa rapor üslubunda. Açıklamalar `Description` alanında düz metin olarak kullanılabilir (§8). Projede yalnızca K1'in hata panellerinde nitel bilgi olarak kullanılıyor, bu yüzden açık bir soru oluşturmuyor.
 
 ### 10.5 Görüntü 449 — ✅ incelendi
 - JSON'daki 2 uzman poligonu 80 ve 79 noktalı, düzgün kapalı şekiller. Biri x 215–280, y 175–260; öteki x 1328–1396, y 184–270 aralığında.
@@ -340,15 +342,136 @@ Resmi sayfa (tdd.ece.tufts.edu) lisans, yeniden dağıtım ya da yayında görse
 Resmi sayfadaki beş düzey (anatomik konum, çevre özellikleri, radyoyoğunluk, çevre yapılara etkisi, anormallik kategorisi), verideki `title` + Level one…four alanlarıyla birebir örtüşüyor (§6).
 
 ### 10.9 İnsan kontrolü gerekiyor
-Aşağıdakiler veriden ya da görselden benim karar veremeyeceğim maddeler:
+Makalenin (Panetta ve arkadaşları, IEEE Journal of Biomedical and Health Informatics 26(4), 2022) tam metnine erişilemedi. Öğrenci sayısı ResearchGate sayfasındaki alıntıdan alındı; göz haritası için bir varsayımla ilerleniyor. **İnsan kontrolü gereken açık iki madde** var:
 
-1. **Perikoronal → gömülü diş eşlemesi** (§10.3). Klinik ve yöntemsel karar: danışman ya da diş hekimi görüşü ve K3 ile K5'in onayı gerekiyor. Seçenekler:
-   - (a) Eşlenmez; gömülü diş dış testten çıkarılır.
-   - (b) "Lezyonlu gömülü diş" olarak sınırlı biçimde eşlenir ve raporda bu sınır açıkça yazılır.
-2. **Göz haritasının üretim yöntemi** (§10.2): Makalenin tam metninden (IEEE Journal of Biomedical and Health Informatics 26(4), 2022) kontrol edilmeli. Düşük değerleri kırpma kararı K5 ile verilmeli.
-3. **Öğrenci sayısı ve sesli düşünme kaynağı** (§10.4): Makalenin tam metninden kontrol edilmeli.
-4. **Drive kaynak klasörü** (§10.6): Veriyi paylaşan kişi Drive'da ek dosya ya da parça olup olmadığına bakmalı.
-5. **Erişim sözleşmesi** (§10.7): Sunumda ve raporda Tufts görseli gösterilip gösterilemeyeceği sözleşme metninden ya da veri sahiplerinden teyit edilmeli (`PROJECT_STATUS.md` §8 madde 8).
-6. **Bozuk diş kutuları** (§5): 117 nokta büyüklüğündeki kutunun poligondan yeniden hesaplanması mı yoksa atılması mı gerektiği. Diş poligonları (`teeth_polygon.json`) bu dişler için örnek olarak gözle kontrol edilmeli.
+1. **Drive kaynak klasörü** (§10.6): Veriyi paylaşan kişi, Drive'daki asıl klasörde bu zip'e girmemiş ek dosya (lisans, README) ya da ikinci bir parça (`-1-002` …) olup olmadığına bakmalı.
+2. **Erişim sözleşmesi** (§10.7): Sunumda ve raporda Tufts görseli (röntgen, maske, göz haritası) gösterilip gösterilemeyeceği, sözleşme metninden ya da veri sahiplerinden teyit edilmeli (`PROJECT_STATUS.md` §8 madde 8). Teyit gelene kadar karar D-17 geçerli: Tufts görseli yalnızca Drive'da, kısıtlı paylaşımda kalır.
+
+İlk listedeki öteki maddelerin durumu:
+
+| Madde | Durum |
+|---|---|
+| Göz haritasının üretim yöntemi | 🟨 Varsayımla ilerleniyor. Tam metne erişilemedi; özet ve şekil açıklamalarında yöntem verilmiyor. Ham gri harita **birikimli bakış yoğunluğu** olarak varsayıldı (§10.2). Analiz bu varsayımla yürür; tam metne erişilirse kontrol edilir |
+| Öğrenci sayısı | ✅ Kapandı. Makalenin ResearchGate sayfasındaki alıntıya göre görüntüleri **bir uzman ve bir öğrenci** etiketlemiş (§10.4) |
+| Perikoronal ↔ gömülü diş | Veri kontrolü bitti. Kalan iş bir **ekip ve danışman kararı**, insan kontrolü değil (§11.2) |
+| Bozuk diş kutuları | Yöntem belirlendi: poligondan yeniden hesaplanacak, poligon da bozuksa diş atılıp sayısı raporlanacak (§11.8) |
 
 Kaynak: The Tufts Dental Database, resmi sayfa — https://tdd.ece.tufts.edu/ (2026-12-01'de okundu).
+
+---
+
+## 11. Önerilen yöntemler (2026-12-01)
+
+Bu bölümdeki her öneri Tufts verisi üzerinde ölçülerek sınandı. Ölçümler depo dışında, zip açılmadan yapıldı; betikler depoya kaydedilmedi. Her maddenin başında, maddenin kimi ilgilendirdiği ve kararın kimde olduğu yazıyor. Bunlar **öneridir**: karar, belirtilen kişinin ya da ekibin.
+
+Ortak tanımlar:
+- **Göz oranı:** `src/analysis/goz_orani.py` ile aynı tanım. Kutu içindeki göz yoğunluğu, kutunun alan payına bölünür.
+- **Sağlam diş kutuları:** Yalnızca kalıcı dişler ve bozuk olmayan kutular kullanıldı (yükseklik ≥ 30, genişlik ≥ 15 piksel; bkz. §5).
+
+### 11.1 [K6, herkes · karar: K6 ve ekip] Çürük etiketi olmadan dış test
+**Sorun:** Tufts'ta çürük ve derin çürük etiketi yok (§6).
+
+**Denenen ve işe yaramayan yol: açıklama metinlerinden etiket çıkarmak.**
+
+| Aranan ifade | Uzman açıklaması (1000'de) | Öğrenci açıklaması (1000'de) |
+|---|---|---|
+| Çürük ("caries", "carious", "decay") | 6 | 9 |
+| Derin çürük ("deep/extensive caries", "pulp exposure") | 2 | 7 |
+| Gömülü ("impacted") | 25 | 18 |
+| Sürmemiş ("unerupted") | 10 | 0 |
+
+Normal etiketli 660 uzman görüntüsünün **hiçbirinde** çürük ya da gömülü diş geçmiyor. Yani açıklamalar yalnızca işaretlenen lezyonu anlatıyor, bütün dişleri taramıyor. Bu metinlerden diş bazında güvenilir bir etiket üretilemez.
+
+**Öneri:**
+- Dış testin **ana ölçütü periapikal lezyon duyarlılığı** olsun: 210 görüntüde 217 periapikal nesne; bunlardan 200 görüntüde lezyon en az bir diş kutusuna değiyor.
+- Modelin Tufts'ta koyduğu çürük ve derin çürük tanıları **yanlış alarm sayılmasın**. Yalnızca sayıları "karşılaştırılacak etiket yok" notuyla ayrı bir satırda raporlansın.
+- Raporda sınırlılık olarak şu yazılsın: "Başka hastanede çalışıyor mu?" sorusu Tufts'ta yalnızca periapikal lezyon için cevaplanabildi.
+- K6'dan istenen: bu kapsam daralmasının `PROJECT_STATUS.md` §8'e açık soru olarak yazılması.
+
+### 11.2 [K6, K3, K5 · karar: ekip ve danışman] Perikoronal lezyon ↔ gömülü diş
+**Kanıt (§10.3):**
+- Perikoronal görüntülerin %50'sinin açıklamasında gömülü ya da sürmemiş diş geçiyor; öteki görüntülerde bu oran %1,4.
+- Lezyonların 24/46'sı bir üçüncü büyük azı dişinde.
+- Ama lezyonsuz gömülü dişler etiketlenmemiş, perikoronal örnek sayısı da yalnızca 46 görüntü.
+
+**Öneri:**
+- Ana dış teste **alınmasın**.
+- İstenirse "lezyonlu gömülü diş" adıyla, ana hipotezden ayrı bir **keşif analizi** olarak raporlansın.
+- Danışmana sorulacak tek soru: "Perikoronal lezyon etiketini gömülü diş tespitinin kanıtı olarak kullanabilir miyiz?"
+
+### 11.3 [K6 bilgi için, K4 uygular · karar gerekmiyor] Evrensel numaradan FDI'ye çeviri
+**Öneri:** Çeviri `src/tufts/` altında, K4'ün dosyasında yapılsın. Ortak modüldeki `kadran_dis_to_fdi()` fonksiyonu çağrılsın, numara mantığı yeniden yazılmasın.
+- Ortak sözleşme (S0) değişmez. Tüketiciler FDI numarasını zaten S8'deki `dis_maskeleri()` çıktısının `fdi` alanından alır.
+
+Kural (u = Evrensel numara):
+
+| Evrensel | Kadran | Diş | Örnek |
+|---|---|---|---|
+| 1–8 | 1 | 9 − u | 1 → 18, 8 → 11 |
+| 9–16 | 2 | u − 8 | 9 → 21, 16 → 28 |
+| 17–24 | 3 | 25 − u | 17 → 38, 24 → 31 |
+| 25–32 | 4 | u − 24 | 25 → 41, 32 → 48 |
+
+- Süt dişleri (A–T) için `fdi = None`.
+- 32 değerin hepsi için birim testi yazılacak; görüntüdeki konumla uyumu §10.1'de gösterildi.
+
+### 11.4 [K5 · karar: K5] Göz haritasındaki düşük değerler
+**Ölçüm:** 200 periapikal görüntüde, lezyona değen 603 diş ve rastgele seçilen 415 sağlam diş için göz oranı iki şekilde hesaplandı: ham haritayla ve 5'in altındaki değerler sıfırlanmış haritayla.
+
+| | Ham harita | Sıfırlanmış harita |
+|---|---|---|
+| Lezyona değen diş, ortanca oran | 7,84 | 7,99 |
+| Sağlam diş, ortanca oran | 1,31 | 1,34 |
+
+İki yöntemin sıra korelasyonu **0,9998**.
+
+**Öneri:** Ham harita kullanılsın, kırpma yapılmasın. Raporda "düşük değerleri sıfırlamak sonucu değiştirmedi (sıra korelasyonu 0,9998)" cümlesi yeterli.
+
+### 11.5 [K5 · karar: K5] Bakış noktası olmadan harita ölçütleri
+**Öneri:**
+- K5-E3'teki iki bakış noktası ölçütü (normalize edilmiş tarama yolu skoru ve Judd'un eğri altındaki alan ölçütü) **⏭️** olarak işaretlensin. Veride bakış noktası yok (§3). Haritadan sahte nokta üretmek yöntem olarak savunulamaz.
+- Plandaki korelasyon, benzerlik ve Kullback–Leibler ayrışması sürekli yoğunluk haritaları için uygun ölçütlerdir; yeterlidir.
+- Hız için haritalar ortak bir küçük boyutta karşılaştırılabilir (ör. 4'te 1: yaklaşık 404 × 210). Seçilen boyut raporda yazılmalı.
+
+### 11.6 [K5 · karar: K5] Grup provası ve istatistik yöntemi
+K5-C2'deki provanın (anormal diş ile sağlam diş karşılaştırması) Tufts maskeleriyle yapılmış bir ön denemesi:
+- **Gruplar:** Her periapikal görüntüde lezyonun en çok örtüştüğü diş, ve aynı görüntüden seed 42 ile seçilen en fazla 2 sağlam diş (ortancası alındı).
+- **Görüntü düzeyinde fark** (lezyonlu diş eksi sağlam diş): ortanca **7,98**, n = 200 görüntü.
+  - Görüntülerin %94'ünde fark pozitif.
+  - Wilcoxon işaretli sıra testi (tek yönlü) p = 3,3 × 10⁻³³.
+  - Görüntüleri yeniden örnekleyen bootstrap ile (1000 tekrar, seed 42) %95 güven aralığı **[7,15; 8,77]**.
+- **Yorum:** Hizalama ve göz oranı tanımı doğru çalışıyor; prova beklenen yönde ve güçlü sonuç veriyor.
+
+**Öneri:**
+- Ana test **görüntü düzeyinde** yapılsın: görüntü başına fark, Wilcoxon testi ve görüntüleri yeniden örnekleyen bootstrap güven aralığı (karar D-14).
+- Dişleri bağımsız sayan Mann–Whitney testi yalnızca ek bilgi olarak verilsin; aynı röntgendeki dişler bağımsız olmadığı için p değerini yapay olarak küçültür.
+
+### 11.7 [K5 ve K4 · karar: K4 kuralı, K5 analiz] "Değiyor" kuralının gevşekliği
+**Ölçüm** (200 periapikal görüntü, sağlam diş kutularıyla):
+
+| Lezyon maskesinin değdiği diş kutusu sayısı | Görüntü |
+|---|---|
+| 1 | 53 |
+| 2 | 58 |
+| 3 | 29 |
+| 4 veya daha fazla | 60 |
+| 0 (dişsiz bölge) | 8 |
+
+Lezyon alanının en çok örtüşen dişe düşen payı ortanca %66. Lezyonların %26'sında bu pay yarının altında.
+
+**Sonuç:** "Değiyor" kuralıyla, model lezyonun **komşu dişine** tanı koysa da doğru sayılabilir. Panoramikte diş kutuları birbirine bindiği için bu kaçınılmaz.
+
+**Öneri:**
+- **Duyarlılık (ana ölçüt):** Karar D-09'daki "değiyor" kuralı aynen kalsın. Duyarlılık lezyonun yakalanıp yakalanmadığını ölçer; buna herhangi bir kutu yeter.
+- **İkincil ölçüt (K4):** "Lezyonun en çok örtüştüğü dişe tanı konduysa doğru" kuralıyla ikinci bir duyarlılık raporlansın.
+- **Diş bazlı göz analizi (K5):** "Doğru" grubuna yalnızca lezyonun en çok örtüştüğü diş alınsın. Yoksa aynı lezyon 2–4 dişte sayılır ve gruplar şişer.
+- **Sözleşme önerisi (K4 → K5):** S9 `eslesme.csv` dosyasına isteğe bağlı bir `en_cok_ortusen` (doğru/yanlış) sütunu eklenebilir. Bu bir arayüz değişikliği olduğu için K5'in ve K6'nın onayı olmadan yapılmayacak.
+
+### 11.8 [K1, K5 · K4 uygular] Anormallik maskelerinin kaynağı
+**Öneri:** S8'deki `anormallik_maskeleri()` maskeyi maske görüntüsünden değil, **JSON poligonlarından** üretsin.
+- Görüntü 449'da maske dosyası boş, poligon ise geçerli (§10.5). Poligonla maskenin örtüştüğü öteki görüntülerde kesişim/birleşim oranı ortanca 1,0 (§6); yani poligona geçmekle bir şey kaybedilmiyor.
+- Diş başına maske de aynı şekilde `teeth_polygon.json` dosyasından üretilecek. Nokta büyüklüğündeki 117 diş kutusu poligondan yeniden hesaplanacak; poligon da bozuksa diş atılacak ve sayısı raporlanacak.
+- K1'in hata panelleri ve K5'in analizi düzeltilmiş maskeyi S8 üzerinden otomatik alır. Tufts görselleri depoya girmez, Drive'da kısıtlı paylaşımda kalır.
+
+### 11.9 [K5 · bilgi] Öğrenci verisi
+Öğrenci maskesi, gri göz haritası ve açıklaması 1000 görüntünün hepsinde var (§7). **K5-G (öğrenci–uzman tavan kıyası) yapılabilir.** Makalenin ResearchGate sayfasındaki alıntıya göre öğrenci sayısı **bir** (§10.4). Kıyas tek bir öğrencinin uzmanla uyumunu ölçer, öğrenci grubunu temsil etmez; bu durum raporda sınırlılık olarak yazılmalı.

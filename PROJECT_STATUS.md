@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
 | K2 | Diş bulucu ve numaralandırma | _(ekip yazar)_ | `k2/` | K3 | ⬜ | %0 | K2-A Eğitim sarmalayıcısı + duman testi |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | ⬜ | %0 | K4-A Tufts klasör yapısı |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %20 | K4-A1 Tufts'u Drive'a kısıtlı paylaşımla koy + K4-A8 bildirimi; sonra K4-B yükleyici |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %6 | K6-B ortak modül (S0) + K6-A3 `requirements.txt` sürüm sabitleme |
 
@@ -75,7 +75,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | ⬜ |
 | K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | ⬜ |
 | K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
-| K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | ⬜ |
+| K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | 🟦 |
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ⬜ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ⬜ |
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ⬜ |
@@ -237,11 +237,11 @@ Lisans: CC BY-NC-SA 4.0, atıf zorunlu. Boyut ≈ 11.8 GB.
 
 | Bilinmeyen (K4-A doldurur) | Durum |
 |---|---|
-| Göz haritası formatı (görüntü mü, fiksasyon listesi mi), çözünürlüğü | ❓ |
-| Öğrenci etiketleri / göz kayıtları var mı | ❓ |
-| Diş maskelerinde FDI numarası var mı | ❓ |
-| Anormallik kategorileri listesi ve DENTEX eşlemesi | ❓ |
-| Sesli düşünme metinlerinin formatı | ❓ |
+| Göz haritası formatı (görüntü mü, fiksasyon listesi mi), çözünürlüğü | ✅ Hazır gri ısı haritası (JPEG); bakış noktası ve zaman bilgisi **yok**. 1000/1000 harita röntgenle aynı boyutta (1615 × 840), ölçekleme gerekmiyor. Üretim yöntemi belgelenmemiş → `docs/TUFTS_VERI_YAPISI.md` §3, §4, §10.2 (K4, 2026-12-01) |
+| Öğrenci etiketleri / göz kayıtları var mı | ✅ Var: öğrenci maskesi, gri göz haritası ve açıklaması (1000'er). K5-G açılır. Öğrenci sayısı belgelenmemiş → §7, §10.4 |
+| Diş maskelerinde FDI numarası var mı | ✅ Numara var, ama **Evrensel sistemde** (1–32, süt dişleri A–T), JSON'da; **FDI çevirisi gerekiyor**. Diş kutusu sırası `[y1, x1, y2, x2]` → §5, §10.1 |
+| Anormallik kategorileri listesi ve DENTEX eşlemesi | 🟨 Liste ✅: konuma göre Periapical 217 · Non-Odontogenic 105 · Pericoronal 48 · Inter-Radicular 4 nesne, normal 660 görüntü. **Çürük ve derin çürük kategorisi yok.** Eşleme K4-C'de: periapikal doğrudan; perikoronal ↔ gömülü diş ekip/danışman kararı bekliyor → §6, §10.3 |
+| Sesli düşünme metinlerinin formatı | ✅ Ayrı dosya yok; `expert.json` ve `student.json` içindeki `Description` alanı (düz metin), `External ID` ile eşleşir → §8 |
 
 **Modeller:** Diş bulucu `dis_bulucu_final.pt` (K2) · Tanı bulucu `tani_bulucu_final.pt` (K3) · Dikkat: EigenCAM (tüm görüntü), Grad-CAM (ops., 30–50 tespit) (EigenCAM: K1, Tufts haritaları ve Grad-CAM: K2).
 
