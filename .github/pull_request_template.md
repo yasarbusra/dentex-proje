@@ -12,5 +12,5 @@
 ```
 ```
 
-## Gözden geçiren eş
-<!-- K1→K2, K2→K3, K3→K4, K4→K5, K5→K6, K6→K1 -->
+## Haber verilecek kişi (yalnızca arayüz değiştiyse)
+<!-- Onay gerekmez; testler temizse kendin merge et. İnceleme eşleri: K1→K2, K2→K3, K3→K4, K4→K5, K5→K6, K6→K1 -->

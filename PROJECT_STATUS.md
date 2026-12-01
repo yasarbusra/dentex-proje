@@ -9,13 +9,13 @@
 |---|---|---|
 | ⬜ | Başlamadı | — |
 | 🟦 | Devam ediyor | görev sahibi |
-| 🟨 | Bitti, doğrulama bekliyor (kanıt plan dosyasında) | görev sahibi |
-| ✅ | Doğrulandı (gözden geçiren kontrol etti) | gözden geçiren eş |
+| 🟨 | Kod/çıktı hazır, test veya kanıt eksik | görev sahibi |
+| ✅ | Bitti: testler geçti, kanıtlar plan dosyasında | görev sahibi |
 | ⛔ | Engelli (§7'ye kayıt açılır) | görev sahibi |
 | ⏭️ | Ertelendi / kapsam dışı (ekip kararıyla) | K6, toplantı kararıyla |
 
-**Akış:** kişi kendi `plans/K<n>.md` dosyasında adımları `[x]` + kanıt ile işaretler → paket bitince buradaki satırı 🟨 yapar → gözden geçiren eş çıktıyı ve testi kontrol edip ✅ yapar.
-Bir kişinin işini **başka biri** 🟨/✅ yapamaz (✅ yalnızca gözden geçiren eş). Tüketen kişi, girdiyi kendi planında "girdi doğrulandı" olarak işaretler.
+**Akış:** kişi kendi `plans/K<n>.md` dosyasında adımları `[x]` + kanıt ile işaretler → testler geçince ve kanıtlar yazılınca buradaki satırı ✅ yapar. Merge için onay gerekmez.
+Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi kendi planında "girdi doğrulandı" olarak işaretler.
 
 ## 1. Proje özeti
 
@@ -31,7 +31,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz (✅ yalnızca gözden geç
 
 ## 2. Ekip ve görev paketleri
 
-| Kişi | Rol | İsim | Branch öneki | Gözden geçiren | Genel durum | İlerleme | Sıradaki iş |
+| Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
 | K2 | Diş bulucu ve numaralandırma | _(ekip yazar)_ | `k2/` | K3 | ⬜ | %0 | K2-A Eğitim sarmalayıcısı + duman testi |
@@ -189,6 +189,7 @@ flowchart LR
 | D-12 | Deney kaydı kişi başına ayrı CSV, K6 birleştirir | Tek CSV'ye 6 kişi yazınca merge çakışması olur | Bu plan, 2026-12-01 |
 | D-13 | Sızıntı kontrolüne MD5'e ek olarak algısal hash (pHash) | MD5 yeniden kaydedilmiş/yeniden boyutlanmış kopyaları yakalamaz | Bu plan, 2026-12-01 |
 | D-14 | İstatistikte bootstrap ve testler **görüntü düzeyinde** kümelenmeyi hesaba katar (bkz. K5 planı) | Aynı röntgendeki dişler bağımsız değil | Bu plan, 2026-12-01 |
+| D-15 | Merge için onay gerekmez; herkes kendi PR'ını testler geçince merge eder, ✅'yi kendisi koyar. Arayüz değişikliğinde kullanan kişiye haber verilir. | Ekip hızı; esneklik isteği | Ekip kararı, 2026-12-01 |
 
 ## 6. Veri seti ve model bilgileri
 
