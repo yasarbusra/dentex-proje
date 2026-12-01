@@ -1,0 +1,14 @@
+# Tanı bulucu (4 sınıf, TANI_ADLARI sırası). dis_bulucu.yaml ile aynı ayarlar; farklı olan yalnız veri yaml'ı (K3-B1).
+# Hafta 1 eğitimi (tani_v8s_1024) bu ayarlarla yapıldı: val mAP50 0.563, en iyi dönem 35, dönem 55'te erken durdu.
+model: yolov8s.pt
+epochs: 100
+patience: 20
+imgsz: 1024
+batch: 8
+seed: 42
+deterministic: true
+fliplr: 0.0       # ZORUNLU
+degrees: 5
+mosaic: 1.0
+workers: 2
+save_period: -1

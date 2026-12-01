@@ -1,0 +1,13 @@
+# Diş bulucu (32 FDI sınıfı). Hafta 1 eğitimi (dis_v8s_1024) bu ayarlarla yapıldı: val mAP50 0.940.
+model: yolov8s.pt
+epochs: 100
+patience: 20
+imgsz: 1024
+batch: 8          # T4'te 1024 px için sınır; bellek hatası olursa 4
+seed: 42
+deterministic: true
+fliplr: 0.0       # ZORUNLU: yatay çevirme FDI etiketini bozar (36 görüntüde 46'nın yerine geçer, etiket 36 kalır)
+degrees: 5
+mosaic: 1.0       # deney: 0.0 ile kıyaslanacak (K2-F)
+workers: 2
+save_period: -1   # last.pt zaten her dönem Drive'a yazılır (resume için yeter). 1 olursa her dönem ayrı 22 MB dosya: 100 dönemde ~2 GB

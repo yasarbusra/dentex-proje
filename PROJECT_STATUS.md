@@ -196,14 +196,14 @@ flowchart LR
 
 | Alt set | Görüntü (belgeye göre) | Ölçülen (K1 doldurur) |
 |---|---|---|
-| Kadran etiketli | 693 | _ölçülecek_ |
-| Diş numarası etiketli | 634 | _ölçülecek_ |
-| Tam etiketli (kadran+numara+tanı) | 1005 (705/50/250) | _ölçülecek_ |
-| Etiketsiz | 1571 | _ölçülecek_ |
-| Sınıf başına kutu sayısı (4 tanı) | **belgede yok** | _K1-D_ |
-| JSON alan adları (`category_id_1/2/3`?) | "gibi" — doğrulanmadı | _K1-A_ |
-| 634 ↔ 250 test çakışması | bilinmiyor | _K1-D_ |
-| Görüntü çözünürlükleri | "2500–3000 px geniş" | _K1-D_ |
+| Kadran etiketli | 693 | indirilmedi (kullanılmıyor) |
+| Diş numarası etiketli | 634 | 634 (571 train / 63 val) |
+| Tam etiketli (kadran+numara+tanı) | 1005 (705/50/250) | 705 / 50 / 250 → sızıntı sonrası test **164**. Val zip'inde ek `val_0-checkpoint.png` = `val_0.png` kopyası, atlandı |
+| Etiketsiz | 1571 | indirilmedi |
+| Sınıf başına kutu sayısı (4 tanı) | **belgede yok** | train: çürük 2189, derin çürük 578, periapikal lezyon 158, gömülü diş 604 (en büyük/en küçük 13.9) → `results/veri/sinif_dagilimi.csv` |
+| JSON alan adları (`category_id_1/2/3`?) | "gibi" — doğrulanmadı | `category_id_1/2/3` doğru, **0 tabanlı**. Test etiketleri farklı şemada (LabelMe, 8 sınıf, **derin çürük yok**) |
+| 634 ↔ 250 test çakışması | bilinmiyor | **85 MD5 aynı** (+1 tanı eğitimiyle) → 86 testten çıkarıldı; val'in 18'i enum'da → `results/veri/sizinti_notu.md` |
+| Görüntü çözünürlükleri | "2500–3000 px geniş" | genişlik 1976–3139 px (1553 görüntü) → `results/veri/goruntu_boyutlari.csv` |
 
 Lisans: CC BY-NC-SA 4.0, atıf zorunlu. Boyut ≈ 11.8 GB.
 
