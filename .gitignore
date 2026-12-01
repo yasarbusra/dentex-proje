@@ -1,0 +1,27 @@
+# Veri ve ağırlıklar Drive'da durur
+data/
+weights/
+outputs/
+runs/
+*.pt
+*.pth
+*.onnx
+*.npy
+*.zip
+
+# Tufts verisi hiçbir koşulda depoya girmez (lisans)
+**/tufts_veri/
+**/Tufts/
+*tufts*.png
+*tufts*.jpg
+
+# Kişisel kimlik dosyası (proje-yoneticisi Skill'i)
+.claude/kimlik.local
+.claude/settings.local.json
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/

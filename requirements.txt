@@ -1,0 +1,17 @@
+# İLK SÜRÜM — sürümler henüz sabitlenmedi.
+# K6 (K6-A3): Colab'da kurup `pip freeze` çıktısındaki tam sürümleri buraya yazacak (ör. ultralytics==X.Y.Z).
+# torch Colab'ın kendi sürümüyle kullanılır (CUDA uyumu); sürümü README'ye not edilir.
+ultralytics
+huggingface_hub
+pycocotools
+opencv-python
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+pyyaml
+imagehash
+Pillow
+grad-cam
+pytest
