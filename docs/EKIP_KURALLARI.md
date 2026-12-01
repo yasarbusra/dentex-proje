@@ -8,8 +8,8 @@
 2. **Herkes kendi branch'inde çalışır.** Branch adı `k<n>/<kisa-is-adi>` (ör. `k2/son-islem-kurallari`). `main`'e doğrudan push yok.
 3. **Başkasının dosyasında değişiklik gerekiyorsa:** değişikliği kendin yapma. GitHub'da **issue** aç (şablon §4), dosya sahibini etiketle. Sahip değişikliği kendi branch'inde yapar.
 4. **Arayüzler sabittir.** Fonksiyon adları, JSON alanları, CSV sütunları `docs/ARAYUZLER.md`'de tanımlıdır. Değiştirmek için üreten + tüketen + K6 onayı.
-5. **Birleştirme (merge) kontrollüdür:** Pull request açılır → gözden geçiren (§3) onaylar → testler geçer → sahibi merge eder. Merge yöntemi: "Squash and merge".
-6. **Her görev test edilerek biter.** Plan dosyasında checkbox `[x]` yapılırken yanına **kanıt** (dosya yolu, test çıktısı, commit) yazılır. Kanıtsız `[x]` geçersizdir.
+5. **Herkes kendi PR'ını kendisi merge eder; onay gerekmez.** Akış: branch → PR aç → kendi testlerin ve `sahiplik.py --degisenler` temiz → **Squash and merge**. PR yine de açılır: geçmiş okunur kalır ve ekip ne değiştiğini görür.
+6. **Her görev test edilerek biter (merge'den önce).** Plan dosyasında checkbox `[x]` yapılırken yanına **kanıt** (dosya yolu, test çıktısı, commit) yazılır. Kanıtsız `[x]` geçersizdir.
 7. **Başkasının işi "tamamlandı" yazılmaz.** Bir kişinin çıktısını kullanan kişi, kendi planında yalnızca "girdi geldi ve doğruladım" diye işaretler; üretenin planına dokunmaz.
 8. **Veri ve ağırlıklar GitHub'a konmaz.** Drive'da durur. Tufts dosyaları hiçbir koşulda depoya, rapor eklerine veya açık klasörlere konmaz.
 9. **Test seti disiplini:** DENTEX 250'lik test setine yalnızca K6, 16 Aralık'taki nihai koşuda, bir kez bakar.
@@ -119,11 +119,11 @@
 
 **Okuma serbesttir:** Herkes her dosyayı okuyabilir ve kendi koduna `import` edebilir. Kural yalnızca **yazma** içindir.
 
-## 3. Gözden geçirme eşleri
+## 3. İnceleme eşleri (isteğe bağlı)
 
-Her kişiyi, onun çıktısını **kullanan** biri gözden geçirir (arayüz hataları en erken böyle yakalanır):
+Onay zorunlu değildir. Aşağıdaki eşler, bir göz daha istendiğinde ya da PR **başkasının kullandığı bir arayüzü** (S0–S12) etkilediğinde haber verilecek kişilerdir — çünkü çıktını kullanan onlardır:
 
-| Yazan | Gözden geçiren | Neden |
+| Yazan | İnceleme eşi | Neden |
 |---|---|---|
 | K1 | K2 | K2, K1'in YOLO verisini ilk kullanan |
 | K2 | K3 | K3, K2'nin son işlem çıktısını birleştirir |
@@ -132,7 +132,7 @@ Her kişiyi, onun çıktısını **kullanan** biri gözden geçirir (arayüz hat
 | K5 | K6 | K6, analiz sonuçlarını rapora koyar |
 | K6 | K1 | K1, README'ye göre temiz kurulum testini yapar |
 
-`PROJECT_STATUS.md`'de bir görev paketinin **✅ Doğrulandı** olması için gözden geçirenin PR onayı veya toplantıda kontrolü gerekir.
+`PROJECT_STATUS.md`'de bir paketi **✅** yapan kişi paketin sahibidir; şart, plan dosyasında her adımın kanıtının (dosya, test çıktısı, commit) yazılmış olmasıdır.
 
 ## 4. Başkasının dosyası için değişiklik isteği (issue şablonu)
 
@@ -155,7 +155,7 @@ git checkout -b k3/birlestirme                # yeni iş = yeni branch
 git add src/postprocess/birlestirme.py tests/test_birlestirme.py   # sadece kendi dosyaların
 git commit -m "K3: IoU ile tanı-diş eşleştirme ve düşük güven işareti"
 git push -u origin k3/birlestirme
-# GitHub'da PR aç → gözden geçiren eşini ekle
+# GitHub'da PR aç → testler temizse "Squash and merge" ile kendin birleştir
 ```
 
 - `git add .` kullanma; yalnızca kendi dosyalarını ekle. PR'dan önce:
@@ -167,4 +167,4 @@ git push -u origin k3/birlestirme
 ## 6. Toplantılar
 
 - **Salı (açılış):** Herkes `/durum` çıktısını getirir; haftanın görevleri ve arayüz değişiklikleri.
-- **Cuma (ara kontrol):** Engeller, gözden geçirmeler, `PROJECT_STATUS.md` güncellemesi.
+- **Cuma (ara kontrol):** Engeller, arayüz değişiklikleri, `PROJECT_STATUS.md` güncellemesi.

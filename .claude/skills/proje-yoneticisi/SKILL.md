@@ -99,8 +99,8 @@ Amaç: yapılan işi plan ve tamamlanma kriterlerine göre **gerçek dosya ve te
    - Sahiplik: `sahiplik.py --kim K<n> --degisenler`.
    - Akademik disiplin: test setine erken bakılmış mı, eşik test setinde mi seçilmiş, `fliplr` sıfır mı, Tufts verisi depoya girmiş mi?
 3. Sonuç tablosu: `adım | kriter | sonuç (geçti/kaldı/doğrulanamadı) | kanıt`.
-4. Hepsi geçtiyse ve kullanıcı onaylarsa: kendi planında `[x]` + kanıt yaz, `ilerleme.py --yaz`. Paket bittiyse `PROJECT_STATUS.md`'de **kendi** satırını 🟨 yap.
-5. **✅ koyma:** ✅ yalnızca gözden geçiren eşin işidir (`docs/EKIP_KURALLARI.md` §3). Kullanıcı gözden geçiren eş olarak başka birinin paketini kontrol ediyorsa bunu açıkça söylemeli; o zaman yalnızca o paketin `PROJECT_STATUS.md` satırını ✅ yapabilirsin, kişinin plan dosyasına dokunmazsın.
+4. Hepsi geçtiyse ve kullanıcı onaylarsa: kendi planında `[x]` + kanıt yaz, `ilerleme.py --yaz`. Paketin bütün adımları kanıtlıysa `PROJECT_STATUS.md`'de **kendi** satırını ✅ yap; test veya kanıt eksikse 🟨.
+5. **Merge:** Onay gerekmez; kişi kendi PR'ını merge eder. Merge'den önce testlerin geçtiğini ve `sahiplik.py --degisenler` çıktısının temiz olduğunu söyle. PR bir arayüzü (S0–S12) değiştiriyorsa, kullanan kişiye haber verilmesi gerektiğini hatırlat. Başkasının paketine ✅/🟨 koyma.
 
 ## Mod: rapor
 
