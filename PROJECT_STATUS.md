@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
 | K2 | Diş bulucu ve numaralandırma | _(ekip yazar)_ | `k2/` | K3 | ⬜ | %0 | K2-A Eğitim sarmalayıcısı + duman testi |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %43 | K4-B5 K5'e haber (PR #6 birleşti) · K4-C2 `docs/KATEGORI_ESLEME.md` · K4-C3 K3/K5 onayı |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | K4-E1 Tufts'ta model çalıştırma (K6 pipeline 13 Ara, dondurulmuş ağırlıklar 15 Ara bekleniyor); bu arada K4-F1 numaralandırma doğruluğu |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %6 | K6-B ortak modül (S0) + K6-A3 `requirements.txt` sürüm sabitleme |
 
@@ -76,9 +76,9 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | ⬜ |
 | K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
 | K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | ✅ |
-| K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | 🟦 |
-| K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | 🟦 |
-| K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ⬜ |
+| K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ✅ |
+| K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ✅ |
+| K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
 | K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | ⬜ |
 | K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | ⬜ |
 | K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | ⬜ |
@@ -185,8 +185,8 @@ flowchart LR
 | S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | ⬜ | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ⬜ | — |
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | ⬜ | — |
-| S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | 🟨 `main`'de (PR #6); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol ✅. `dentex_tani` artık `configs/kategori_esleme.yaml`'dan dolu (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e bildirim (K4-B5) bekliyor | — |
-| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | ⬜ | — |
+| S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |
+| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | 🟦 kod hazır (`src/tufts/eslestir.py`, sütunlar S9 ile aynı; sahte veriyle prova); gerçek CSV'ler K4-E'de model çıktısıyla | — |
 | S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ⬜ | — |
 | S11 deney kaydı | herkes → K6 | sürekli | ⬜ | — |
 | S12 analiz sonuçları | K5 → K6 | 20 Ara | ⬜ | — |
