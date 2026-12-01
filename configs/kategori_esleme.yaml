@@ -1,0 +1,43 @@
+# Tufts anormallik kategorisi <-> DENTEX tanısı eşlemesi (K4-C1). Sürüm 1, 2026-12-02.
+# Okuyan ve doğrulayan: src/tufts/esleme.py. Gerekçe: docs/TUFTS_VERI_YAPISI.md §6, §10.3, §11.1, §11.2.
+#
+# analiz:
+#   ana       -> dış testin ana ölçütüne girer (duyarlılık, K5 grupları)
+#   kesif     -> yalnız ayrı keşif analizinde kullanılır; S8'in varsayılan çıktısında dentex_tani = null
+#   disarida  -> DENTEX karşılığı yok; dış testten çıkarılır
+#
+# Tufts kategorileri konuma göre tanımlıdır; çürük / derin çürük etiketi yoktur (§6, §11.1).
+# Bu dosya Tufts sonuçlarına bakılarak DEĞİŞTİRİLMEZ (dış testin anlamı bozulur).
+
+surum: 1
+
+tufts_kategoriler:
+  Periapical:                       # 217 nesne, 210 görüntü (uzman)
+    dentex_tani: periapikal lezyon
+    analiz: ana
+  Pericoronal:                      # 48 nesne, 46 görüntü; lezyonsuz gömülü dişler etiketsiz (§10.3)
+    dentex_tani: gömülü diş
+    analiz: kesif
+  Non-Odontogenic:                  # 105 nesne; DENTEX karşılığı yok
+    dentex_tani: null
+    analiz: disarida
+  Inter-Radicular:                  # 4 nesne; DENTEX karşılığı yok
+    dentex_tani: null
+    analiz: disarida
+
+# DENTEX tanısı açısından aynı eşleme (dört tanının hepsi yazılmalı).
+#   durum: ana | kesif | degerlendirilemez
+#   degerlendirilemez -> Tufts'ta etiket yok; modelin bu tanıları dış testte yanlış alarm SAYILMAZ, ayrı raporlanır.
+dentex_tanilari:
+  çürük:
+    tufts_karsiligi: null
+    durum: degerlendirilemez
+  derin çürük:
+    tufts_karsiligi: null
+    durum: degerlendirilemez
+  periapikal lezyon:
+    tufts_karsiligi: Periapical
+    durum: ana
+  gömülü diş:
+    tufts_karsiligi: Pericoronal
+    durum: kesif
