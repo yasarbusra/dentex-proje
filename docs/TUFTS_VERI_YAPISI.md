@@ -122,7 +122,7 @@ Beş örnek:
 4. **Açıklama metinleri.** Uzman ve öğrenci açıklamalarında geçen bütün diş numaraları 1–32 arasında; 33 ve üzeri hiç geçmiyor. Bir açıklama "sağ alt çene" ile 30 numarayı birlikte anıyor; Evrensel sistemde 30, sağ alt birinci büyük azı dişidir.
 
 Ek bilgiler:
-- Süt dişleri (A–T) toplam 857 etikette var. Yani karışık dişlenme (çocuk) röntgenleri de veride. DENTEX süt dişi içermiyor ve projede kapsam dışı.
+- Süt dişleri (A–T) toplam 746 etikette var (ilk sürümde yanlışlıkla 857 yazılmıştı; yükleyici raporuyla düzeltildi). Yani karışık dişlenme (çocuk) röntgenleri de veride. DENTEX süt dişi içermiyor ve projede kapsam dışı.
 - 32 görüntünün diş kutusu listesi **boş**. Görüntü başına diş sayısı 0 ile 48 arasında; en sık 28 ve 32.
 - **Koordinat sırası (önemli, görsel olarak doğrulandı):** `teeth_bbox.json` içindeki diş kutusu `"bounding box"` değeri **`[y1, x1, y2, x2]`** sırasında, `[x1, y1, x2, y2]` değil. Sayısal kanıt: ilk sütunun en büyük değeri 699, üçüncüsünün 795 (görüntü yüksekliği 840); ikinci ve dördüncü sütunlar 1615'e kadar çıkıyor (görüntü genişliği). `[y1, x1, y2, x2]` yorumunda diş maskesi kutuların %73–78'ini dolduruyor; öteki yorumda kutular maskenin dışında kalıyor. Görsel kanıt için bkz. §10.1. Poligonlar ise **`[x, y]`** sırasında.
 - **Bozuk kutular:** 26.005 diş kutusunun 117'si (99 görüntüde) neredeyse nokta büyüklüğünde: yükseklik 30 pikselden ya da genişlik 15 pikselden az, bir kısmı 1 × 1 piksel. Normal bir diş kutusu ortanca 149 × 56 piksel. Örnek: 797 numaralı görüntüde 4, 10, 15, 21, 22 ve 23 numaralı dişlerin kutuları 1–4 piksel; dişler diş maskesinde görünüyor. Yükleyici bu kutuları atmalı ya da diş poligonundan yeniden hesaplamalı. Aynı görüntüde aynı numara iki kez geçmiyor.
@@ -260,7 +260,7 @@ Bu durum `PROJECT_STATUS.md` §8'e açık soru olarak yazılmalı ve K3, K5 ve K
 - Maskeler JPEG olduğu için kenarlarında ara tonlar var: `> 128` eşiğiyle ikiliye çevrilmeli.
 - `510 (<kişi adı>).JPG` kopyası atlanmalı (yalnızca adı tamamen rakam olan dosyalar alınmalı).
 - Tufts röntgeni 1615 × 840, DENTEX röntgenlerinin yaklaşık yarısı genişlikte. Model `imgsz=1024` ile çalıştığından görüntü yine yeniden boyutlanır, ama dişler DENTEX'tekinden daha az pikselle temsil edilir. Bu dış test düşüşünün olası nedenlerinden biri olarak raporlanmalı. **Eşik ya da ayar değiştirme gerekçesi değildir.**
-- Veride karışık dişlenmeli (çocuk) röntgenler de var (857 süt dişi etiketi). İsteğe bağlı olarak bunlar ayrı raporlanabilir.
+- Veride karışık dişlenmeli (çocuk) röntgenler de var (746 süt dişi etiketi). İsteğe bağlı olarak bunlar ayrı raporlanabilir.
 
 ### Elle kontrol durumu
 İlk sürümdeki 8 maddelik kontrol listesi §10'da tek tek ele alındı. Kısa özet:
