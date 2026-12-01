@@ -11,7 +11,7 @@ S8 fonksiyonları (imzalar sabit; `kim` isteğe bağlı ek argümandır, varsay�
     tufts_listele() -> list[str]
     goruntu_yukle(kimlik) -> HxW uint8 (gri)
     goz_haritasi_yukle(kimlik, kim="uzman") -> HxW float64, röntgen boyutunda, toplamı 1
-    anormallik_maskeleri(kimlik, kim="uzman") -> [{"tufts_kategori", "dentex_tani", "maske"}]
+    anormallik_maskeleri(kimlik, kim="uzman", kesif=False) -> [{"tufts_kategori", "dentex_tani", "maske"}]
     dis_maskeleri(kimlik) -> [{"fdi": int | None, "maske": HxW bool}]
     sesli_dusunme(kimlik, kim="uzman") -> str | None
     fiksasyon_noktalari(kimlik) -> None   (veride bakış noktası yok, §3)
@@ -27,7 +27,10 @@ Kararlar:
   dosyayla aynıysa "kopya", değilse "tanınmayan" olarak atlanır. Dosya adı hiçbir yere yazılmaz.
 - Göz haritası birikimli bakış yoğunluğu varsayımıyla kullanılır (§10.2); yalnız normalize edilir.
   Tamamen boş harita (gerçek veride 2 öğrenci haritası) BosGozHaritasi hatası verir; çağıran atlar.
-- dentex_tani, configs/kategori_esleme.yaml (K4-C) varsa oradan gelir; yoksa None.
+- dentex_tani configs/kategori_esleme.yaml'dan gelir (src/tufts/esleme.py, K4-C). Varsayılan çıktı ANA
+  analiz içindir: yalnız Periapical -> "periapikal lezyon"; Pericoronal (keşif) ve eşleşmeyen kategoriler
+  None. kesif=True verilirse Pericoronal -> "gömülü diş" olur ve her kayda "analiz" alanı
+  ("ana" | "kesif" | "disarida") eklenir; bu çıktı yalnız ayrı keşif analizinde kullanılır.
 
 Rapor (yalnız sayılar yazar):
     python -m src.tufts.yukle --rapor [--kok <Tufts klasörü>]
@@ -43,8 +46,8 @@ from pathlib import Path
 
 import numpy as np
 
-from src.common.sabitler import TANI_ADLARI
 from src.common.yollar import drive_kok
+from src.tufts.esleme import Esleme, esleme_oku
 from src.tufts.numara import evrensel_to_fdi
 
 ALT_KUMELER = ("Radiographs", "Expert", "Student", "Segmentation")
@@ -54,7 +57,6 @@ GORUNTU_UZANTILARI = (".jpg", ".jpeg", ".png")
 MIN_DIS_YUKSEKLIK = 30
 MIN_DIS_GENISLIK = 15
 MIN_DIS_ALANI = 1000
-ESLEME_YAML = Path(__file__).resolve().parents[2] / "configs" / "kategori_esleme.yaml"
 # Rapordaki kopya taraması için görüntü klasörleri
 GORUNTU_KLASORLERI = ("Radiographs", "Expert/gaze_map/gray", "Expert/gaze_map/quantized", "Expert/mask",
                       "Student/gaze_map/gray", "Student/gaze_map/quantized", "Student/mask",
@@ -166,7 +168,7 @@ class TuftsVeri:
     """Tufts verisine tek giriş noktası. Büyük JSON'lar ilk kullanımda bir kez okunur."""
 
     def __init__(self, kok=None, kaynaklar: dict | None = None, min_yukseklik: int = MIN_DIS_YUKSEKLIK,
-                 min_genislik: int = MIN_DIS_GENISLIK, min_alan: int = MIN_DIS_ALANI, esleme: dict | None = None):
+                 min_genislik: int = MIN_DIS_GENISLIK, min_alan: int = MIN_DIS_ALANI, esleme: Esleme | None = None):
         self.kok = Path(kok) if kok is not None else tufts_kok()
         self._kaynaklar = dict(kaynaklar or {})
         self.min_yukseklik, self.min_genislik, self.min_alan = min_yukseklik, min_genislik, min_alan
@@ -236,17 +238,11 @@ class TuftsVeri:
                                  for k in kayitlar}
         return self._dis_poligon
 
-    def _kategori_esleme(self) -> dict:
+    @property
+    def esleme(self) -> Esleme:
+        """configs/kategori_esleme.yaml (ilk kullanımda okunur ve doğrulanır)."""
         if self._esleme is None:
-            self._esleme = {}
-            if ESLEME_YAML.is_file():
-                import yaml
-                veri = yaml.safe_load(ESLEME_YAML.read_text(encoding="utf-8")) or {}
-                veri = veri.get("esleme", veri)
-                for kat, tani in veri.items():
-                    if tani is not None and tani not in TANI_ADLARI:
-                        raise ValueError(f"kategori_esleme.yaml: bilinmeyen DENTEX tanısı {tani!r}")
-                    self._esleme[kat] = tani
+            self._esleme = esleme_oku()
         return self._esleme
 
     def boyut(self, kimlik: str) -> tuple[int, int]:
@@ -274,7 +270,9 @@ class TuftsVeri:
         metin = (self._etiketler(kim).get(kimlik) or {}).get("Description")
         return metin.strip() if isinstance(metin, str) and metin.strip() else None
 
-    def anormallik_maskeleri(self, kimlik: str, kim: str = "uzman") -> list[dict]:
+    def anormallik_maskeleri(self, kimlik: str, kim: str = "uzman", kesif: bool = False) -> list[dict]:
+        """S8. Varsayılan (kesif=False) ana analiz çıktısıdır: dentex_tani yalnız 'ana' kategorilerde dolu.
+        kesif=True: keşif kategorileri de tanı alır ve her kayda 'analiz' alanı eklenir."""
         kayit = self._etiketler(kim).get(kimlik)
         sayac = collections.Counter()
         cikti = []
@@ -290,8 +288,13 @@ class TuftsVeri:
             if not maske.any():
                 sayac["anormallik: poligon çizilemedi"] += 1
                 continue
-            cikti.append({"tufts_kategori": kategori, "dentex_tani": self._kategori_esleme().get(kategori),
-                          "maske": maske})
+            if not self.esleme.bilinen(kategori):
+                sayac["anormallik: eşlemede olmayan kategori"] += 1
+            kayit_ = {"tufts_kategori": kategori, "dentex_tani": self.esleme.dentex_tani(kategori, kesif),
+                      "maske": maske}
+            if kesif:
+                kayit_["analiz"] = self.esleme.analiz(kategori)
+            cikti.append(kayit_)
         self._anormallik_atlanan[(kim, kimlik)] = sayac
         return cikti
 
@@ -363,8 +366,8 @@ def goz_haritasi_yukle(kimlik: str, kim: str = "uzman") -> np.ndarray:
     return _v().goz_haritasi_yukle(kimlik, kim)
 
 
-def anormallik_maskeleri(kimlik: str, kim: str = "uzman") -> list[dict]:
-    return _v().anormallik_maskeleri(kimlik, kim)
+def anormallik_maskeleri(kimlik: str, kim: str = "uzman", kesif: bool = False) -> list[dict]:
+    return _v().anormallik_maskeleri(kimlik, kim, kesif)
 
 
 def dis_maskeleri(kimlik: str) -> list[dict]:

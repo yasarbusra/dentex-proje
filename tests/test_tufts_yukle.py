@@ -41,7 +41,10 @@ def sahte_tufts(tmp_path):
         {"External ID": "1.JPG", "Description": "periapical lesion on number 30",
          "Label": {"objects": [{"title": "Periapical", "value": "periapical", "classifications": [],
                                 "polygons": [_kare(20, 40, 39, 59), [[1, 1]]]},          # 1 noktalı parça yok sayılır
-                               {"title": "Pericoronal", "polygons": [[[5, 5], [6, 6]]]}],  # çizilemez -> atlanır
+                               {"title": "Pericoronal", "polygons": [[[5, 5], [6, 6]]]},   # çizilemez -> atlanır
+                               {"title": "Pericoronal", "polygons": [_kare(150, 20, 169, 39)]},  # keşif
+                               {"title": "Non-Odontogenic", "polygons": [_kare(60, 70, 79, 89)]},
+                               {"title": "Cyst", "polygons": [_kare(100, 70, 109, 79)]}],  # eşlemede yok
                    "classifications": []}},
         {"External ID": "2.JPG", "Description": "Within normal limits",
          "Label": {"objects": [{"title": "None", "value": "none", "classifications": "none", "polygons": "none"}],
@@ -66,7 +69,7 @@ def sahte_tufts(tmp_path):
     ]
     (k / "Segmentation").mkdir(parents=True, exist_ok=True)
     (k / "Segmentation" / "teeth_polygon.json").write_text(json.dumps(disler), encoding="utf-8")
-    return TuftsVeri(k, esleme={"Periapical": "periapikal lezyon", "Pericoronal": None})
+    return TuftsVeri(k)  # eşleme: gerçek configs/kategori_esleme.yaml
 
 
 # ------------------------------------------------------------------ poligondan kutu
@@ -142,15 +145,31 @@ def test_goruntu_gri_uint8(sahte_tufts):
 
 def test_anormallik_maskesi_poligondan_uretilir(sahte_tufts):
     a = sahte_tufts.anormallik_maskeleri("1")
-    assert len(a) == 1  # Pericoronal poligonu çizilemediği için atlandı
+    assert [x["tufts_kategori"] for x in a] == ["Periapical", "Pericoronal", "Non-Odontogenic", "Cyst"]
     m = a[0]["maske"]
-    assert a[0]["tufts_kategori"] == "Periapical" and a[0]["dentex_tani"] == "periapikal lezyon"
+    assert a[0]["dentex_tani"] == "periapikal lezyon"
+    assert set(a[0]) == {"tufts_kategori", "dentex_tani", "maske"}  # S8 alanları, fazlası yok
     assert m.shape == (H, W) and m.dtype == bool
     assert maske_kutusu(m) == [20, 40, 40, 60]  # maske dosyası boş olsa da poligondan dolu
     assert sahte_tufts.anormallik_maskeleri("2") == []  # "None" kaydı anormallik değil
     assert sahte_tufts.anormallik_maskeleri("1", "ogrenci") == []  # poligonsuz nesne atlanır
     r = sahte_tufts.atlama_raporu()
     assert r["anormallik: poligon çizilemedi"] == 1 and r["anormallik: poligon yok"] == 1
+    assert r["anormallik: eşlemede olmayan kategori"] == 1
+
+
+def test_ana_analizde_yalniz_periapikal_tani_alir(sahte_tufts):
+    tani = {x["tufts_kategori"]: x["dentex_tani"] for x in sahte_tufts.anormallik_maskeleri("1")}
+    assert tani == {"Periapical": "periapikal lezyon", "Pericoronal": None,  # keşif ana analize sızmaz
+                    "Non-Odontogenic": None, "Cyst": None}
+
+
+def test_kesif_modunda_perikoronal_gomulu_dis_ve_isaretli(sahte_tufts):
+    a = {x["tufts_kategori"]: x for x in sahte_tufts.anormallik_maskeleri("1", kesif=True)}
+    assert a["Pericoronal"]["dentex_tani"] == "gömülü diş" and a["Pericoronal"]["analiz"] == "kesif"
+    assert a["Periapical"]["dentex_tani"] == "periapikal lezyon" and a["Periapical"]["analiz"] == "ana"
+    assert a["Non-Odontogenic"]["dentex_tani"] is None and a["Non-Odontogenic"]["analiz"] == "disarida"
+    assert a["Cyst"]["dentex_tani"] is None and a["Cyst"]["analiz"] is None
 
 
 def test_disler_poligondan_fdi_ile_ve_bozuklar_atlanir(sahte_tufts):
@@ -179,7 +198,7 @@ def test_zip_kaynagi_klasorle_ayni_sonucu_verir(sahte_tufts, tmp_path):
             for p in (kok / alt).rglob("*"):
                 if p.is_file():
                     z.write(p, p.relative_to(kok).as_posix())
-    v = TuftsVeri(zkok, esleme={"Periapical": "periapikal lezyon"})
+    v = TuftsVeri(zkok)
     assert v.tufts_listele() == ["1", "2"]
     assert v.dis_kutulari("1")[0]["kutu"] == [20, 30, 50, 80]
     assert np.allclose(v.goz_haritasi_yukle("1"), sahte_tufts.goz_haritasi_yukle("1"))
