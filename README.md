@@ -15,7 +15,7 @@ Panoramik diş röntgeninde dişleri bulup FDI sistemine göre numaralandıran v
 | K3 | Tanı bulucu, birleştirme ve rapor | [plans/K3.md](plans/K3.md) |
 | K4 | Tufts ve dış test | [plans/K4.md](plans/K4.md) |
 | K5 | Göz analizi ve istatistik | [plans/K5.md](plans/K5.md) |
-| K6 | Altyapı, değerlendirme, dikkat haritaları, koordinasyon | [plans/K6.md](plans/K6.md) |
+| K6 | Altyapı, değerlendirme, sunum, koordinasyon | [plans/K6.md](plans/K6.md) |
 
 Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAYUZLER.md](docs/ARAYUZLER.md) · Kurallar ve dosya sahipliği: [docs/EKIP_KURALLARI.md](docs/EKIP_KURALLARI.md)
 
@@ -32,14 +32,15 @@ Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAY
 │   ├── postprocess/  # K2 numaralandirma.py · K3 birlestirme.py
 │   ├── report/       # K3 — dental rapor JSON/görsel
 │   ├── eval/         # K6 — DENTEX değerlendirme
-│   ├── dikkat/       # K6 — EigenCAM / Grad-CAM
+│   ├── dikkat/       # K1 eigencam.py · K2 tufts_haritalari.py, gradcam.py
 │   ├── tufts/        # K4 — Tufts okuma, eşleme, dış test
 │   ├── analysis/     # K5 — göz oranı, istatistik, benzerlik
 │   └── hata_analizi/ # K1 — Tufts hata panelleri
 ├── notebooks/        # yalnızca çalıştırma ve görselleştirme
 ├── tests/
 ├── results/          # sayısal sonuçlar (csv/md/png); ağırlık ve veri YOK
-├── rapor/            # rapor bölümleri ve ana rapor
+├── rapor/            # rapor bölümleri (K1–K6) ve ana rapor (K3 birleştirir)
+├── sunum/            # K6 — proje sonu sunumu, prova planı (içerik: rapor/bolumler/K<n>_sunum.md)
 └── .claude/          # proje-yoneticisi Skill'i ve komutları
 ```
 
@@ -47,7 +48,7 @@ Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAY
 
 ```python
 from google.colab import drive; drive.mount('/content/drive')
-!git clone https://github.com/<kullanici>/<repo>.git /content/proje
+!git clone https://github.com/yasarbusra/dentex-proje.git /content/proje   # depo özel: Colab'da erişim belirteci (token) gerekir
 %cd /content/proje
 !pip install -q -r requirements.txt
 ```

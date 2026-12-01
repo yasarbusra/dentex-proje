@@ -88,6 +88,10 @@ def son_islem(dis_tahminleri: list[dict]) -> list[dict]
 # {"fdi": 36, "guven": 0.91, "kutu": [x1, y1, x2, y2],
 #  "ikinci_fdi": 35 | None,          # ikinci en olası numara (varsa)
 #  "duzeltildi": False}              # son işlem bu kutunun numarasını değiştirdiyse True
+
+# src/train/tahmin.py  (K2-D1; pipeline bunu çağırır, orijinal piksel koordinatı döner)
+def dis_tahmin(goruntu_yolu: str, agirlik: str, conf: float, agnostic_nms: bool = True) -> list[dict]
+# Dönen elemanlar yukarıdaki biçimle aynıdır (son_islem'in girdisi): ikinci_fdi=None, duzeltildi=False
 ```
 
 Ağırlık: `<KOK>/weights/dis_bulucu_final.pt` (15 Aralık'ta dondurulur).
@@ -98,7 +102,15 @@ Ağırlık: `<KOK>/weights/dis_bulucu_final.pt` (15 Aralık'ta dondurulur).
 ## S5 — Tanı bulucu tahmini · Üreten: K3 · Tüketen: K3 (birleştirme), K6 · Sürüm 1
 
 ```python
-{"tani": "derin çürük", "guven": 0.81, "kutu": [x1, y1, x2, y2]}
+{"tani": "derin çürük", "guven": 0.81, "kutu": [x1, y1, x2, y2]}   # tanı tahmini elemanı
+
+# src/report/tani_tahmin.py  (K3-B5; pipeline bunu çağırır, orijinal piksel koordinatı döner)
+def tani_tahmin(goruntu_yolu: str, agirlik: str, conf: float, imgsz: int = 1024) -> list[dict]
+# Dönen elemanlar yukarıdaki sözlük biçimindedir; "tani" daima TANI_ADLARI'ndan biridir.
+
+# src/postprocess/birlestirme.py  (K3-A1)
+def birlestir(tani_listesi: list[dict], dis_listesi: list[dict], iou_esik: float = 0.3) -> list[dict]
+# Dönen eleman S6'daki bulgu sözlüğüdür (dis, tani, guven, kutu, dis_kutusu, eslesme_iou, dusuk_guven).
 ```
 
 Ağırlık: `<KOK>/weights/tani_bulucu_final.pt` (15 Aralık'ta dondurulur). Ayar: `configs/esik_tani.yaml` → `{conf_ap: 0.001, conf_rapor: <val'de seçilen>, iou_birlestirme: <val'de seçilen, başlangıç 0.3>, imgsz: 1024}`.
@@ -126,9 +138,11 @@ Her görüntü için `<cikti_klasoru>/<goruntu_adi>.json`:
 Proje belgesindeki şemaya (`goruntu`, `bulgular[dis, tani, guven, kutu]`) **ek alanlar**: `genislik`, `yukseklik`, `model`, `dis_kutusu`, `eslesme_iou`, `dusuk_guven`. Eski alanlar aynı anlamda korunur.
 - `kutu` = tanı kutusu. `dis_kutusu` = eşleşen diş bulucu kutusu (K5'in göz oranı **diş kutusu** ile hesaplanır).
 - `dusuk_guven: true` → IoU < eşik olduğu için en yakın merkezli diş seçildi.
+- **Diş bulucu hiç diş bulamadıysa** `dis` ve `dis_kutusu` `null` olur, `eslesme_iou` `null`, `dusuk_guven: true`. Tüketenler (K4, K5) `None`'ı işlemek zorundadır; diş kutusu yoksa diş bazlı hesaba (göz oranı gibi) bu bulgu girmez, sayısı raporlanır.
 - Görsel çıktı: aynı adla `.png`, kutular ve "36 · derin çürük · 0.81" etiketi çizili.
 
 Doğrulayıcı: `src/report/sema.py` içinde `rapor_dogrula(sozluk) -> None` (hatalıysa `ValueError`). Tüketenler okurken bunu çağırır.
+Yazıcı: `src/report/rapor.py` içinde `rapor_yaz(goruntu_adi, genislik, yukseklik, bulgular, model_bilgisi, cikti_klasoru, goruntu=None) -> str` (K3-A4; yazılan JSON yolunu döner, yazmadan önce `rapor_dogrula` çağırır).
 
 ---
 
@@ -174,14 +188,20 @@ def fiksasyon_noktalari(kimlik: str) -> np.ndarray | None # Nx2 (x, y) varsa; yo
 
 - `kacirilan` satırlarında kutu = kaçırılan maskenin sınırlayıcı kutusu; diş kutusu varsa onun kutusu tercih edilir (K4 belgeler).
 - `saglikli_rastgele`: bulgusu olmayan dişlerden, seed=42 ile görüntü başına en fazla 2 diş.
+- `kaynak=model` ve `dis_fdi` boşsa o bulgunun diş kutusu yoktur (S6'da `dis: null`); `kutu_*` tanı kutusudur. K5 bu satırları diş bazlı göz oranına almaz, sayısını raporlar.
 
 `results/tufts/duyarlilik.csv`: `dentex_tani, gercek_bulgu, yakalanan, duyarlilik`
 
 ---
 
-## S10 — Model dikkat haritaları · Üreten: K6 · Tüketen: K5, K1 · Sürüm 1
+## S10 — Model dikkat haritaları · Üreten: K1 (fonksiyon + katman seçimi), K2 (Tufts'ta toplu üretim) · Tüketen: K5, K1 (paneller) · Sürüm 1
 
-`<KOK>/outputs/dikkat/eigencam/<kimlik>.npy` → HxW float32, **orijinal röntgen boyutunda**, negatif değer yok, toplamı 1.
+```python
+# src/dikkat/eigencam.py  (K1-J; K2'nin src/dikkat/tufts_haritalari.py bunu çağırır)
+def eigencam_haritasi(model_yolu: str, goruntu: np.ndarray, katman: str) -> np.ndarray   # HxW float32, orijinal boyut, toplam 1
+```
+
+`<KOK>/outputs/dikkat/eigencam/<kimlik>.npy` (K2-I üretir) → HxW float32, **orijinal röntgen boyutunda**, negatif değer yok, toplamı 1.
 `results/dikkat/katman_secimi.md` → seçilen katman adı, gerekçe, doğrulama görüntülerindeki örnekler. Katman bir kez seçilir, sonra değişmez.
 
 ---
