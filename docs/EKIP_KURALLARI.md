@@ -68,16 +68,22 @@
 | `src/common/**` | K6 | fdi, sabitler, yollar, deney_kaydi |
 | `src/eval/**` | K6 | DENTEX değerlendirme kodu |
 | `src/pipeline.py` | K6 | |
-| `src/dikkat/**` | K6 | EigenCAM / Grad-CAM |
+| `src/dikkat/eigencam.py` | K1 | EigenCAM sarmalayıcısı + katman seçimi (K6'dan devredildi) |
+| `src/dikkat/tufts_haritalari.py` | K2 | EigenCAM'i Tufts'ta toplu çalıştırma (S10); K1'in fonksiyonunu **çağırır** |
+| `src/dikkat/gradcam.py` | K2 | (ops.) kutuya özgü Grad-CAM |
+| `src/dikkat/__init__.py` | K6 | paket dosyası (çok sahipli klasör) |
 | `tests/test_fdi.py` | K6 | |
 | `tests/test_pipeline.py` | K6 | |
-| `tests/test_dikkat.py` | K6 | |
+| `tests/test_dikkat.py` | K1 | |
+| `tests/test_gradcam.py` | K2 | (ops.) |
 | `tests/test_eval.py` | K6 | |
-| `notebooks/06_dikkat.ipynb` | K6 | |
-| `results/dikkat/**` | K6 | |
+| `notebooks/06_dikkat.ipynb` | K1 | |
+| `results/dikkat/*` | K1 | `katman_secimi.md` vb.; yalnızca DENTEX görselleri/sayılar |
+| `results/dikkat/gradcam/**` | K2 | (ops.) |
 | `results/dentex_test/**` | K6 | nihai test ve yarışma kıyas tablosu |
 | `results/deneyler.csv` | K6 | birleştirilmiş kayıt (otomatik üretilir) |
-| `rapor/ana_rapor.md` | K6 | |
+| `rapor/ana_rapor.md` | K3 | bölümleri birleştirir (K6'dan devredildi); sayı tutarlılığını K6 kontrol eder |
+| `sunum/**` | K6 | sunum dosyaları, prova planı; ekip içeriği `rapor/bolumler/K<n>_sunum.md` ile teslim eder |
 | `docs/ARAYUZLER.md` | K6 | değişiklik için üreten+tüketen onayı |
 | `docs/EKIP_KURALLARI.md` | K6 | |
 | `.claude/**` | K6 | Skill ve komutlar |
@@ -118,6 +124,8 @@
 **Ortak (ORTAK) dosya kuralı:** `PROJECT_STATUS.md`'de herkes sadece kendi `K<n>` satırlarını ve kendi engel kaydını düzenler. Böylece aynı satırda merge çakışması olmaz.
 
 **Okuma serbesttir:** Herkes her dosyayı okuyabilir ve kendi koduna `import` edebilir. Kural yalnızca **yazma** içindir.
+
+**Sunum içeriği teslimi:** Kişiler `sunum/` altına yazmaz. İçeriklerini kendi `rapor/bolumler/K<n>_sunum.md` dosyasında verir (sonuç tablosu yolları, 1–2 slaytlık özet, görsel yolları); K6 bunları `sunum/` altında birleştirir. Tufts röntgeni, maskesi veya göz haritası içeren görsel depoya girmez; Drive'da `<KOK>/outputs/sunum/K<n>/` altında (kısıtlı paylaşım) durur, md dosyasında yalnızca yolu yazılır.
 
 ## 3. İnceleme eşleri (isteğe bağlı)
 

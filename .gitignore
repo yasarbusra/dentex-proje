@@ -15,6 +15,12 @@ runs/
 *tufts*.png
 *tufts*.jpg
 
+# Tufts görseli içeren sunum/rapor dosyaları depoya girmez; Drive'da kısıtlı paylaşımda kalır
+sunum/gizli/
+*tufts*.pptx
+*tufts*.pdf
+*tufts*.key
+
 # Kişisel kimlik dosyası (proje-yoneticisi Skill'i)
 .claude/kimlik.local
 .claude/settings.local.json
