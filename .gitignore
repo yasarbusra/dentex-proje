@@ -1,5 +1,6 @@
 # Veri ve ağırlıklar Drive'da durur
-data/
+# yalnız kök: "data/" yazılınca src/data/ (K1 kodu) de dışlanıyordu
+/data/
 weights/
 outputs/
 runs/

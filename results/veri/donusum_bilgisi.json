@@ -1,0 +1,38 @@
+{
+  "kaynak_json": [
+    "train_quadrant_enumeration.json",
+    "train_quadrant_enumeration_disease.json",
+    "validation_triple.json",
+    "disease/label/*.json (test, LabelMe)"
+  ],
+  "alan_adlari": {
+    "kadran": "category_id_1 (0 tabanlı)",
+    "dis": "category_id_2 (0 tabanlı)",
+    "tani": "category_id_3 -> categories_3 adı -> TANI_ADLARI"
+  },
+  "tarih": "2026-12-01",
+  "goruntu_sayilari": {
+    "dis_numara_train": 571,
+    "dis_numara_val": 63,
+    "tani_train": 705,
+    "tani_val": 50,
+    "tani_test": 164,
+    "test_cikarilan_sizinti": 86
+  },
+  "atlanan_kutular": 557,
+  "atlanan_neden": {
+    "test setinde DENTEX karşılığı olmayan sınıflar": {
+      "kanal": 161,
+      "küretaj": 265,
+      "çekim": 29,
+      "kırık": 11,
+      "saglam": 91
+    }
+  },
+  "yanlis_yari_orani": {
+    "1": 0.0135,
+    "2": 0.0082,
+    "3": 0.0132,
+    "4": 0.0279
+  }
+}

@@ -1,0 +1,76 @@
+set,bolme,sinif_turu,sinif,kutu_sayisi,goruntu_sayisi
+dis_numara,train,fdi,11,565,564
+dis_numara,train,fdi,12,561,560
+dis_numara,train,fdi,13,558,557
+dis_numara,train,fdi,14,529,527
+dis_numara,train,fdi,15,511,509
+dis_numara,train,fdi,16,508,506
+dis_numara,train,fdi,17,518,516
+dis_numara,train,fdi,18,310,310
+dis_numara,train,fdi,21,564,564
+dis_numara,train,fdi,22,555,554
+dis_numara,train,fdi,23,558,556
+dis_numara,train,fdi,24,518,517
+dis_numara,train,fdi,25,499,498
+dis_numara,train,fdi,26,494,492
+dis_numara,train,fdi,27,516,516
+dis_numara,train,fdi,28,332,332
+dis_numara,train,fdi,31,564,563
+dis_numara,train,fdi,32,567,566
+dis_numara,train,fdi,33,567,566
+dis_numara,train,fdi,34,557,556
+dis_numara,train,fdi,35,528,527
+dis_numara,train,fdi,36,429,426
+dis_numara,train,fdi,37,519,518
+dis_numara,train,fdi,38,352,352
+dis_numara,train,fdi,41,565,563
+dis_numara,train,fdi,42,565,565
+dis_numara,train,fdi,43,567,566
+dis_numara,train,fdi,44,557,556
+dis_numara,train,fdi,45,525,524
+dis_numara,train,fdi,46,438,436
+dis_numara,train,fdi,47,521,520
+dis_numara,train,fdi,48,357,357
+dis_numara,val,fdi,11,63,63
+dis_numara,val,fdi,12,62,62
+dis_numara,val,fdi,13,60,60
+dis_numara,val,fdi,14,59,59
+dis_numara,val,fdi,15,54,54
+dis_numara,val,fdi,16,57,57
+dis_numara,val,fdi,17,60,60
+dis_numara,val,fdi,18,31,31
+dis_numara,val,fdi,21,63,63
+dis_numara,val,fdi,22,62,62
+dis_numara,val,fdi,23,63,63
+dis_numara,val,fdi,24,58,58
+dis_numara,val,fdi,25,61,61
+dis_numara,val,fdi,26,52,52
+dis_numara,val,fdi,27,60,60
+dis_numara,val,fdi,28,35,35
+dis_numara,val,fdi,31,63,62
+dis_numara,val,fdi,32,63,63
+dis_numara,val,fdi,33,63,63
+dis_numara,val,fdi,34,62,62
+dis_numara,val,fdi,35,60,60
+dis_numara,val,fdi,36,47,47
+dis_numara,val,fdi,37,59,59
+dis_numara,val,fdi,38,42,42
+dis_numara,val,fdi,41,61,61
+dis_numara,val,fdi,42,62,62
+dis_numara,val,fdi,43,63,63
+dis_numara,val,fdi,44,64,63
+dis_numara,val,fdi,45,61,61
+dis_numara,val,fdi,46,45,45
+dis_numara,val,fdi,47,61,61
+dis_numara,val,fdi,48,45,45
+tani,train,tani,çürük,2189,623
+tani,train,tani,derin çürük,578,321
+tani,train,tani,periapikal lezyon,158,116
+tani,train,tani,gömülü diş,604,254
+tani,val,tani,çürük,101,37
+tani,val,tani,derin çürük,32,20
+tani,val,tani,periapikal lezyon,9,7
+tani,val,tani,gömülü diş,40,16
+tani,test,tani,çürük,479,148
+tani,test,tani,periapikal lezyon,53,39
+tani,test,tani,gömülü diş,168,71
