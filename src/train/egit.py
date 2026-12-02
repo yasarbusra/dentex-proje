@@ -4,8 +4,13 @@
     egit("/content/data/yolo/tani/tani.yaml", "configs/tani_bulucu.yaml", ad="tani_v1", kim="K3")
 
 - Ayarlar yaml'dan okunur; `**ek` ile tek seferlik üzerine yazılır (ör. pilot için epochs=10). yaml'ı değiştirmeyin.
-- Ağırlıklar drive_kok()/runs/<ad>/weights altına her dönem yazılır. Colab kesilirse devam=True.
-- Her dönem sonunda tek satır özet: stdout + runs/<ad>/epoch_log.txt (plato / aşırı öğrenme canlı görülür).
+- Eğitim Colab'ın YEREL diskine yazar (YEREL_KOK/<ad>, varsayılan /content/yerel_runs) ve her dönem sonunda
+  last.pt, best.pt, results.csv, epoch_log.txt, args.yaml drive_kok()/runs/<ad>/ altına KOPYALANIR.
+  Neden: Drive'a doğrudan yazmak ara sıra FileNotFoundError / OSError 95 veriyordu (özellikle klasör size
+  paylaşılmışsa ve kısayolla bağlandıysa) ve bu eğitimi öldürüyordu. Kopyalama hatası eğitimi DURDURMAZ:
+  3 kez dener, olmazsa uyarı yazar, bir sonraki dönem yeniden dener.
+- Colab kesilirse devam=True: yerelde last.pt yoksa Drive'daki kopya yerele alınır ve oradan sürer.
+- Her dönem sonunda tek satır özet: stdout + <ad>/epoch_log.txt (plato / aşırı öğrenme canlı görülür).
 - Bitince results/deneyler/<kim>.csv'ye satır (S11).
 
 Colab'da uzun eğitimi kernel'den AYRI süreçte başlatın:
@@ -13,6 +18,8 @@ Colab'da uzun eğitimi kernel'den AYRI süreçte başlatın:
 `!python ... &` hücreyi kilitliyor ve durdur düğmesi eğitimi öldürüyor (Hafta 1'de yaşandı).
 """
 import argparse
+import os
+import shutil
 import time
 from pathlib import Path
 
@@ -22,6 +29,38 @@ from src.common import deney_kaydi
 from src.common.yollar import drive_kok
 
 AUG = ("fliplr", "degrees", "mosaic")
+YEREL_KOK = Path(os.environ.get("PROJE_YEREL_KOK", "/content/yerel_runs"))
+YEDEKLENEN = ("weights/last.pt", "weights/best.pt", "results.csv", "epoch_log.txt", "args.yaml")
+
+
+def drive_yedekle(yerel: Path, hedef: Path, deneme: int = 3, bekle: float = 2.0) -> list[str]:
+    """yerel/<dosya> -> hedef/<dosya> (YEDEKLENEN). Hata fırlatmaz; yazılamayan dosyaların listesini döner."""
+    basarisiz = []
+    for ad in YEDEKLENEN:
+        kaynak = yerel / ad
+        if not kaynak.exists():
+            continue
+        for i in range(deneme):
+            try:
+                (hedef / ad).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(kaynak, hedef / ad)
+                break
+            except OSError as e:
+                if i == deneme - 1:
+                    basarisiz.append(ad)
+                    print(f"UYARI: Drive yedeği yazılamadı, sonraki dönem yeniden denenecek: {hedef / ad} ({e})",
+                          flush=True)
+                else:
+                    time.sleep(bekle * (i + 1))
+    return basarisiz
+
+
+def drive_geri_al(hedef: Path, yerel: Path) -> None:
+    """Colab yeniden başladıysa Drive'daki yedeği (YEDEKLENEN) yerele kopyalar."""
+    for ad in YEDEKLENEN:
+        if (hedef / ad).exists() and not (yerel / ad).exists():
+            (yerel / ad).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(hedef / ad, yerel / ad)
 
 
 def ayar_oku(ayar_yaml, **ek) -> dict:
@@ -62,20 +101,34 @@ def _epoch_ozeti(ad, log, t0):
 def egit(veri_yaml, ayar_yaml, ad, kim, devam=False, **ek) -> Path:
     from ultralytics import YOLO
     ayar = ayar_oku(ayar_yaml, **ek)
-    proje = drive_kok() / "runs"
-    agirliklar = proje / ad / "weights"
-    cb = _epoch_ozeti(ad, proje / ad / "epoch_log.txt", time.time())
+    yerel, drive = YEREL_KOK / ad, drive_kok() / "runs" / ad
+    agirliklar = drive / "weights"
+    cb = _epoch_ozeti(ad, yerel / "epoch_log.txt", time.time())
+
+    def yedek_cb(_tr):
+        drive_yedekle(yerel, drive)
+
     if devam:
-        y = YOLO(agirliklar / "last.pt")
+        if not (yerel / "weights" / "last.pt").exists():
+            if not (agirliklar / "last.pt").exists():
+                raise FileNotFoundError(f"{ad}: ne yerelde ne Drive'da last.pt var; devam edilemez")
+            drive_geri_al(drive, yerel)
+        y = YOLO(yerel / "weights" / "last.pt")
         y.add_callback("on_fit_epoch_end", cb)
+        y.add_callback("on_fit_epoch_end", yedek_cb)  # özet satırından SONRA: epoch_log da yedeklenir
         r = y.train(resume=True)
     else:
-        if (agirliklar / "last.pt").exists():
+        if (agirliklar / "last.pt").exists() or (yerel / "weights" / "last.pt").exists():
             raise FileExistsError(f"{ad} zaten var: devam için devam=True, yeni deney için yeni ad")
         model = ayar.pop("model")
+        ayar.setdefault("exist_ok", True)  # yarım kalmış boş klasör varsa ad2'ye kaymasın
         y = YOLO(model)
         y.add_callback("on_fit_epoch_end", cb)
-        r = y.train(data=str(veri_yaml), name=ad, project=str(proje), **ayar)
+        y.add_callback("on_fit_epoch_end", yedek_cb)
+        r = y.train(data=str(veri_yaml), name=ad, project=str(YEREL_KOK), **ayar)
+    kalan = drive_yedekle(yerel, drive)  # son best.pt
+    if kalan:
+        print(f"UYARI: son yedekte eksik {kalan}; dosyalar yerelde: {yerel}", flush=True)
     m = r.results_dict if r else {}
     deney_kaydi.kaydet(
         kim, deney_id=ad, ayar_dosyasi=str(ayar_yaml), imgsz=ayar.get("imgsz"),

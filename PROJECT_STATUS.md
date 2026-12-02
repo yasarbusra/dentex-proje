@@ -34,7 +34,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
-| K2 | Diş bulucu ve numaralandırma | _(ekip yazar)_ | `k2/` | K3 | ⬜ | %0 | K2-A Eğitim sarmalayıcısı + duman testi |
+| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %45 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). K4-E1 gerçek koşu: K6 pipeline (13 Ara) ve dondurulmuş ağırlıklar (15 Ara) bekleniyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
@@ -56,10 +56,10 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1-H | Rapor bölümü | K1 | H4 · 23 Ara | K1-D/E/F | K3-I | ⬜ |
 | K1-I | Sunum içeriği teslimi (tablolar, 1–2 slayt özeti, görseller) + prova | K1 | H4 · 24 Ara | K1-H | K6-J | ⬜ |
 | K1-J | EigenCAM sarmalayıcısı + katman seçimi (DENTEX val) — K6'dan devredildi | K1 | H2 · 14 Ara | K2-C veya K3-B ağırlığı | K2-I | ⬜ |
-| K2-A | Ortam, `src/train` sarmalayıcısı, coco8 duman testi, resume testi | K2 | H1 · 2 Ara | K6-A (requirements) | K3-B, K1-E | ⬜ |
-| K2-B | Son işlem kuralları + birim testleri (sentetik) | K2 | H1 · 4 Ara | S4 tanımı | K6-D | ⬜ |
+| K2-A | Ortam, `src/train` sarmalayıcısı, coco8 duman testi, resume testi | K2 | H1 · 2 Ara | K6-A (requirements) | K3-B, K1-E | ✅ |
+| K2-B | Son işlem kuralları + birim testleri (sentetik) | K2 | H1 · 4 Ara | S4 tanımı | K6-D | ✅ |
 | K2-C | Pilot eğitim → ilk tam eğitim (YOLOv8s, 32 sınıf) | K2 | H1 · 7 Ara | K1-B, K1-C | K2-D | ⬜ |
-| K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | ⬜ |
+| K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | 🟦 |
 | K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ⬜ |
 | K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ |
 | K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ⬜ |
@@ -181,7 +181,7 @@ flowchart LR
 | S1 YOLO verisi (tam) | K1 → K2, K3 | 4 Ara | ⬜ | — |
 | S2 sızıntı raporu | K1 → K6 | 5 Ara | ⬜ | — |
 | S3 istatistikler | K1 → K3 | 5 Ara | ⬜ | — |
-| S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | ⬜ | — |
+| S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | 🟦 `son_islem` (#9) ve `dis_tahmin` (#11) `main`'de; ağırlık 15 Ara | — |
 | S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | ⬜ | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ⬜ | — |
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | ⬜ | — |
