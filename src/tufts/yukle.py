@@ -259,6 +259,15 @@ class TuftsVeri:
         return np.asarray(self._goruntu(self.kimlikli_dosyalar("Radiographs")[kimlik]).convert("L"),
                           dtype=np.uint8)
 
+    def goruntu_dosya_adi(self, kimlik: str) -> str:
+        """S8 dışı ek (K4-E1): röntgenin kaynaktaki dosya adı, ör. '12.JPG'."""
+        return os.path.basename(self.kimlikli_dosyalar("Radiographs")[kimlik])
+
+    def ham_bayt(self, kimlik: str) -> bytes:
+        """S8 dışı ek (K4-E1): röntgen dosyasının değiştirilmemiş baytları (klasör ya da zip).
+        Akışa geçici dosya verirken kullanılır; yeniden kodlama yapılmaz, model orijinal JPEG'i görür."""
+        return self._oku(self.kimlikli_dosyalar("Radiographs")[kimlik])
+
     def goz_haritasi_yukle(self, kimlik: str, kim: str = "uzman") -> np.ndarray:
         yol = self.kimlikli_dosyalar(f"{KIMLER[kim]}/gaze_map/gray")[kimlik]
         return harita_normalize(np.asarray(self._goruntu(yol).convert("L")), self.boyut(kimlik))
@@ -360,6 +369,10 @@ def tufts_listele() -> list[str]:
 
 def goruntu_yukle(kimlik: str) -> np.ndarray:
     return _v().goruntu_yukle(kimlik)
+
+
+def ham_bayt(kimlik: str) -> bytes:
+    return _v().ham_bayt(kimlik)
 
 
 def goz_haritasi_yukle(kimlik: str, kim: str = "uzman") -> np.ndarray:
