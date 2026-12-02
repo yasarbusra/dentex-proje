@@ -6,7 +6,7 @@
 
 1. **Her dosyanın tek bir sahibi vardır** (aşağıdaki tablo). Sahibi olmadığın dosyayı **değiştirme**.
 2. **Herkes kendi branch'inde çalışır.** Branch adı `k<n>/<kisa-is-adi>` (ör. `k2/son-islem-kurallari`). `main`'e doğrudan push yok.
-3. **Başkasının dosyasında değişiklik gerekiyorsa:** değişikliği kendin yapma. GitHub'da **issue** aç (şablon §4), dosya sahibini etiketle. Sahip değişikliği kendi branch'inde yapar.
+3. **Başkasının dosyasında değişiklik gerekiyorsa:** değişikliği kendin yapma. GitHub'da **issue** aç (şablon §4), dosya sahibini etiketle. Sahip değişikliği kendi branch'inde yapar. Aynı istek `docs/BULGULAR.md`'ye de satır olarak yazılır (issue isteğe bağlı bildirimdir, kayıt BULGULAR'dadır).
 4. **Arayüzler sabittir.** Fonksiyon adları, JSON alanları, CSV sütunları `docs/ARAYUZLER.md`'de tanımlıdır. Değiştirmek için üreten + tüketen + K6 onayı.
 5. **Herkes kendi PR'ını kendisi merge eder; onay gerekmez.** Akış: branch → PR aç → kendi testlerin ve `sahiplik.py --degisenler` temiz → **Squash and merge**. PR yine de açılır: geçmiş okunur kalır ve ekip ne değiştiğini görür.
 6. **Her görev test edilerek biter (merge'den önce).** Plan dosyasında checkbox `[x]` yapılırken yanına **kanıt** (dosya yolu, test çıktısı, commit) yazılır. Kanıtsız `[x]` geçersizdir.
@@ -14,6 +14,7 @@
 8. **Veri ve ağırlıklar GitHub'a konmaz.** Drive'da durur. Tufts dosyaları hiçbir koşulda depoya, rapor eklerine veya açık klasörlere konmaz.
 9. **Test seti disiplini:** DENTEX 250'lik test setine yalnızca K6, 16 Aralık'taki nihai koşuda, bir kez bakar.
 10. **Rastgelelik ve sürüm:** `seed=42`; kütüphane sürümleri `requirements.txt`'te sabit (K6).
+11. **Başkasını ilgilendiren bulgu `docs/BULGULAR.md`'ye yazılır.** İşlem gerektiren her bulgu, istek ya da soru (Tarih, Kimden, Kime, Bulgu, Gereken, Durum) satırı olarak eklenir. PR açıklamasında yalnızca bu satıra gönderme yapılır; not PR'da tek başına bırakılmaz. Satırı "Kimden" ekler; "Durum" hücresini yalnızca "Kime" değiştirir ve işi bitirdiği değişiklikte `kapandı (tarih, kanıt)` yapar. Satır silinmez.
 
 ## 2. Dosya sahipliği tablosu
 
@@ -119,9 +120,10 @@
 | `rapor/bolumler/.gitkeep` | K6 | 〃 |
 | `rapor/ilerleme/.gitkeep` | K6 | 〃 |
 | `PROJECT_STATUS.md` | ORTAK | herkes **yalnızca kendi satırını** günceller; yapı K6'da |
+| `docs/BULGULAR.md` | ORTAK | herkes satır ekler; Durum hücresini yalnızca "Kime" sütunundaki kişi değiştirir; satır silinmez |
 <!-- SAHIPLIK-BITIS -->
 
-**Ortak (ORTAK) dosya kuralı:** `PROJECT_STATUS.md`'de herkes sadece kendi `K<n>` satırlarını ve kendi engel kaydını düzenler. Böylece aynı satırda merge çakışması olmaz.
+**Ortak (ORTAK) dosya kuralı:** `PROJECT_STATUS.md`'de herkes sadece kendi `K<n>` satırlarını ve kendi engel kaydını düzenler. Böylece aynı satırda merge çakışması olmaz. `docs/BULGULAR.md`'de herkes yeni satır ekler; var olan satırlarda yalnızca kendisine yazılmış satırın Durum hücresini değiştirir.
 
 **Okuma serbesttir:** Herkes her dosyayı okuyabilir ve kendi koduna `import` edebilir. Kural yalnızca **yazma** içindir.
 

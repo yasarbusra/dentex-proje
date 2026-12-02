@@ -1,0 +1,24 @@
+# Bulgular ve ekip arası notlar
+
+> Başka bir ekip üyesini ilgilendiren, **işlem gerektiren** her bulgu, istek ya da soru buraya bir satır olarak yazılır. Birleştirme isteği açıklamasına yalnızca bu satıra gönderme yapılır; not orada tek başına bırakılmaz.
+> - **Yazan:** "Kimden" sütunundaki kişi satırı ekler. Satırlar silinmez.
+> - **Kapatan:** "Kime" sütunundaki kişi, işi bitirdiği değişikliğin içinde "Durum" hücresini `kapandı (tarih, kanıt)` yapar. Kanıt bir commit, dosya ya da birleştirme isteği numarasıdır.
+> - **Durum değerleri:** `açık` · `kapandı (YYYY-AA-GG, kanıt)` · `reddedildi (YYYY-AA-GG, gerekçe)`
+> - Ayrıntılı kanıt kaynak belgede kalır; satırda yalnızca bölüm numarasıyla gönderme yapılır.
+> - Sahiplik: `ORTAK` (`docs/EKIP_KURALLARI.md` §1 madde 11 ve sahiplik tablosu). `/gorev`, `/durum` ve `/kontrol` kişiye yazılmış açık satırları en başta gösterir (`proje-yoneticisi` Skill'i, Adım 1).
+
+| Tarih | Kimden | Kime | Bulgu | Gereken | Durum |
+|---|---|---|---|---|---|
+| 2026-12-02 | K4 | K6 | Birleştirme isteği açıklamalarına bırakılan notlar `/gorev` ve `/durum` tarafından okunmuyordu; kişinin önüne gelmiyordu. K6 henüz atanmadığı için K4, K6'nın iki dosyasını bilerek değiştirdi: `docs/EKIP_KURALLARI.md` (§1 madde 3 ve 11, sahiplik tablosunda `docs/BULGULAR.md` = ORTAK) ve `.claude/skills/proje-yoneticisi/SKILL.md` (Adım 1, durum/gorev/kontrol, değişmez kurallar). | K6'nın değişikliği gözden geçirmesi; uygun değilse geri alması ya da düzeltmesi. | açık |
+| 2026-12-01 | K4 | K6 | `.gitignore` 15. satırdaki `**/Tufts/` kuralı, Windows'ta (`core.ignorecase=true`) `src/tufts/` klasörünü de dışlıyor. Bu klasöre eklenen her dosya `git add -f` ile eklenmek zorunda. Kaynak: #8. | `.gitignore`'a `!src/tufts/` satırının eklenmesi ya da kuralın veri klasörüyle sınırlanması. | açık |
+| 2026-12-01 | K4 | K6 | Tufts'ta çürük ve derin çürük etiketi yok. Dış test yalnızca periapikal lezyon için yapılabiliyor. Kaynak: `TUFTS_VERI_YAPISI.md` §6, §11.1. | Kapsam daralmasının `PROJECT_STATUS.md` §8'e açık soru olarak yazılması. | açık |
+| 2026-12-01 | K4 | K6 | Perikoronal lezyon ↔ gömülü diş eşlemesi yalnızca keşif analizi olarak sabitlendi (K4-C). Kaynak: `TUFTS_VERI_YAPISI.md` §10.3, §11.2. | Danışmana şu sorunun götürülmesi: "Perikoronal lezyon etiketi gömülü diş tespitinin kanıtı olarak kullanılabilir mi?" | açık |
+| 2026-12-02 | K4 | K6 | S6 rapor dosya adını `<goruntu_adi>.json` olarak veriyor, ama uzantının ada dahil olup olmadığını (`12.json` mı, `12.JPG.json` mı) söylemiyor. K4'ün kodu iki biçimi de kabul ediyor. Kaynak: #13. | S6/S7'de dosya adının netleştirilmesi. | açık |
+| 2026-12-01 | K4 | K3, K6 | Tufts raporlarında `genislik` ve `yukseklik` röntgenin orijinal boyutu (1615 × 840), kutular orijinal piksel koordinatında olmalı. Değilse K4'ün `rapor_oku` fonksiyonu raporu reddeder. Kaynak: #8. | Akışın Tufts'ta yeniden boyutlandırılmış koordinat yazmadığının doğrulanması (K3: `rapor_yaz`, K6: `pipeline.calistir`). | açık |
+| 2026-12-02 | K4 | K2 | `son_islem`, numaraları zaten doğru olan Tufts gerçek etiketlerinde (bütün güvenler 0,9) 10 görüntüde 26 dişin numarasını değiştirdi. Numara doğruluğu 25.228 / 25.254 = %99,9. Atılan diş ve kadran hatası yok. #10–#12'den sonra da aynı. Kaynak: #13. | Nedenin incelenmesi; beklenen davranışsa belgelenmesi. Sayılar K4'te yeniden üretilebilir. | açık |
+| 2026-12-01 | K4 | K5 | Tufts'ta bakış noktası listesi yok, yalnızca hazır ısı haritası var; `fiksasyon_noktalari()` her zaman `None` döner. Kaynak: `TUFTS_VERI_YAPISI.md` §3, §11.5. | K5-E3'teki bakış noktasına dayalı iki ölçütün ⏭️ olarak işaretlenmesi. | açık |
+| 2026-12-01 | K4 | K5 | Öğrenci verisi var, ama tek bir öğrenciye ait. Kaynak: `TUFTS_VERI_YAPISI.md` §7, §10.4, §11.9. | K5-G'nin açılması; raporda "tek gözlemci" sınırlılığının yazılması. | açık |
+| 2026-12-01 | K4 | K5 | 2 öğrenci göz haritası tamamen boş; S8 bunlar için `BosGozHaritasi` hatası veriyor. Kaynak: #8. | K5'in kodunda hatanın yakalanması, görüntünün atlanması ve sayısının raporlanması. | açık |
+| 2026-12-01 | K4 | K5 | Görüntü 449'da uzmanın bakışı anormallik maskesine hiç düşmüyor (oran 0). Kaynak: #8, `TUFTS_VERI_YAPISI.md` §10.5. | Görüntünün göz analizinden çıkarılıp çıkarılmayacağına K5'in karar vermesi. | açık |
+| 2026-12-01 | K4 | K5 | Göz haritasında 5'in altındaki değerleri sıfırlamak sonucu değiştirmiyor (sıra korelasyonu 0,9998). Kaynak: `TUFTS_VERI_YAPISI.md` §11.4. | Ham haritanın kırpılmadan kullanılmasına K5'in karar vermesi. | açık |
+| 2026-12-01 | K4 | K5, K6 | Bir lezyon çoğu zaman 2–3 diş kutusuna değiyor; "değiyor" kuralıyla aynı lezyon birden fazla dişte "doğru" sayılabilir. Katı ölçüt `eslestir_ayrintili()` çıktısında (`yakalandi_kati`) var. Kaynak: #8, `TUFTS_VERI_YAPISI.md` §11.7. | K5: diş bazlı göz analizinde "doğru" grubuna yalnızca lezyonun en çok örtüştüğü dişin alınması. K5 ve K6: S9'a isteğe bağlı `en_cok_ortusen` sütununun eklenip eklenmeyeceğine onay. | açık |

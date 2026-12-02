@@ -14,6 +14,7 @@ Bu Skill, 6 kişilik ekipte **her kişinin yalnızca kendi görevini** takip etm
 | `PROJECT_STATUS.md` | Merkezi durum tablosu | Okur; yalnızca o kişinin `K<n>` satırlarını ve kendi engel kaydını, kullanıcının onayıyla günceller |
 | `docs/ARAYUZLER.md` | Girdi/çıktı sözleşmeleri (S0–S12) | Okur |
 | `docs/EKIP_KURALLARI.md` | Dosya sahipliği tablosu, git akışı | Okur |
+| `docs/BULGULAR.md` | Ekip arası bulgular ve istekler | Okur; kullanıcının onayıyla yeni satır ekler ve kişiye yazılmış satırı kanıtla `kapandı` yapar |
 | `scripts/ilerleme.py` | Checkbox'lardan ilerleme hesabı | Çalıştırır |
 | `scripts/sahiplik.py` | Dosya sahipliği ve git ihlal kontrolü | Çalıştırır |
 
@@ -34,7 +35,11 @@ Betik yolları: `.claude/skills/proje-yoneticisi/scripts/…`, proje kökünden 
 5. Cevap gelince `.claude/kimlik.local` dosyasına yalnızca `K<n>` yaz (bu dosya `.gitignore`'da; commit'lenmez). Kullanıcıya "Kimliğin K<n> olarak kaydedildi; değiştirmek için 'ben K<m>'yim' demen yeterli" de.
 6. Kimlik belli olmadan **hiçbir kod yazma, dosya değiştirme veya görev önerme**.
 
-Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_STATUS.md`, `docs/ARAYUZLER.md`, `docs/EKIP_KURALLARI.md`. Başka kişilerin plan dosyalarını **okuma**; başkasının ilerlemesini merak eden mod (`rapor --ekip`) yalnızca `ilerleme.py --hepsi` sayılarını kullanır.
+Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_STATUS.md`, `docs/ARAYUZLER.md`, `docs/EKIP_KURALLARI.md`, `docs/BULGULAR.md`. Başka kişilerin plan dosyalarını **okuma**; başkasının ilerlemesini merak eden mod (`rapor --ekip`) yalnızca `ilerleme.py --hepsi` sayılarını kullanır.
+
+## Adım 1 — Sana yazılmış açık bulgular (durum, gorev ve kontrol modlarında Adım 0'dan hemen sonra)
+
+`docs/BULGULAR.md`'de "Kime" sütununda `K<n>` geçen ve Durum'u `açık` olan satırları **çıktının en başında** şu tabloyla göster: `Tarih | Kimden | Bulgu | Gereken`. Satır yoksa "Sana yazılmış açık bulgu yok" yaz. Kişinin kendi yazdığı (Kimden = `K<n>`) açık satırların sayısını da ver. Dosya yoksa "docs/BULGULAR.md yok" yaz ve devam et.
 
 ---
 
@@ -55,6 +60,7 @@ Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_S
 
 ```
 - Ekip üyesi: K<n> — <rol>
+- Sana yazılmış açık bulgular: <Adım 1 tablosu ya da "yok">
 - Ana görev: <planın "Benim görevim" özeti, 1 cümle>
 - Tamamlanan işler: <id + kısa ad, kanıtıyla>
 - Devam eden işler: <...>
@@ -63,14 +69,14 @@ Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_S
 - Engeller: <PROJECT_STATUS §7'deki açık kayıtlar + git sahiplik ihlalleri; yoksa "yok">
 - Sıradaki en önemli görev: <id — ad — neden şimdi>
 - Tahmini kalan iş: <kalan adım sayısı, %; plandaki saat tahminlerinden kalan paketlerin toplamı>
-- Güncellenmesi gereken dosyalar: <ör. plans/K<n>.md (K3-A2 kanıtı), PROJECT_STATUS.md K3 satırı>
+- Güncellenmesi gereken dosyalar: <ör. plans/K<n>.md (K3-A2 kanıtı), PROJECT_STATUS.md K3 satırı; bitmiş işe bağlı açık BULGULAR satırı varsa o da>
 ```
 
 10. Durum dosyalarını kendiliğinden değiştirme; "Güncellememi ister misin?" diye sor. Onay gelirse yalnızca `ilerleme.py --kim K<n> --yaz` ve kendi satırı.
 
 ## Mod: gorev
 
-1. Adım 0. Hedef adım: kullanıcı belirttiyse o (yalnızca **kendi** planından), yoksa `ilerleme.py`'nin `siradaki` adımı.
+1. Adım 0, Adım 1. Hedef adım: kullanıcı belirttiyse o (yalnızca **kendi** planından), yoksa `ilerleme.py`'nin `siradaki` adımı. Kişiye yazılmış açık bir bulgu sıradaki adımı engelliyorsa ya da adımdan önce yapılması gerekiyorsa, onu adımdan önce açıkla.
 2. Adımı plandaki metne sadık kalarak açıkla, sonra öğretici biçimde genişlet:
    - Amaç (bu adım projede neye hizmet ediyor, hangi sözleşmeyi besliyor)
    - Hangi dosyayı açacak / oluşturacak (sahiplik tablosunda kendisine ait olduğunu `sahiplik.py --dosya` ile doğrula)
@@ -91,13 +97,14 @@ Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_S
 
 Amaç: yapılan işi plan ve tamamlanma kriterlerine göre **gerçek dosya ve testlerle** doğrulamak.
 
-1. Adım 0. Hangi adım/paket? (kullanıcı belirtmediyse son `[x]` olanlar + devam eden adım).
+1. Adım 0, Adım 1. Hangi adım/paket? (kullanıcı belirtmediyse son `[x]` olanlar + devam eden adım).
 2. Her adım için:
    - Kanıt satırındaki dosya/commit gerçekten var mı?
    - İlgili testler: planın "Test etmem gerekenler" bölümündeki komutları çalıştır (ör. `pytest tests/test_birlestirme.py -q`). GPU/Drive gerektiren adımlar bu ortamda çalışmazsa "burada doğrulanamadı, Colab'da şu komutla doğrula: …" yaz.
    - Sözleşme uyumu: `docs/ARAYUZLER.md`'deki ilgili S-maddesiyle karşılaştır (fonksiyon imzası, JSON alanları, CSV sütunları).
    - Sahiplik: `sahiplik.py --kim K<n> --degisenler`.
    - Akademik disiplin: test setine erken bakılmış mı, eşik test setinde mi seçilmiş, `fliplr` sıfır mı, Tufts verisi depoya girmiş mi?
+   - BULGULAR: Bu adımla kapanan, kişiye yazılmış bir satır varsa Durum'u `kapandı (tarih, kanıt)` yapılmış mı?
 3. Sonuç tablosu: `adım | kriter | sonuç (geçti/kaldı/doğrulanamadı) | kanıt`.
 4. Hepsi geçtiyse ve kullanıcı onaylarsa: kendi planında `[x]` + kanıt yaz, `ilerleme.py --yaz`. Paketin bütün adımları kanıtlıysa `PROJECT_STATUS.md`'de **kendi** satırını ✅ yap; test veya kanıt eksikse 🟨.
 5. **Merge:** Onay gerekmez; kişi kendi PR'ını merge eder. Merge'den önce testlerin geçtiğini ve `sahiplik.py --degisenler` çıktısının temiz olduğunu söyle. PR bir arayüzü (S0–S12) değiştiriyorsa, kullanan kişiye haber verilmesi gerektiğini hatırlat. Başkasının paketine ✅/🟨 koyma.
@@ -131,6 +138,7 @@ Amaç: yapılan işi plan ve tamamlanma kriterlerine göre **gerçek dosya ve te
 - **Kimlik belirsizse sor.** Kimliği git kullanıcı adından, dosya içeriğinden veya konuşma tarzından tahmin etme.
 - **Başkasının görevini atama.** Kullanıcı başka kişinin işini yapmak isterse: bunun hangi kişiye ait olduğunu söyle, kapsam değişikliği sürecine yönlendir.
 - **Başkasının dosyasına yazma.** Önce `sahiplik.py --dosya <yol>`; sahibi kullanıcı değilse değişikliği öner + sorumlu kişiyi belirt + issue metni hazırla.
+- **Bulgular tek yerde:** Başka bir kişiyi ilgilendiren, işlem gerektiren her not `docs/BULGULAR.md`'ye satır olarak yazılır; PR açıklamasında yalnızca bu satıra gönderme yapılır. Bir satırı yalnızca "Kime" sütunundaki kişi kapatır: iş bittiği değişikliğin içinde, kanıtıyla. Satır silinmez.
 - **Kanıtsız tamamlandı yok.** `[x]` için gerçek dosya, test çıktısı veya commit gerekir. Bir kişinin çıktısı başka birinin planında otomatik "tamamlandı" yapılmaz; tüketen kişi yalnızca "girdi doğrulandı" notu düşer.
 - **Kapsam değişikliği:** Bir kişinin görevi değişirse aynı değişiklik hem `plans/K<n>.md` (adımlar + "Değişiklik günlüğü") hem `PROJECT_STATUS.md` §2 tablosu hem gerekiyorsa `docs/EKIP_KURALLARI.md` sahiplik tablosunda yapılır. Başka kişiyi etkiliyorsa K6 ve etkilenen kişinin onayı olmadan uygulanmaz; onay yoksa yalnızca öneri metni hazırla.
 - **Uydurma yok.** Veri seti sayıları, alan adları, formatlar, yarışma skorları belgede veya ölçümde yoksa "bilinmiyor / doğrulanacak" yaz.
