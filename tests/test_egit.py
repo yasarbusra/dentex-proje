@@ -80,3 +80,59 @@ def test_drive_geri_al_yerelde_olmayani_getirir(tmp_path):
     drive, yerel = _yerel_kur(tmp_path / "drive"), tmp_path / "yerel"
     egit_mod.drive_geri_al(drive, yerel)
     assert (yerel / "weights" / "last.pt").read_bytes() == b"son"
+
+
+# --- dis_tahmin() (src/train/tahmin.py, K2-D1). Ultralytics/model gerektirmez: sahte sonuç nesnesi ---
+import types
+
+from src.postprocess.numaralandirma import son_islem
+from src.train import tahmin
+
+
+def sahte_sonuc(xyxy, conf, cls, boyut=(1300, 2800)):
+    kutular = types.SimpleNamespace(xyxy=xyxy, conf=conf, cls=cls)
+    return types.SimpleNamespace(boxes=kutular, orig_shape=boyut)
+
+
+def test_sinif_fdi_donusumu_ve_s4_alanlari():
+    s = sahte_sonuc([[100, 200, 180, 400], [2000, 700, 2080, 900]], [0.9, 0.8], [0, 21])
+    liste = tahmin.sonuctan_liste(s)
+    assert [d["fdi"] for d in liste] == [11, 36]  # sınıf 0 -> 11, sınıf 21 -> 36 (D-03)
+    for d in liste:
+        assert set(d) == {"fdi", "guven", "kutu", "ikinci_fdi", "duzeltildi"}
+        assert d["ikinci_fdi"] is None and d["duzeltildi"] is False
+
+
+def test_guvene_gore_azalan_sirali():
+    s = sahte_sonuc([[0, 0, 10, 10], [20, 0, 30, 10], [40, 0, 50, 10]], [0.3, 0.9, 0.6], [1, 2, 3])
+    assert [d["guven"] for d in tahmin.sonuctan_liste(s)] == [0.9, 0.6, 0.3]
+
+
+def test_kutu_goruntu_sinirina_kirpilir():
+    s = sahte_sonuc([[-5, -3, 2900, 1400]], [0.5], [4], boyut=(1300, 2800))
+    assert tahmin.sonuctan_liste(s)[0]["kutu"] == [0.0, 0.0, 2800.0, 1300.0]
+
+
+def test_bos_sonuc():
+    assert tahmin.sonuctan_liste(sahte_sonuc([], [], [])) == []
+
+
+def test_dis_tahmin_ayarlari_modele_iletir(monkeypatch):
+    cagri = {}
+
+    class SahteModel:
+        def predict(self, kaynak, **kw):
+            cagri.update(kw, kaynak=kaynak)
+            return [sahte_sonuc([[10, 10, 50, 90]], [0.7], [12])]
+
+    monkeypatch.setattr(tahmin, "_model", lambda agirlik: SahteModel())
+    liste = tahmin.dis_tahmin("r.png", "w.pt", conf=0.25)
+    assert liste[0]["fdi"] == 25
+    assert cagri["agnostic_nms"] is True and cagri["conf"] == 0.25
+    assert cagri["iou"] == 0.7 and cagri["imgsz"] == 1024 and cagri["kaynak"] == "r.png"
+
+
+def test_cikti_son_islem_girdisi_olarak_kullanilabilir():
+    s = sahte_sonuc([[1050, 600, 1110, 760], [1130, 600, 1190, 760]], [0.9, 0.4], [16, 16])  # iki "31"
+    duzeltilmis = son_islem(tahmin.sonuctan_liste(s))
+    assert sorted(d["fdi"] for d in duzeltilmis) == [31, 32]
