@@ -4,7 +4,7 @@ Panoramik diş röntgeninde dişleri bulup FDI sistemine göre numaralandıran v
 
 > Araştırma prototipidir; klinik kullanım için değildir.
 
-> **README'nin sahibi K6.** Bu ilk sürüm iskelettir; kurulum ve çalıştırma adımları ilgili kod yazıldıkça doldurulacak.
+> **README'nin sahibi K6.** Eksik ya da yanlış bir adım görürseniz `docs/BULGULAR.md`'ye K6'ya satır yazın.
 
 ## Ekip ve görevler
 
@@ -17,7 +17,7 @@ Panoramik diş röntgeninde dişleri bulup FDI sistemine göre numaralandıran v
 | K5 | Göz analizi ve istatistik | [plans/K5.md](plans/K5.md) |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | [plans/K6.md](plans/K6.md) |
 
-Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAYUZLER.md](docs/ARAYUZLER.md) · Kurallar ve dosya sahipliği: [docs/EKIP_KURALLARI.md](docs/EKIP_KURALLARI.md)
+Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAYUZLER.md](docs/ARAYUZLER.md) · Kurallar ve dosya sahipliği: [docs/EKIP_KURALLARI.md](docs/EKIP_KURALLARI.md) · Ekip arası notlar: [docs/BULGULAR.md](docs/BULGULAR.md)
 
 ## Klasör yapısı
 
@@ -37,21 +37,45 @@ Ortak referans: [PROJECT_STATUS.md](PROJECT_STATUS.md) · Arayüzler: [docs/ARAY
 │   ├── analysis/     # K5 — göz oranı, istatistik, benzerlik
 │   └── hata_analizi/ # K1 — Tufts hata panelleri
 ├── notebooks/        # yalnızca çalıştırma ve görselleştirme
-├── tests/
+├── tests/            # pytest (ayar: pytest.ini)
 ├── results/          # sayısal sonuçlar (csv/md/png); ağırlık ve veri YOK
 ├── rapor/            # rapor bölümleri (K1–K6) ve ana rapor (K3 birleştirir)
 ├── sunum/            # K6 — proje sonu sunumu, prova planı (içerik: rapor/bolumler/K<n>_sunum.md)
 └── .claude/          # proje-yoneticisi Skill'i ve komutları
 ```
 
-## Hızlı başlangıç (Colab)
+## Kurulum (Colab)
+
+**1. Erişim belirteci (bir kez).** Depo özeldir. GitHub'da *Settings → Developer settings → Personal access tokens* altından bir belirteç üretin ve son kullanma tarihi verin. Depo sahibi için yalnız bu depoya *Contents: Read-only* yetkili "fine-grained" belirteç yeter; davetli ekip üyeleri "classic" belirteç (`repo` yetkisi) üretmelidir. Colab'da sol menü → 🔑 *Gizli anahtarlar* → `GITHUB_TOKEN` adıyla ekleyip not defterine erişim izni verin. Belirteci hücreye, dosyaya ya da mesaja yazmayın.
+
+**2. Her oturumda ilk hücre:**
 
 ```python
-from google.colab import drive; drive.mount('/content/drive')
-!git clone https://github.com/yasarbusra/dentex-proje.git /content/proje   # depo özel: Colab'da erişim belirteci (token) gerekir
+from google.colab import drive, userdata
+drive.mount('/content/drive')
+import os
+if not os.path.exists('/content/proje'):
+    !git clone -q https://{userdata.get('GITHUB_TOKEN')}@github.com/yasarbusra/dentex-proje.git /content/proje
 %cd /content/proje
+!git pull -q
 !pip install -q -r requirements.txt
 ```
+
+Eğitim ve model çıkarımı için **T4 GPU** seçin (*Çalışma zamanı → Çalışma zamanı türünü değiştir*); veri hazırlığı için CPU yeter. Colab kurulumdan sonra yeniden başlatma isterse başlatıp hücreyi bir daha çalıştırın.
+
+## Kurulum (yerel, testler için)
+
+```bash
+git clone https://github.com/yasarbusra/dentex-proje.git
+cd dentex-proje
+python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pytest
+```
+
+Testler veri ve GPU istemez; gerçek Tufts verisi gerektirenler veri yoksa atlanır. 2026-12-03'te macOS'ta Python 3.11.7 ile: 247 geçti, 2 atlandı.
+
+## Sürümler
 
 Kütüphane sürümleri `requirements.txt`'te sabittir. `torch` ve `torchvision` sabitlenmez; Colab'da görülen sürümler:
 
@@ -60,7 +84,44 @@ Kütüphane sürümleri `requirements.txt`'te sabittir. `torch` ve `torchvision`
 | 2026-12-03 | CPU | 3.13.18 | 2.14.1+cpu | 0.29.1+cpu |
 | 2026-12-02 | T4 GPU (K2 kaydı) | 3.13.16 | 2.14.1+cu130 | kaydedilmedi |
 
-Veri ve ağırlıklar Google Drive'da durur: `/content/drive/MyDrive/dentex_proje/` (ortam değişkeni `PROJE_DRIVE_KOK` ile değiştirilebilir).
+## Veri nerede durur
+
+**Drive proje klasörü (`<KOK>`).** Varsayılan `/content/drive/MyDrive/dentex_proje`. Klasör sizde başka yerdeyse (ör. paylaşılan klasöre kısayol) kodu içe aktarmadan önce ortam değişkenini ayarlayın:
+
+```python
+import os
+os.environ['PROJE_DRIVE_KOK'] = '/content/drive/MyDrive/<klasör yolu>'
+```
+
+Kodda Drive yolu sabit yazılmaz; `src.common.yollar.drive_kok()` kullanılır.
+
+```
+<KOK>/
+├── data/raw/Tufts/            # Tufts verisi (başka yerdeyse TUFTS_KOK ortam değişkeni)
+├── weights/                   # model ağırlıkları (*_h1.pt ilk eğitim; *_final.pt 15 Aralık'ta dondurulur)
+├── runs/<deney adı>/          # eğitim yedekleri: last.pt, best.pt, results.csv, epoch_log.txt, args.yaml
+└── outputs/
+    ├── tufts_rapor/           # Tufts üzerinde rapor JSON'ları
+    ├── tufts_disler/          # Tufts diş tahminleri
+    ├── dikkat/eigencam/       # dikkat haritaları (S10)
+    └── sunum/K<n>/            # Tufts görseli içeren sunum malzemesi (kısıtlı paylaşım)
+```
+
+**DENTEX Colab diskinde tutulur.** Not defterleri veriyi her oturumda Hugging Face'ten `/content/data/` altına indirip YOLO biçimine çevirir (yaklaşık 11 GB, ölçülen süre 5–7 dk); Drive'dan binlerce küçük dosya okumak eğitimi yavaşlattığı için. YOLO setleri `/content/data/yolo/{dis_numara,tani}/` altındadır.
+
+## Not defterleri
+
+Not defterleri yalnızca `src/` kodunu çalıştırır ve sonuçları gösterir. Commit'ten önce çıktıları temizleyin.
+
+| Not defteri | Sahip | Amaç | Çalışma zamanı |
+|---|---|---|---|
+| [01_veri.ipynb](notebooks/01_veri.ipynb) | K1 | DENTEX indirme, sızıntı kontrolü (S2), YOLO dönüşümü (S1), istatistikler (S3), FDI görsel kontrolü | CPU |
+| [02_dis_bulucu.ipynb](notebooks/02_dis_bulucu.ipynb) | K2 | Diş bulucuyu doğrulama setinde ölçme, yeni eğitim başlatma ve izleme | T4 GPU |
+| [03_tani.ipynb](notebooks/03_tani.ipynb) | K3 | Tanı bulucunun sınıf başına sonuçları ve karışıklık matrisi, yeni eğitim | T4 GPU |
+
+Henüz depoda olmayanlar: `04_tufts` (K4), `05_analiz` (K5), `06_dikkat` ve `07_hata_analizi` (K1).
+
+Uçtan uca akış (`src/pipeline.py`, S7) henüz yazılmadı; kullanımı hazır olunca buraya eklenecek.
 
 ## Claude Code ile çalışma
 
@@ -71,6 +132,7 @@ Depoyu açtıktan sonra Claude Code'da `/durum` yazın. İlk seferde hangi ekip 
 - Herkes kendi branch'inde (`k<n>/is-adi`) çalışır; `main`'e PR ile girilir.
 - Sahibi olmadığınız dosyayı değiştirmeyin: `python .claude/skills/proje-yoneticisi/scripts/sahiplik.py --kim K<n> --degisenler`
 - Veri, ağırlık (`*.pt`) ve Tufts dosyaları depoya konmaz.
+- DENTEX test setine yalnızca K6, 16 Aralık'taki nihai koşuda bir kez bakar.
 
 ## Atıflar
 

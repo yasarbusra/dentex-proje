@@ -13,4 +13,5 @@
 ```
 
 ## Haber verilecek kişi (yalnızca arayüz değiştiyse)
+<!-- Başkasından işlem bekleyen not yalnızca burada kalmaz: docs/BULGULAR.md'ye satır ekleyin, buradan o satıra gönderme yapın. -->
 <!-- Onay gerekmez; testler temizse kendin merge et. İnceleme eşleri: K1→K2, K2→K3, K3→K4, K4→K5, K5→K6, K6→K1 -->
