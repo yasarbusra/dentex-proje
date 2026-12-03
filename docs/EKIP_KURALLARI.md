@@ -63,6 +63,7 @@
 | `results/analiz/**` | K5 | |
 | `README.md` | K6 | |
 | `requirements.txt` | K6 | |
+| `pytest.ini` | K6 | test ayarı |
 | `.gitignore` | K6 | |
 | `CLAUDE.md` | K6 | |
 | `src/__init__.py` | K6 | |
@@ -74,6 +75,7 @@
 | `src/dikkat/gradcam.py` | K2 | (ops.) kutuya özgü Grad-CAM |
 | `src/dikkat/__init__.py` | K6 | paket dosyası (çok sahipli klasör) |
 | `tests/test_fdi.py` | K6 | |
+| `tests/test_ortak.py` | K6 | sabitler, yollar, deney kaydı |
 | `tests/test_pipeline.py` | K6 | |
 | `tests/test_dikkat.py` | K1 | |
 | `tests/test_gradcam.py` | K2 | (ops.) |
