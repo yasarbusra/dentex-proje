@@ -53,6 +53,13 @@ from google.colab import drive; drive.mount('/content/drive')
 !pip install -q -r requirements.txt
 ```
 
+Kütüphane sürümleri `requirements.txt`'te sabittir. `torch` ve `torchvision` sabitlenmez; Colab'da görülen sürümler:
+
+| Tarih | Çalışma zamanı | Python | torch | torchvision |
+|---|---|---|---|---|
+| 2026-12-03 | CPU | 3.13.18 | 2.14.1+cpu | 0.29.1+cpu |
+| 2026-12-02 | T4 GPU (K2 kaydı) | 3.13.16 | 2.14.1+cu130 | kaydedilmedi |
+
 Veri ve ağırlıklar Google Drive'da durur: `/content/drive/MyDrive/dentex_proje/` (ortam değişkeni `PROJE_DRIVE_KOK` ile değiştirilebilir).
 
 ## Claude Code ile çalışma
