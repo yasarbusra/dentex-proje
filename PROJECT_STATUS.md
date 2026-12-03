@@ -33,11 +33,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
-| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
-| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %45 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
+| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %31 | K1-A DENTEX indirme |
+| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %29 | K3-A Birleştirme kodu (sentetik veriyle) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 prova: `tani_tahmin` (K3, 11 Ara); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
-| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
+| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %12 | K5-A Göz oranı fonksiyonu |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %55 | K6-J1 sunum iskeleti; K6-D3 K3'ün `tani_tahmin()` teslimini bekliyor |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.

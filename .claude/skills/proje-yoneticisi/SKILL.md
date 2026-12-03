@@ -87,6 +87,7 @@ Kimlik belirlendikten sonra yalnızca şunları oku: `plans/K<n>.md`, `PROJECT_S
    - Sonucu nereye kaydedecek; kanıt olarak ne yazacak
 3. Kod yazmayı kullanıcı isterse: yalnızca kişinin sahibi olduğu dosyalara yaz. Başkasının dosyası gerekiyorsa → `docs/EKIP_KURALLARI.md` §4 şablonuyla issue metni hazırla, sahibini belirt, değişikliği yapma.
 4. Belgede olmayan bir bilgiyi (DENTEX JSON alan adı, Tufts formatı vb.) uydurma; "K1-A3/K4-A3 ile doğrulanacak" de.
+5. Adımın paketi `PROJECT_STATUS.md` §2'de ⬜ ise işe başlarken 🟦 yapılması gerektiğini söyle; kullanıcı onaylarsa kendi satırında yap (Değişmez kurallar → Çalışma döngüsü).
 
 ## Mod: plan
 
@@ -107,7 +108,12 @@ Amaç: yapılan işi plan ve tamamlanma kriterlerine göre **gerçek dosya ve te
    - BULGULAR: Bu adımla kapanan, kişiye yazılmış bir satır varsa Durum'u `kapandı (tarih, kanıt)` yapılmış mı?
 3. Sonuç tablosu: `adım | kriter | sonuç (geçti/kaldı/doğrulanamadı) | kanıt`.
 4. Hepsi geçtiyse ve kullanıcı onaylarsa: kendi planında `[x]` + kanıt yaz, `ilerleme.py --yaz`. Paketin bütün adımları kanıtlıysa `PROJECT_STATUS.md`'de **kendi** satırını ✅ yap; test veya kanıt eksikse 🟨.
-5. **Merge:** Onay gerekmez; kişi kendi PR'ını merge eder. Merge'den önce testlerin geçtiğini ve `sahiplik.py --degisenler` çıktısının temiz olduğunu söyle. PR bir arayüzü (S0–S12) değiştiriyorsa, kullanan kişiye haber verilmesi gerektiğini hatırlat. Başkasının paketine ✅/🟨 koyma.
+5. **Commit öncesi denetim (Çalışma döngüsü).** Değişen dosyalara (`git status --short`, `git diff --name-only main...HEAD`) bakarak üç kuralı denetle; her birini `kural | sonuç (tamam/eksik) | ne yapılmalı` tablosuyla ver:
+   - **Başlangıç işareti:** Değişikliğin ait olduğu paket `PROJECT_STATUS.md` §2'de hâlâ ⬜ ise → eksik.
+   - **Aynı commit'te işaretleme:** Değişiklikte kod, test veya sonuç dosyası var ama `plans/K<n>.md` değişmemişse; yeni `[x]` kanıtsızsa (`ilerleme.py --kim K<n>` "kanıtsız [x]" uyarısı); kişinin `PROJECT_STATUS.md` satırı (paket durumu, `ilerleme.py` ile aynı ilerleme yüzdesi, sıradaki iş) güncellenmemişse; ya da bu işle kapanan, Kime = `K<n>` olan bir BULGULAR satırı hâlâ `açık` ise → eksik.
+   - **BULGULAR:** Değişiklik başkasının kullandığı bir arayüzü (S0–S12) etkiliyorsa, başkasının dosyasına dokunuyorsa ya da kullanıcı başka birine not, istek veya soru bırakmak istiyorsa, ama `docs/BULGULAR.md`'ye satır eklenmemişse → eksik. Eklenen satırda "Kime" ve "Gereken" boşsa ya da belirsizse → eksik.
+   Eksik varsa commit'ten önce **uyar**, düzeltmeyi aynı değişikliğe eklemeyi öner; kullanıcı onaylarsa yap. İşaretlemeyi ayrı commit ya da ayrı görev olarak önerme.
+6. **Merge:** Onay gerekmez; kişi kendi PR'ını merge eder. Merge'den önce testlerin geçtiğini ve `sahiplik.py --degisenler` çıktısının temiz olduğunu söyle. PR bir arayüzü (S0–S12) değiştiriyorsa, kullanan kişiye haber verilmesi gerektiğini hatırlat. Başkasının paketine ✅/🟨 koyma.
 
 ## Mod: rapor
 
@@ -139,6 +145,11 @@ Amaç: yapılan işi plan ve tamamlanma kriterlerine göre **gerçek dosya ve te
 - **Başkasının görevini atama.** Kullanıcı başka kişinin işini yapmak isterse: bunun hangi kişiye ait olduğunu söyle, kapsam değişikliği sürecine yönlendir.
 - **Başkasının dosyasına yazma.** Önce `sahiplik.py --dosya <yol>`; sahibi kullanıcı değilse değişikliği öner + sorumlu kişiyi belirt + issue metni hazırla.
 - **Bulgular tek yerde:** Başka bir kişiyi ilgilendiren, işlem gerektiren her not `docs/BULGULAR.md`'ye satır olarak yazılır; PR açıklamasında yalnızca bu satıra gönderme yapılır. Bir satırı yalnızca "Kime" sütunundaki kişi kapatır: iş bittiği değişikliğin içinde, kanıtıyla. Satır silinmez.
+- **Çalışma döngüsü** (`docs/EKIP_KURALLARI.md` §1 madde 12):
+  - İşe başlarken `PROJECT_STATUS.md` §2'de üzerinde çalışılan paket 🟦 yapılır; kimin neyle uğraştığı görünür.
+  - İş bitince bitirilen adımlar **aynı commit'te** planda kanıtıyla `[x]` yapılır, `PROJECT_STATUS.md`'deki kişi satırı güncellenir ve kişiye yazılmış ilgili BULGULAR satırı `kapandı (tarih, kanıt)` yapılır. İşaretleme ayrı bir commit ya da ayrı bir görev değildir.
+  - Başkasını ilgilendiren, işlem gerektiren her şey `docs/BULGULAR.md`'ye kime yazıldığı ve ne yapması gerektiği açık olarak yazılır.
+  - `/kontrol` commit'ten önce bu üçünü denetler (Mod: kontrol, adım 5).
 - **Kanıtsız tamamlandı yok.** `[x]` için gerçek dosya, test çıktısı veya commit gerekir. Bir kişinin çıktısı başka birinin planında otomatik "tamamlandı" yapılmaz; tüketen kişi yalnızca "girdi doğrulandı" notu düşer.
 - **Kapsam değişikliği:** Bir kişinin görevi değişirse aynı değişiklik hem `plans/K<n>.md` (adımlar + "Değişiklik günlüğü") hem `PROJECT_STATUS.md` §2 tablosu hem gerekiyorsa `docs/EKIP_KURALLARI.md` sahiplik tablosunda yapılır. Başka kişiyi etkiliyorsa K6 ve etkilenen kişinin onayı olmadan uygulanmaz; onay yoksa yalnızca öneri metni hazırla.
 - **Uydurma yok.** Veri seti sayıları, alan adları, formatlar, yarışma skorları belgede veya ölçümde yoksa "bilinmiyor / doğrulanacak" yaz.
