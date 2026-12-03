@@ -63,6 +63,7 @@
 | `results/analiz/**` | K5 | |
 | `README.md` | K6 | |
 | `requirements.txt` | K6 | |
+| `pytest.ini` | K6 | test ayarı |
 | `.gitignore` | K6 | |
 | `CLAUDE.md` | K6 | |
 | `src/__init__.py` | K6 | |
