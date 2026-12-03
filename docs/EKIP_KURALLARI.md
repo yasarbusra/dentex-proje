@@ -15,6 +15,11 @@
 9. **Test seti disiplini:** DENTEX 250'lik test setine yalnızca K6, 16 Aralık'taki nihai koşuda, bir kez bakar.
 10. **Rastgelelik ve sürüm:** `seed=42`; kütüphane sürümleri `requirements.txt`'te sabit (K6).
 11. **Başkasını ilgilendiren bulgu `docs/BULGULAR.md`'ye yazılır.** İşlem gerektiren her bulgu, istek ya da soru (Tarih, Kimden, Kime, Bulgu, Gereken, Durum) satırı olarak eklenir. PR açıklamasında yalnızca bu satıra gönderme yapılır; not PR'da tek başına bırakılmaz. Satırı "Kimden" ekler; "Durum" hücresini yalnızca "Kime" değiştirir ve işi bitirdiği değişiklikte `kapandı (tarih, kanıt)` yapar. Satır silinmez.
+12. **Çalışma döngüsü:**
+    - **İşe başlarken:** `PROJECT_STATUS.md` §2'de üzerinde çalıştığın paketi 🟦 yap. Böylece kimin neyle uğraştığı görünür.
+    - **İş bitince:** Bitirdiğin adımları **aynı commit'te** `plans/K<n>.md`'de kanıtıyla `[x]` yap (`ilerleme.py --kim K<n> --yaz`), `PROJECT_STATUS.md`'deki kendi satırını (paket durumu, ilerleme, sıradaki iş) güncelle ve sana yazılmış ilgili `docs/BULGULAR.md` satırını `kapandı (tarih, kanıt)` yap. İşaretleme ayrı bir commit ya da ayrı bir görev değildir.
+    - **Başkasını ilgilendiren**, işlem gerektiren her şey (bulgu, istek, soru, haber verme) `docs/BULGULAR.md`'ye yazılır: "Kime" kişiyi, "Gereken" o kişinin ne yapması gerektiğini açıkça söyler (madde 11).
+    - Commit'ten önce `/kontrol` bu üçünü denetler; eksik varsa uyarır.
 
 ## 2. Dosya sahipliği tablosu
 
