@@ -4,4 +4,5 @@ import pathlib
 
 
 def drive_kok() -> pathlib.Path:
-    return pathlib.Path(os.environ.get("PROJE_DRIVE_KOK", "/content/drive/MyDrive/dentex_proje"))
+    # boş bırakılan değişken tanımsız sayılır; yoksa kök sessizce çalışma klasörü olurdu
+    return pathlib.Path(os.environ.get("PROJE_DRIVE_KOK") or "/content/drive/MyDrive/dentex_proje")
