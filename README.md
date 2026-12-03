@@ -121,7 +121,28 @@ Not defterleri yalnızca `src/` kodunu çalıştırır ve sonuçları gösterir.
 
 Henüz depoda olmayanlar: `04_tufts` (K4), `05_analiz` (K5), `06_dikkat` ve `07_hata_analizi` (K1).
 
-Uçtan uca akış (`src/pipeline.py`, S7) henüz yazılmadı; kullanımı hazır olunca buraya eklenecek.
+## Uçtan uca akış (S7)
+
+```bash
+python -m src.pipeline --girdi <röntgen klasörü> --cikti <rapor klasörü> \
+    --dis <KOK>/weights/dis_bulucu_final.pt --tani <KOK>/weights/tani_bulucu_final.pt
+```
+
+```python
+from src.pipeline import calistir
+yollar = calistir(goruntu_yollari, cikti_klasoru, dis_agirlik, tani_agirlik, gorsel=True)  # yazılan JSON yolları
+```
+
+Sıra: `dis_tahmin` → `son_islem` → `tani_tahmin` → `birlestir` → `rapor_yaz`. Her röntgen için `<ad>.json` (S6) ve `--gorselsiz` verilmezse kutuların çizildiği `<ad>.png` yazılır. Çıktı klasörü girdi klasöründen farklı olmalıdır.
+
+**Şu an çalışması için eksikler:** K3'ün `src/report/tani_tahmin.py` dosyası (S5) ve eşik dosyaları. Testler tanı bulucunun sahtesiyle çalışır.
+
+| Eşik dosyası (varsayılan yol) | Akışın okuduğu anahtarlar |
+|---|---|
+| `configs/esik_dis.yaml` (K2) | `conf` (zorunlu); `iou`, `agnostic_nms`, `imgsz` (varsa) |
+| `configs/esik_tani.yaml` (K3) | `conf_rapor`, `iou_birlestirme` (zorunlu); `imgsz` (varsa) |
+
+Akış tanı bulucuyu `conf_rapor` ile çalıştırır. AP hesabı için raporlar, `conf_rapor: 0.001` yazılmış ayrı bir tanı eşik dosyası `--esik-tani` ile verilerek üretilir (D-06). Değerlendirme: [src/eval/README.md](src/eval/README.md).
 
 ## Claude Code ile çalışma
 
