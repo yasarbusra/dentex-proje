@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %0 | K1-A DENTEX indirme |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %45 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | ⬜ | %0 | K3-A Birleştirme kodu (sentetik veriyle) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). K4-E1 gerçek koşu: K6 pipeline (13 Ara) ve dondurulmuş ağırlıklar (15 Ara) bekleniyor |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 prova: `tani_tahmin` (K3, 11 Ara); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %0 | K5-A Göz oranı fonksiyonu |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %55 | K6-J1 sunum iskeleti; K6-D3 K3'ün `tani_tahmin()` teslimini bekliyor |
 
@@ -79,7 +79,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ✅ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ✅ |
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
-| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1 iskeleti hazır (`src/tufts/calistir.py`, sahte akışla 16 test); gerçek koşu K6-D ve dondurulmuş ağırlıkları bekliyor |
+| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1 iskeleti (`src/tufts/calistir.py`, 16 test) ve Colab defteri (`notebooks/04_tufts.ipynb`) hazır; K6-D akışı `main`'de (#20); prova `tani_tahmin`'i (K3, 11 Ara), gerçek koşu dondurulmuş ağırlıkları (15 Ara) bekliyor |
 | K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | 🟦 kod ve testler hazır (`src/tufts/numara_dogrulugu.py`; gerçek etiketle kendi kendini test %100); ölçüm model diş tahminlerini bekliyor |
 | K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 modelden bağımsız kısımlar yazıldı (`rapor/bolumler/K4_tufts.md`); sonuç başlıkları K4-E'yi bekliyor |
 | K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | ⬜ |
