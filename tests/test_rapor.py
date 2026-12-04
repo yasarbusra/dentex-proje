@@ -76,3 +76,62 @@ def test_hatali_rapor_yazilmaz(tmp_path):
 def test_goruntu_boyutu_uyusmazsa_hata(tmp_path):
     with pytest.raises(ValueError):
         rapor_yaz("z.png", 400, 320, ornek_bulgular(), MODEL, tmp_path, goruntu=np.zeros((100, 100), np.uint8))
+
+
+# --- K3-B5: tani_tahmin (S5) ---
+import types
+
+from src.report import tani_tahmin as tt
+
+
+def _sahte_sonuc(xyxy, conf, cls, boyut=(1300, 2800)):
+    return types.SimpleNamespace(boxes=types.SimpleNamespace(xyxy=xyxy, conf=conf, cls=cls), orig_shape=boyut)
+
+
+def test_tani_adlari_s5_alanlari_ve_sira():
+    s = _sahte_sonuc([[100, 200, 180, 400], [500, 200, 580, 400]], [0.4, 0.81], [3, 1])
+    liste = tt.sonuctan_liste(s)
+    assert [d["tani"] for d in liste] == ["derin çürük", "gömülü diş"]  # güvene göre azalan
+    assert all(set(d) == {"tani", "guven", "kutu"} for d in liste)
+
+
+def test_tani_kutu_kirpilir_ve_bos():
+    assert tt.sonuctan_liste(_sahte_sonuc([[-5, -3, 2900, 1400]], [0.5], [0]))[0]["kutu"] == [0.0, 0.0, 2800.0, 1300.0]
+    assert tt.sonuctan_liste(_sahte_sonuc([], [], [])) == []
+
+
+def test_tani_tahmin_ayarlari_ve_birlestir_girdisi(monkeypatch):
+    cagri = {}
+
+    class SahteModel:
+        def predict(self, kaynak, **kw):
+            cagri.update(kw, kaynak=kaynak)
+            # aynı dişe iki tanı: sınıf-bağımsız NMS kapalı olmalı
+            return [_sahte_sonuc([[10, 10, 50, 90], [11, 10, 50, 90]], [0.7, 0.6], [1, 2])]
+
+    monkeypatch.setattr(tt, "_model", lambda agirlik: SahteModel())
+    liste = tt.tani_tahmin("r.png", "w.pt", conf=0.25)
+    assert cagri["agnostic_nms"] is False and cagri["conf"] == 0.25 and cagri["imgsz"] == 1024
+    disler = [{"fdi": 36, "guven": 0.9, "kutu": [10, 10, 50, 90]}]
+    bulgular = birlestir(liste, disler)
+    assert [b["dis"] for b in bulgular] == [36, 36]
+
+
+# Pilot ağırlıkla gerçek görüntü (K3-B5). Yalnız Colab'da koşar: ağırlık Drive'da, görüntü indir() çıktısında.
+import os
+
+from src.common.yollar import drive_kok
+
+GERCEK_AGIRLIK = drive_kok() / "weights" / "tani_bulucu_h1.pt"
+GERCEK_GORUNTU = "/content/data/raw/images/val/val_28.png"  # 2872x1504, 11 etiketli tanı
+
+
+@pytest.mark.skipif(not (GERCEK_AGIRLIK.exists() and os.path.exists(GERCEK_GORUNTU)),
+                    reason="pilot ağırlık ya da val görüntüsü yok (yalnız Colab)")
+def test_tani_tahmin_gercek_agirlik_bicim_ve_orijinal_piksel():
+    liste = tt.tani_tahmin(GERCEK_GORUNTU, str(GERCEK_AGIRLIK), conf=0.25)
+    assert liste and all(set(d) == {"tani", "guven", "kutu"} for d in liste)
+    assert {d["tani"] for d in liste} <= set(tt.TANI_ADLARI)
+    # kutular 1024'lük girdide değil orijinal pikselde: en az biri 1024'ü aşar, hepsi görüntü içinde
+    assert max(d["kutu"][2] for d in liste) > 1024
+    assert all(0 <= x1 < x2 <= 2872 and 0 <= y1 < y2 <= 1504 for x1, y1, x2, y2 in (d["kutu"] for d in liste))
