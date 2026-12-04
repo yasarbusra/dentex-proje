@@ -33,7 +33,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
-| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | ⬜ | %31 | K1-A DENTEX indirme |
+| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %49 | H1 veri hattı tamam; sıradaki: K1-J EigenCAM + katman seçimi |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 prova: `tani_tahmin` (K3, 11 Ara); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
@@ -46,10 +46,10 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | ID | Paket | Sahip | Hafta / son gün | Bağımlı olduğu | Engellediği | Durum |
 |---|---|---|---|---|---|---|
-| K1-A | DENTEX indirme + JSON alan adlarının belgelenmesi | K1 | H1 · 2 Ara | — | K1-B | ⬜ |
-| K1-B | Pilot dönüşüm (~50 görüntü) | K1 | H1 · 3 Ara | K1-A, K6-B | K2-C, K3-B (pilot) | ⬜ |
-| K1-C | Tam dönüşüm + FDI görsel kontrol (20 görüntü) | K1 | H1 · 4 Ara | K1-B | K2-C, K3-B (tam) | ⬜ |
-| K1-D | Sızıntı kontrolü (MD5 + algısal hash) + sınıf istatistikleri | K1 | H1 · 5 Ara | K1-C | K6-F | ⬜ |
+| K1-A | DENTEX indirme + JSON alan adlarının belgelenmesi | K1 | H1 · 2 Ara | — | K1-B | ✅ |
+| K1-B | Pilot dönüşüm (~50 görüntü) | K1 | H1 · 3 Ara | K1-A, K6-B | K2-C, K3-B (pilot) | 🟦 B1 bitti; B2/B3 için K6'nın ⏭️ kararı bekleniyor |
+| K1-C | Tam dönüşüm + FDI görsel kontrol (20 görüntü) | K1 | H1 · 4 Ara | K1-B | K2-C, K3-B (tam) | ✅ |
+| K1-D | Sızıntı kontrolü (MD5 + algısal hash) + sınıf istatistikleri | K1 | H1 · 5 Ara | K1-C | K6-F | ✅ |
 | K1-E | CLAHE deneyi (ileri düzey) | K1 | H2 · 14 Ara | K1-C, K2-A, K3-B (karşılaştırma için tanı eğitimi) | — | ⬜ |
 | K1-F | Tufts hata analizi panelleri + sesli düşünme | K1 | H3 · 21 Ara | K4-E, K2-I, S8 | rapor | ⬜ |
 | K1-G | Temiz Colab'da README'ye göre baştan çalıştırma | K1 | H4 · 24 Ara | K6-D, README | teslim | ⬜ |
@@ -178,9 +178,9 @@ flowchart LR
 |---|---|---|---|---|
 | S0 ortak modül | K6 → herkes | 1 Ara (bugün; K1-B ve K2-A buna bağlı) | ✅ | — |
 | S1 YOLO verisi (pilot) | K1 → K2, K3 | 3 Ara | ⬜ | — |
-| S1 YOLO verisi (tam) | K1 → K2, K3 | 4 Ara | ⬜ | — |
-| S2 sızıntı raporu | K1 → K6 | 5 Ara | ⬜ | — |
-| S3 istatistikler | K1 → K3 | 5 Ara | ⬜ | — |
+| S1 YOLO verisi (tam) | K1 → K2, K3 | 4 Ara | ✅ Colab `/content/data/yolo/` + `results/veri/donusum_bilgisi.json` | — |
+| S2 sızıntı raporu | K1 → K6 | 5 Ara | ✅ `results/veri/{cakisma_raporu.csv,test_cikarilanlar.txt,sizinti_notu.md}` | — |
+| S3 istatistikler | K1 → K3 | 5 Ara | ✅ `results/veri/{sinif_dagilimi.csv,goruntu_boyutlari.csv}` | — |
 | S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | 🟦 `son_islem` (#9) ve `dis_tahmin` (#11) `main`'de; ağırlık 15 Ara | — |
 | S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` dal `k3/tani-tahmin` (Colab'da `tani_bulucu_h1.pt` ile doğrulandı); ağırlık 15 Ara | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ✅ kod `main`'de (#4); örnek `results/tani_bulucu/ornek_rapor.json` | — |

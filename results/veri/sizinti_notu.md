@@ -20,3 +20,7 @@ Yani aynı görüntü değiller, ama aynı hastanın başka çekimi olabilirler.
 `indir.py` bunu atlıyor, val = 50.
 
 **Plandan sapma (K1-A2):** veri Drive'a değil Colab diskine iniyor (ölçüm: ~52 MB/s, ~5 dk). Gerekçe `src/data/indir.py` başında.
+
+## Gözle doğrulama kararı (K1-D2, 2026-12-04)
+- **`test_239.png` ↔ `train_22.png` (pHash mesafe=4):** `test_239` çok sayıda parlak dolgu/kuron içeriyor, `train_22` dolgusuz (benzerlik yalnızca VistaPano cihaz çerçevesinden). **Karar: farklı hastalar, `korundu`.**
+- **`val_40.png` ↔ `train_352.png` (pHash mesafe=4):** `val_40` alt arka dişleri eksik ve tel yok, `train_352` alt-üst ön dişlerde sabit tel (retainer) içeriyor. **Karar: farklı hastalar, `korundu`.**
