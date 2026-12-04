@@ -76,3 +76,42 @@ def test_hatali_rapor_yazilmaz(tmp_path):
 def test_goruntu_boyutu_uyusmazsa_hata(tmp_path):
     with pytest.raises(ValueError):
         rapor_yaz("z.png", 400, 320, ornek_bulgular(), MODEL, tmp_path, goruntu=np.zeros((100, 100), np.uint8))
+
+
+# --- K3-B5: tani_tahmin (S5) ---
+import types
+
+from src.report import tani_tahmin as tt
+
+
+def _sahte_sonuc(xyxy, conf, cls, boyut=(1300, 2800)):
+    return types.SimpleNamespace(boxes=types.SimpleNamespace(xyxy=xyxy, conf=conf, cls=cls), orig_shape=boyut)
+
+
+def test_tani_adlari_s5_alanlari_ve_sira():
+    s = _sahte_sonuc([[100, 200, 180, 400], [500, 200, 580, 400]], [0.4, 0.81], [3, 1])
+    liste = tt.sonuctan_liste(s)
+    assert [d["tani"] for d in liste] == ["derin çürük", "gömülü diş"]  # güvene göre azalan
+    assert all(set(d) == {"tani", "guven", "kutu"} for d in liste)
+
+
+def test_tani_kutu_kirpilir_ve_bos():
+    assert tt.sonuctan_liste(_sahte_sonuc([[-5, -3, 2900, 1400]], [0.5], [0]))[0]["kutu"] == [0.0, 0.0, 2800.0, 1300.0]
+    assert tt.sonuctan_liste(_sahte_sonuc([], [], [])) == []
+
+
+def test_tani_tahmin_ayarlari_ve_birlestir_girdisi(monkeypatch):
+    cagri = {}
+
+    class SahteModel:
+        def predict(self, kaynak, **kw):
+            cagri.update(kw, kaynak=kaynak)
+            # aynı dişe iki tanı: sınıf-bağımsız NMS kapalı olmalı
+            return [_sahte_sonuc([[10, 10, 50, 90], [11, 10, 50, 90]], [0.7, 0.6], [1, 2])]
+
+    monkeypatch.setattr(tt, "_model", lambda agirlik: SahteModel())
+    liste = tt.tani_tahmin("r.png", "w.pt", conf=0.25)
+    assert cagri["agnostic_nms"] is False and cagri["conf"] == 0.25 and cagri["imgsz"] == 1024
+    disler = [{"fdi": 36, "guven": 0.9, "kutu": [10, 10, 50, 90]}]
+    bulgular = birlestir(liste, disler)
+    assert [b["dis"] for b in bulgular] == [36, 36]
