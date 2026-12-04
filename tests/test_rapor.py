@@ -115,3 +115,23 @@ def test_tani_tahmin_ayarlari_ve_birlestir_girdisi(monkeypatch):
     disler = [{"fdi": 36, "guven": 0.9, "kutu": [10, 10, 50, 90]}]
     bulgular = birlestir(liste, disler)
     assert [b["dis"] for b in bulgular] == [36, 36]
+
+
+# Pilot ağırlıkla gerçek görüntü (K3-B5). Yalnız Colab'da koşar: ağırlık Drive'da, görüntü indir() çıktısında.
+import os
+
+from src.common.yollar import drive_kok
+
+GERCEK_AGIRLIK = drive_kok() / "weights" / "tani_bulucu_h1.pt"
+GERCEK_GORUNTU = "/content/data/raw/images/val/val_28.png"  # 2872x1504, 11 etiketli tanı
+
+
+@pytest.mark.skipif(not (GERCEK_AGIRLIK.exists() and os.path.exists(GERCEK_GORUNTU)),
+                    reason="pilot ağırlık ya da val görüntüsü yok (yalnız Colab)")
+def test_tani_tahmin_gercek_agirlik_bicim_ve_orijinal_piksel():
+    liste = tt.tani_tahmin(GERCEK_GORUNTU, str(GERCEK_AGIRLIK), conf=0.25)
+    assert liste and all(set(d) == {"tani", "guven", "kutu"} for d in liste)
+    assert {d["tani"] for d in liste} <= set(tt.TANI_ADLARI)
+    # kutular 1024'lük girdide değil orijinal pikselde: en az biri 1024'ü aşar, hepsi görüntü içinde
+    assert max(d["kutu"][2] for d in liste) > 1024
+    assert all(0 <= x1 < x2 <= 2872 and 0 <= y1 < y2 <= 1504 for x1, y1, x2, y2 in (d["kutu"] for d in liste))
