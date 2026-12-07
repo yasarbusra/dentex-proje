@@ -13,6 +13,11 @@ runs/
 # Tufts verisi hiçbir koşulda depoya girmez (lisans)
 **/tufts_veri/
 **/Tufts/
+# büyük/küçük harf duyarsız dosya sistemlerinde (macOS, Windows) yukarıdaki kural kod klasörünü de dışlar
+!src/tufts/
+src/tufts/**/*.jpg
+src/tufts/**/*.JPG
+src/tufts/**/*.png
 *tufts*.png
 *tufts*.jpg
 

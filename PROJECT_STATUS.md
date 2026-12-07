@@ -38,7 +38,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | ⬜ | %12 | K5-A Göz oranı fonksiyonu |
-| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %55 | K6-J1 sunum iskeleti; K6-D3 K3'ün `tani_tahmin()` teslimini bekliyor |
+| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
 
@@ -98,7 +98,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | 🟨 |
 | K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | ⬜ |
 | K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | ⬜ |
-| K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | ⬜ |
+| K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | 🟦 J1 bitti (iskelet ve şablon) |
 
 ## 3. Bağımlılık grafiği
 
@@ -215,6 +215,7 @@ flowchart LR
 | D-18 | K6 yükü sunum nedeniyle dengelendi: EigenCAM + katman seçimi K1'e (K6-E → K1-J); Tufts dikkat haritaları ve (ops.) Grad-CAM K2'ye (K6-G → K2-I, K6-H → K2-J); ana rapor birleştirme K3'e (K6-I2 → K3-I). K6 sayı izlenebilirliği ve teslim listesini tutar. | K1 H2–H3'te, K2 H3'te, K3 H3'te en boş; K6 H4'te sunumla dolu | Koordinatör kararı, 2026-12-01 |
 | D-19 | Pipeline'ın çağırdığı iki çıkarım fonksiyonu sözleşmeye eklendi: `dis_tahmin()` (K2, S4) ve `tani_tahmin()` (K3, S5). `tani_tahmin()` önceki planlarda dosya olarak vardı, adım olarak yoktu | S7 çağırabilsin diye | Bu plan, 2026-12-01 |
 | D-20 | Diş bulucu hiç diş bulmazsa S6'da `dis` ve `dis_kutusu` `null` olabilir (`dusuk_guven: true`); K4 bu bulguda `kutu_*` olarak tanı kutusunu yazar ve `dis_fdi`'yi boş bırakır; K5 `kaynak=model` + boş `dis_fdi` satırlarını diş bazlı hesaba almaz, sayısını raporlar | K3-A1'de zaten böyle; S6 örneği ve K4/K5 kodu bunu varsaymıyordu | Bu plan, 2026-12-01 |
+| D-21 | S6 rapor dosya adı: `<görüntü adı, uzantısız>.json`; `goruntu` alanı uzantılı dosya adı. Mevcut davranışın yazıya dökülmesi; sözleşme sürümü değişmedi | K4'ün sorusu (`docs/BULGULAR.md` 2026-12-02); `rapor_yaz` zaten böyle yazıyor | K6, 2026-12-03 |
 
 ## 6. Veri seti ve model bilgileri
 
@@ -267,3 +268,5 @@ Lisans: CC BY-NC-SA 4.0, atıf zorunlu. Boyut ≈ 11.8 GB.
 7. **Sunum tarihi bilinmiyor** (`<sunum tarihi>`). Planlardaki sunum adımları 24 Aralık içerik teslimine ve 28 Aralık teslim tarihine göre yazıldı; tarih belli olunca K6 `grep -rn "<sunum tarihi>" plans PROJECT_STATUS.md` ile yer tutucuları bulup doldurur. Tarih 28 Aralık'tan önceyse içerik teslimi `sunum tarihi − 4 gün`e çekilir.
 8. **Tufts görseli içeren slaytlar:** Lisans, Tufts verisinin açık ortama çıkmasını yasaklıyor (Kural 8). Sunumda Tufts röntgeni/maskesi/göz haritası gösterilecekse izin ve paylaşım biçimi ekip/danışmanla teyit edilmeli; o zamana dek Tufts görselleri yalnızca Drive'da, kısıtlı erişimle tutulur.
 9. **Çoklu sahipli `src/dikkat/` klasörü:** `eigencam.py` K1, `tufts_haritalari.py` ve `gradcam.py` K2'de. K2'nin kodu K1'in `eigencam_haritasi()` fonksiyonunu çağırır; imzası S10'da sabit.
+10. **Tufts dış testinin kapsamı daraldı (K4 bulgusu, 2026-12-01):** Tufts'ta çürük ve derin çürük etiketi yok. K4'ün önerisi: ana dış test ölçütü periapikal lezyon duyarlılığı olsun (210 görüntüde 217 nesne); modelin çürük ve derin çürük tanıları yanlış alarm sayılmasın, "karşılaştırılacak etiket yok" notuyla ayrı raporlansın; raporda sınırlılık olarak yazılsın. **Ekip kararı bekliyor.** Ayrıntı: `docs/TUFTS_VERI_YAPISI.md` §6, §11.1.
+11. **Perikoronal lezyon ↔ gömülü diş:** Eşleme yalnızca keşif analizi olarak sabitlendi (K4-C); ana dış teste girmiyor. Danışmana sorulacak: "Perikoronal lezyon etiketini gömülü diş tespitinin kanıtı olarak kullanabilir miyiz?" Ayrıntı: `docs/TUFTS_VERI_YAPISI.md` §10.3, §11.2.

@@ -1,7 +1,43 @@
 # Proje sonu sunumu
 
 > **Sahibi:** K6. Sunumu K6 hazırlar, ekip birlikte sunar. Sunum tarihi: `<sunum tarihi>`.
-> Ayrıntılı adımlar: [plans/K6.md](../plans/K6.md) (K6-J). Bu dosya K6-J1'de tamamlanır.
+> Ayrıntılı adımlar: [plans/K6.md](../plans/K6.md) (K6-J).
+
+## Araç
+
+**Google Slides.** Altı kişi aynı anda düzenleyip yorum yazabilir. [sablon/sunum_sablonu.pptx](sablon/sunum_sablonu.pptx) Drive'a yüklenir, Google Slaytlar ile açılır ve *Dosya → Google Slaytlar olarak kaydet* ile ortak dosyaya çevrilir. Depoya yalnız dışa aktarımlar konur: `taslak/` altına `.pptx`, `final/` altına `.pptx` ve PDF yedek. Dışa aktarmadan önce Tufts kuralı uygulanır.
+
+## Akış ve slayt bütçesi
+
+Sunum tarihi ve süresi **henüz belli değil**. Aşağıdaki süreler **15 dakika varsayımıdır**; sınır netleşince bu tablo ve konuşmacı notları güncellenir.
+
+| Slayt | Bölüm | Sunan | Süre (varsayım) |
+|---|---|---|---|
+| 1 | Kapak | K6 | 0,5 dk |
+| 2 | Araştırma soruları (S1–S3) | K6 | 1,5 dk |
+| 3–4 | Veri | K1 | 2 dk |
+| 5–6 | Diş bulucu ve numaralandırma | K2 | 2 dk |
+| 7–8 | Tanı ve dental rapor | K3 | 2 dk |
+| 9–10 | Tufts dış test | K4 | 2 dk |
+| 11–12 | Göz analizi | K5 | 2 dk |
+| 13 | Sonuç ve sınırlılıklar | K6 | 2,5 dk |
+| 14 | Atıflar | K6 | 0,5 dk |
+
+Kişi başına en çok 2 slayt.
+
+## Görsel stil
+
+- 16:9. Yazı tipi **Arial**; başlık 30 pt kalın, gövde 20 pt (en az 18 pt), kaynak ve alt not 11 pt.
+- Renkler: lacivert `#12263F` (başlık, kapak zemini), mavi `#1F6FB2` (üst şerit), koyu gri `#222222` (metin), gri `#6B7280` (alt not).
+- Her sonuç slaytında tek cümlelik ana mesaj, en çok 3 madde ve `Kaynak:` satırında CSV yolu.
+- "Araştırma prototipi; klinik kullanım için değildir." notu slaytlarda kalır.
+
+## Grafik stili
+
+- Tanı renkleri rapor görselleriyle aynıdır (`src/report/rapor.py`): çürük `#E67E22`, derin çürük `#C0392B`, periapikal lezyon `#8E44AD`, gömülü diş `#27AE60`.
+- Renk tek başına anlam taşımaz: çubuk ve çizgiler doğrudan etiketlenir.
+- Çubuk grafiklerde eksen sıfırdan başlar; güven aralığı varsa gösterilir; ondalık basamak sayısı grafik içinde sabittir.
+- Grafikte veri seti, bölme (val / test) ve görüntü sayısı yazar. Yarışma kıyası "yaklaşık" diye etiketlenir.
 
 ## Kim ne teslim eder
 
