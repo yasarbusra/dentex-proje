@@ -121,7 +121,7 @@ Ağırlık: `<KOK>/weights/tani_bulucu_final.pt` (15 Aralık'ta dondurulur). Aya
 
 ## S6 — Dental rapor JSON'u · Üreten: K3 · Tüketen: K4, K5, K6 · Sürüm 1
 
-Her görüntü için `<cikti_klasoru>/<goruntu_adi>.json`:
+Her görüntü için `<cikti_klasoru>/<goruntu_adi>.json`. `<goruntu_adi>` görüntü dosyasının **uzantısız** adıdır (`12.JPG` → `12.json`, `val_0.png` → `val_0.json`); JSON içindeki `goruntu` alanı **uzantılı** dosya adıdır:
 
 ```json
 {

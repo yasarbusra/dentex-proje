@@ -141,9 +141,13 @@ def test_tufts_kosusu_bu_akisi_cagirir(ortam, sahte_dis):
 
     kok = ortam["kok"] / "Tufts"
     (kok / "Radiographs").mkdir(parents=True)
+    tw, th = 1615, 840  # Tufts röntgen boyutu; eşik dosyasındaki imgsz=640'tan farklı
     for i in (1, 2):
-        Image.fromarray(np.full((H, W), 90, np.uint8)).save(kok / "Radiographs" / f"{i}.JPG")
+        Image.fromarray(np.full((th, tw), 90, np.uint8)).save(kok / "Radiographs" / f"{i}.JPG")
     a, cikti = ortam["ayar"], ortam["kok"] / "tufts_rapor"
     kayit = tufts.tufts_calistir(cikti, a["dis_agirlik"], a["tani_agirlik"], a["esik_dis"], a["esik_tani"],
                                  veri=TuftsVeri(kok))
     assert kayit["gecerli_rapor"] == 2 and not list(cikti.glob("*.png"))
+    rapor = oku(cikti / "1.json")  # uzantısız dosya adı, uzantılı "goruntu" (S6)
+    assert (rapor["goruntu"], rapor["genislik"], rapor["yukseklik"]) == ("1.JPG", tw, th)
+    assert rapor["bulgular"][0]["kutu"] == TANI["kutu"] and rapor["bulgular"][0]["dis_kutusu"] == DIS["kutu"]
