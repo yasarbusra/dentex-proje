@@ -1,0 +1,65 @@
+# Önceden kayıtlı test planı (K5-D1)
+
+> Sahibi: K5 · Yazıldığı tarih: 2026-12-07 · Branch: `k5/istatistik`
+> Bu dosya **gerçek model çıktıları görülmeden** commit'lendi: S9 (`eslesme.csv`, model koşusu 15–18 Ara) ve S10 (dikkat haritaları, 18 Ara) henüz üretilmedi. Yazılırken bilinen tek sonuç, K4'ün **modelsiz** ön denemesi (`docs/TUFTS_VERI_YAPISI.md` §11.4, §11.6: Tufts maskeleriyle lezyonlu diş ve sağlam diş karşılaştırması) idi; bu deneme hipotez testi değildir.
+> Bu plandan her sapma `results/analiz/testler.csv` dosyasında ayrı bir sütunda ve rapor bölümünde gerekçesiyle yazılır (K5-F5).
+
+## 1. Genel kurallar
+
+| Konu | Karar |
+|---|---|
+| Anlamlılık düzeyi | α = 0.05 |
+| Yön | Bütün doğrulayıcı testler **çift yönlü**; etkinin yönü ayrıca raporlanır |
+| Çoklu test | Doğrulayıcı aileye (§3) Holm düzeltmesi; `testler.csv`'de her satırda `p_ham` ve `p_holm` |
+| Bağımsızlık (D-14) | Aynı röntgendeki dişler bağımsız sayılmaz. Her diş düzeyi sonucun yanında **görüntü düzeyinde küme bootstrap** güven aralığı verilir |
+| Bootstrap | Görüntüler yerine koyarak yeniden örneklenir; 1000 tekrar; `seed=42`; yüzdelik %95 güven aralığı |
+| Etki büyüklüğü | Mann–Whitney: rank-biserial r · Wilcoxon: medyan fark (+ eşleşmiş rank-biserial r) |
+| Tekrarlanabilirlik | Bütün rastgelelik `seed=42`; aynı girdiyle iki koşu birebir aynı sonucu verir |
+| Göz oranı | `goz_orani(harita, kutu)` (`results/analiz/goz_orani_tanimi.md`) |
+| Harita ölçütleri | CC, SIM, KL (G = uzman, M = model ya da taban; KL'de ε = 1e-7). Haritaların toplamı 1 |
+| Taban haritalar | Bir-dışarıda ortalama uzman haritası ve merkez haritası (`sigma_orani=0.25`), `src/analysis/taban.py` |
+
+## 2. Önceden kayıtlı veri kararları
+
+Bu kararlar `docs/BULGULAR.md`'deki K4 → K5 bulgularına (2026-12-01) verilen cevaplardır.
+
+| # | Konu | Karar | Gerekçe |
+|---|---|---|---|
+| V1 | Bakış noktası yok (§11.5) | NSS ve AUC-Judd hesaplanmaz; K5-E3 ⏭️ (K6 işaretler). Yalnızca CC, SIM, KL kullanılır | Veride bakış noktası yok; haritadan nokta üretmek savunulamaz |
+| V2 | Tek öğrenci (§10.4, §11.9) | K5-G yapılır. Sonuç "tek bir gözlemcinin uzmanla uyumu" olarak raporlanır, "insan tavanı" denmez; "tek gözlemci" raporda sınırlılık olarak yazılır. K5-G **keşif** analizidir, doğrulayıcı aileye girmez | Veri hazır; tek kişi bir grubu temsil etmez |
+| V3 | Boş göz haritası (`BosGozHaritasi`) | Hata yakalanır, görüntü o analizden dışlanır, dışlanan sayı raporlanır. Yerine düzgün ya da başka bir harita konmaz. Gerçek veride yalnızca 2 öğrenci haritasında görülür; uzman analizi etkilenmez | Boş haritayı doldurmak veri uydurmak olur |
+| V4 | Görüntü 449 (§10.5) | Görüntü numarasına göre dışlama **yapılmaz**. Dışlamalar yalnızca bu plandaki genel kurallarla yapılır (V7). 449'daki lezyonlar çene eklemindedir, "Non-Odontogenic" kategorisindedir ve hiçbir diş kutusuna değmez; bu kurallarla diş bazlı gruplara girmemesi beklenir. K5-C/F'de bu sayılarak doğrulanır | Sonuca bakarak tek görüntü çıkarmak seçim yanlılığı yaratır |
+| V5 | Düşük harita değerleri (§11.4) | **Ham** göz haritası kullanılır, eşikleme veya kırpma yapılmaz. Raporda tek cümle: "5'in altındaki değerleri sıfırlamak sonucu değiştirmedi (sıra korelasyonu 0,9998, K4 ölçümü)" | Sonucu değiştirmiyor; keyfi bir eşik eklemez |
+| V6 | Bir lezyon birden çok dişe değiyor (§11.7) | **Ana analiz:** `dogru` grubuna lezyon başına yalnızca **en çok örtüştüğü diş** girer (S9'a önerilen isteğe bağlı `en_cok_ortusen` sütunu; K4 ekler, K6 onaylar). Lezyonun değdiği bütün dişleri alan "gevşek" ek analiz **zorunlu değildir**; zaman kalırsa keşif analizi olarak eklenir | Aynı lezyonu 2–4 kez saymak grubu şişirir ve bağımlılığı artırır |
+| V7 | Genel dışlamalar | (a) `kaynak=model` ve `dis_fdi` boş satırlar diş bazlı orana alınmaz (D-20). (b) Görüntü dışında kalan kutu (`goz_orani` → `nan`) alınmaz. (c) Hiçbir diş kutusuna değmeyen lezyonlar diş bazlı analize girmez (§11.7'de 200 görüntüden 8'i). Her dışlamanın sayısı grup başına raporlanır | Kurallar sonuçtan bağımsız ve önceden belli |
+
+**V6 için yedek kural:** K5-F başladığında (18 Ara) S9'da `en_cok_ortusen` sütunu yoksa, K5 bunu `docs/BULGULAR.md`'ye K4'e yazar ve H3'ü sütun gelene kadar bekletir. Süre yetmezse H3 gevşek tanımla koşulur ve `testler.csv`'de **plan sapması** olarak işaretlenir.
+
+## 3. Doğrulayıcı aile (Holm düzeltmesi bu 5 teste uygulanır)
+
+| Kimlik | Hipotez (sıfır hipotezi H0) | Veri / birim | Test | Çıktı |
+|---|---|---|---|---|
+| **H3** | Uzman göz oranı `dogru` ve `yanlis_alarm` gruplarında aynı dağılımdan gelir | S9 + S8; birim diş (`oran_uzman`) | Mann–Whitney U, çift yönlü (proje belgesindeki test) + grup medyan farkı için görüntü düzeyinde küme bootstrap %95 GA. İkisi çelişirse (p < 0.05 ama GA 0'ı içeriyor, ya da tersi) raporda açıkça yazılır ve yorum GA'ya dayanır | `testler.csv`, `goz_orani_gruplar.csv` |
+| **H4-CC** | Model dikkat haritasının uzman haritasına benzerliği (CC), bir-dışarıda ortalama haritanın uzman haritasına benzerliğiyle aynıdır | S10 + S8; birim görüntü | Wilcoxon işaretli sıra, eşleşmiş (model↔uzman vs ortalama↔uzman), çift yönlü | `testler.csv`, `harita_benzerlik.csv` |
+| **H4-SIM** | Aynısı, SIM ile | aynı | aynı | aynı |
+| **H4-KL** | Aynısı, KL ile (düşük = daha benzer) | aynı | aynı | aynı |
+| **H4-dis** | Modelin tanı koyduğu dişlerde uzman göz oranı, ortalama haritanın aynı kutudaki oranıyla aynıdır | S9 (`kaynak=model`, `dogru` + `yanlis_alarm`) + S8; birim görüntü | Her görüntüde `oran_uzman − oran_ortalama` farklarının medyanı alınır; bu görüntü medyanları üzerinde tek örneklem Wilcoxon (0'a karşı), çift yönlü + diş düzeyi medyan fark için küme bootstrap %95 GA (D-14, K5-F4) | `testler.csv` |
+
+- `harita_benzerlik.csv`'deki `fark` sütunu = model − ortalama_harita (KL için negatif fark, modelin daha benzer olduğu anlamına gelir).
+- **S10 gelmezse** (K2-I gecikmesi): H4-CC/SIM/KL "yapılamadı (ikincil)" olarak raporlanır ve aileden çıkar; Holm koşulan testlere uygulanır. Ana ölçüt (H3, H4-dis) etkilenmez (D-10).
+- Model dikkat haritaları K1'in sabitlediği `model.15` katmanından gelir (`results/dikkat/katman_secimi.md`); katman sonuca bakılarak değiştirilmez.
+
+## 4. Betimsel ve keşif analizleri (Holm ailesine girmez, p değeri "keşif" etiketiyle verilir)
+
+1. **Dört grup tablosu** (`goz_orani_gruplar.csv`, S12): `dogru`, `yanlis_alarm`, `kacirilan`, `saglikli_rastgele` için n, medyan, ortalama ve küme bootstrap %95 GA; uzman, ortalama ve merkez haritasıyla ayrı ayrı.
+2. **Merkez haritası:** H4 karşılaştırmaları merkez haritasıyla da raporlanır (model↔uzman vs merkez↔uzman).
+3. **Mann–Whitney'nin diş düzeyi varyantları** (ör. `kacirilan` vs `dogru`): yalnızca ek bilgi.
+4. **K5-C2 provası** (Tufts maskesine değen diş vs rastgele sağlam diş, model yok): akıl sağlığı kontrolü; rapora hipotez testi olarak girmez.
+5. **K5-G** (V2): öğrenci↔uzman ile model↔uzman CC/SIM/KL kıyası, betimsel + keşif Wilcoxon.
+6. **V6 gevşek tanım:** Zaman kalırsa, H3'ün lezyonun değdiği bütün dişlerle tekrarı.
+
+## 5. Bu planla yapılmayacaklar
+
+- Test, eşik, katman veya grup tanımı sonuçlara bakılarak değiştirilmez; değişirse sapma olarak yazılır.
+- Göz haritasından zaman yorumu yapılmaz ("uzman önce şuraya baktı" denmez).
+- Dikkat haritası göz haritasıyla aynı şey sayılmaz; benzerlik "model doğru sebeple biliyor" diye klinik iddiaya çevrilmez.
