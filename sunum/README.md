@@ -51,7 +51,7 @@ Her kişi içeriğini **24 Aralık**'ta, kendi dosyasında teslim eder:
 | K4 | `rapor/bolumler/K4_sunum.md` | Başka hastanede çalışıyor mu? (Tufts) |
 | K5 | `rapor/bolumler/K5_sunum.md` | Doğru sebeple mi biliyor? (göz analizi) |
 
-İçerik: sonuç tabloları (CSV yolları), 1–2 slaytlık özet (tek cümlelik ana mesaj + en çok 3 madde), en çok 3 görsel, atıf. Şablon `sunum_icerik_sablonu.md` (K6-J2, 15 Aralık).
+İçerik: sonuç tabloları (CSV yolları), 1–2 slaytlık özet (tek cümlelik ana mesaj + en çok 3 madde), en çok 3 görsel, atıf. Şablon: [sunum_icerik_sablonu.md](sunum_icerik_sablonu.md).
 
 ## Klasörler
 
