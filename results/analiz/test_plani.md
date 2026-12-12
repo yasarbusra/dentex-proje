@@ -16,7 +16,7 @@
 | Etki büyüklüğü | Mann–Whitney: rank-biserial r · Wilcoxon: medyan fark (+ eşleşmiş rank-biserial r) |
 | Tekrarlanabilirlik | Bütün rastgelelik `seed=42`; aynı girdiyle iki koşu birebir aynı sonucu verir |
 | Göz oranı | `goz_orani(harita, kutu)` (`results/analiz/goz_orani_tanimi.md`) |
-| Harita ölçütleri | CC, SIM, KL (G = uzman, M = model ya da taban; KL'de ε = 1e-7). Haritaların toplamı 1 |
+| Harita ölçütleri | CC, SIM, KL (G = uzman, M = model ya da taban; KL'de ε = 2.2e-16, makine epsilonu; ilk kayıtta 1e-7 idi, veri görülmeden değiştirildi → §6). Haritaların toplamı 1 |
 | Taban haritalar | Bir-dışarıda ortalama uzman haritası ve merkez haritası (`sigma_orani=0.25`), `src/analysis/taban.py` |
 
 ## 2. Önceden kayıtlı veri kararları
@@ -63,3 +63,11 @@ Bu kararlar `docs/BULGULAR.md`'deki K4 → K5 bulgularına (2026-12-01) verilen 
 - Test, eşik, katman veya grup tanımı sonuçlara bakılarak değiştirilmez; değişirse sapma olarak yazılır.
 - Göz haritasından zaman yorumu yapılmaz ("uzman önce şuraya baktı" denmez).
 - Dikkat haritası göz haritasıyla aynı şey sayılmaz; benzerlik "model doğru sebeple biliyor" diye klinik iddiaya çevrilmez.
+
+## 6. Veri görülmeden yapılan değişiklikler
+
+İlk kayıt `5c6765f` (2026-12-07). Aşağıdaki değişiklikler S9 ve S10 üretilmeden, yalnızca sentetik verilerle yapılan ölçümlere dayanarak yapıldı. Plan sapması değildir; rapor bölümünde (K5-H1) yöntem kısmında belirtilir.
+
+| Tarih | Ne değişti | Eski → yeni | Gerekçe ve kanıt |
+|---|---|---|---|
+| 2026-12-12 | KL'deki ε | 1e-7 → 2.2e-16 (`np.finfo(float).eps`) | Tufts haritası 1615 × 840 ve toplamı 1, yani ortalama piksel değeri ≈ 7.4e-7; ε = 1e-7 bununla aynı büyüklükte. Sentetik haritalarla ölçüm (K5-E1): ε = 1e-7 iken KL(G, G) = −0.10 ile −0.13 arası (sıfır olmalı); bir merkez haritasına karşı KL 2.48 yerine 1.40, daha geniş olanda 1.04 yerine 0.82. Sıkışma haritanın odaklılığına bağlı olduğu için H4-KL'de model ile ortalama harita farklı etkilenebilirdi. 2.2e-16, Bylinskii ve ark.'nın özgün kodundaki değer; bununla KL(G, G) = 0. Test: `tests/test_analiz_benzerlik.py::test_kl_epsilon_makine_epsilonu_ve_tufts_boyutunda_kl_sifir` |
