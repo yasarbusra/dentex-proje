@@ -136,3 +136,85 @@ def test_cikti_son_islem_girdisi_olarak_kullanilabilir():
     s = sahte_sonuc([[1050, 600, 1110, 760], [1130, 600, 1190, 760]], [0.9, 0.4], [16, 16])  # iki "31"
     duzeltilmis = son_islem(tahmin.sonuctan_liste(s))
     assert sorted(d["fdi"] for d in duzeltilmis) == [31, 32]
+
+
+# --- Tufts dikkat haritaları (src/dikkat/tufts_haritalari.py, K2-I). Tufts, GPU ve model gerektirmez: sahte veri ---
+import json
+
+import numpy as np
+import pytest
+
+from src.dikkat import tufts_haritalari as th
+
+
+class SahteTufts:
+    def __init__(self, n=5, boyut=(8, 12)):
+        self.k, self.boyut = [f"{i}" for i in range(1, n + 1)], boyut
+
+    def tufts_listele(self):
+        return list(self.k)
+
+    def goruntu_yukle(self, kimlik):
+        return np.full(self.boyut, int(kimlik), dtype=np.uint8)
+
+
+def duzgun_harita(agirlik, goruntu, katman):
+    h = np.random.default_rng(int(goruntu[0, 0])).random(goruntu.shape[:2]).astype(np.float32)
+    return (h / h.sum(dtype=np.float64)).astype(np.float32)
+
+
+def _agirlik(tmp_path):
+    a = tmp_path / "tani_bulucu_final.pt"
+    a.write_bytes(b"agirlik")
+    return a
+
+
+def test_tufts_haritalari_s10_dosyalari(tmp_path):
+    a = _agirlik(tmp_path)
+    kayit = th.tufts_haritalari_uret(tmp_path / "cikti", a, veri=SahteTufts(), parca=2,
+                                      yerel_klasor=tmp_path / "yerel", harita_fn=duzgun_harita, bekle=0)
+    assert kayit["toplam_harita"] == 5 and kayit["katman"] == "model.15"
+    h = np.load(tmp_path / "cikti" / "3.npy")
+    assert h.shape == (8, 12) and h.dtype == np.float32 and (h >= 0).all()
+    assert abs(float(h.sum(dtype=np.float64)) - 1) < 1e-6
+    assert json.loads((tmp_path / "cikti" / "kayit.json").read_text(encoding="utf-8"))["agirlik_md5"] == th.md5(a)
+
+
+def test_tufts_haritalari_yeniden_baslatinca_atlar(tmp_path):
+    a, veri = _agirlik(tmp_path), SahteTufts()
+    th.tufts_haritalari_uret(tmp_path / "c", a, veri=veri, n=3, yerel_klasor=tmp_path / "y", harita_fn=duzgun_harita, bekle=0)
+    kayit = th.tufts_haritalari_uret(tmp_path / "c", a, veri=veri, yerel_klasor=tmp_path / "y",
+                                      harita_fn=duzgun_harita, bekle=0)
+    son = kayit["calistirmalar"][-1]
+    assert son["atlanan"] == 3 and son["uretilen"] == 2 and kayit["toplam_harita"] == 5
+
+
+def test_tufts_haritalari_bozuk_harita_yazilmaz(tmp_path):
+    def toplam_iki(agirlik, goruntu, katman):
+        return np.full(goruntu.shape, 2.0 / goruntu.size, dtype=np.float32)
+    with pytest.raises(AssertionError):
+        th.tufts_haritalari_uret(tmp_path / "c", _agirlik(tmp_path), veri=SahteTufts(), yerel_klasor=tmp_path / "y",
+                                 harita_fn=toplam_iki, bekle=0)
+    assert not list((tmp_path / "c").glob("*.npy"))
+
+
+def test_tufts_haritalari_md5_ve_katman_korunur(tmp_path):
+    a = _agirlik(tmp_path)
+    with pytest.raises(ValueError):
+        th.tufts_haritalari_uret(tmp_path / "c", a, veri=SahteTufts(), beklenen_md5="0" * 32,
+                                 yerel_klasor=tmp_path / "y", harita_fn=duzgun_harita)
+    th.tufts_haritalari_uret(tmp_path / "c", a, veri=SahteTufts(), n=1, yerel_klasor=tmp_path / "y",
+                             harita_fn=duzgun_harita, bekle=0)
+    with pytest.raises(ValueError):
+        th.tufts_haritalari_uret(tmp_path / "c", a, katman="model.21", veri=SahteTufts(), yerel_klasor=tmp_path / "y",
+                                 harita_fn=duzgun_harita, bekle=0)
+
+
+def test_tufts_haritalari_drive_hatasi_kaydedilir(tmp_path, monkeypatch):
+    def bozuk(a, b):
+        raise OSError(95, "Operation not supported")
+    monkeypatch.setattr(th.shutil, "copyfile", bozuk)
+    kayit = th.tufts_haritalari_uret(tmp_path / "c", _agirlik(tmp_path), veri=SahteTufts(), n=2,
+                                      yerel_klasor=tmp_path / "y", harita_fn=duzgun_harita, bekle=0)
+    assert kayit["calistirmalar"][-1]["yazilamayan"] == ["1", "2"]
+    assert (tmp_path / "y" / "1.npy").exists()  # yerel kopya kaybolmaz
