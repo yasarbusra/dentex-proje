@@ -1,6 +1,6 @@
 # Model doğru sebeple mi biliyor? Göz analizi
 
-> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-12).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Sonuç başlıkları K5-F (gerçek model çıktılarıyla analiz, 18–20 Ara) tamamlanınca doldurulacak; bu sürümde **hiçbir sonuç sayısı yoktur**.
+> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-12).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Sonuç başlıkları K5-F (gerçek model çıktılarıyla analiz, 18–20 Ara) tamamlanınca doldurulacak. Bu sürümdeki tek sonuç, model içermeyen akıl sağlığı kontrolüdür (§4.7, K5-C2); model sonucu yoktur.
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar ve grafikler yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -120,7 +120,7 @@ Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim tes
 
 ## 4. Sonuçlar
 
-> **K5-F'den sonra doldurulacak.** Her sayı `results/analiz/` altındaki bir CSV satırından gelecek (S12). Bu taslakta sonuç sayısı yoktur.
+> **§4.1–4.6 ve §4.8 K5-F'den sonra doldurulacak.** Her sayı `results/analiz/` altındaki bir CSV satırından gelecek (S12). Bu taslakta yalnızca §4.7 (model içermeyen akıl sağlığı kontrolü) doludur.
 
 ### 4.1 Analize giren ve dışlanan satırlar
 
@@ -163,7 +163,23 @@ Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim tes
 
 ### 4.7 Akıl sağlığı kontrolü (model yok)
 
-<K5-C2'den sonra doldurulacak: Tufts maskesine değen dişler ile rastgele sağlam dişlerde uzman göz oranı. Hipotez testi değildir; yöntemin ve hizalamanın doğru çalıştığını gösterir.>
+Bu analiz **hipotez testi değildir** ve Holm ailesine girmez (test planı §4 madde 4). Model kullanılmadı; amaç, göz oranı yönteminin ve koordinat hizalamasının beklenen yönde çalıştığını göstermektir. Uzman, gerçek bir lezyonun bulunduğu dişe sağlam dişlerden fazla bakıyorsa, göz oranı bunu yakalamalıdır.
+
+**Yöntem:** Tufts'ta periapikal lezyonu olan 210 görüntüden 204'ü kullanıldı. Dışlanan 6 görüntü: 4'ünde lezyon hiçbir diş kutusuna değmiyor (V7c), 2'sinde diş kutusu yok. Her görüntüde lezyonun en çok örtüştüğü diş (V6), aynı görüntüdeki en fazla 2 sağlam dişle karşılaştırıldı (seed = 42; sağlam dişlerin ortancası alındı). Birim görüntüdür (D-14): her görüntü için bir lezyonlu diş oranı ile bir sağlam diş oranı eşleşir. Test görüntü düzeyinde eşleşmiş Wilcoxon işaretli sıra (çift yönlü); fark için görüntüler yeniden örneklenerek bootstrap %95 güven aralığı (1000 tekrar, seed = 42) hesaplandı.
+
+| Harita | Ortanca göz oranı, lezyonlu diş | Ortanca göz oranı, sağlam diş |
+|---|---|---|
+| Uzman göz haritası | 9,68 | 1,51 |
+| Bir-dışarıda ortalama harita | 1,81 | 1,72 |
+| Merkez haritası | 1,88 | 2,25 |
+
+- Görüntülerin %96'sında lezyonlu dişin uzman oranı sağlam dişlerinkinden yüksek.
+- Eşleşmiş Wilcoxon: W = 181, p = 6,6 × 10⁻³⁴; medyan fark 7,64; eşleşmiş rank-biserial r = 0,98.
+- Görüntü bootstrap %95 GA (medyan fark): [6,58; 8,60].
+
+**Yorum:** Beklenen yön tuttu. Uzman haritası lezyonlu dişi sağlam dişlerden belirgin biçimde ayırıyor; iki taban harita ise ayırmıyor (ortalama haritada ortancalar birbirine yakın, merkez haritasında sağlam dişlerin ortancası daha yüksek). Yüksek uzman oranı, dişlerin yalnızca "genelde bakılan yerde durmasından" kaynaklanmıyor. Bu sonuç göz oranının ve hizalamanın çalıştığını gösterir; modelin doğru sebeple bilip bilmediği hakkında bir şey söylemez (o soru H3 ve H4'ündür).
+
+Kaynak: Colab koşusu, 2026-12-12 (K5-C2); CSV Drive'da `<KOK>/outputs/K5/C2_prova.csv` (`<KOK>` = Drive'daki `dentex_proje`; Tufts verisi içerdiği için depoya girmez). Kod: `notebooks/05_analiz.ipynb` (hücre 4).
 
 ### 4.8 Keşif analizleri
 
