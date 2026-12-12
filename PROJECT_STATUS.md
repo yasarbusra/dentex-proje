@@ -37,7 +37,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
-| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %23 | K5-D2–D4 istatistik fonksiyonları ve testleri; K5-B3 Colab'da taban harita görselleri (+ harita boyutu doğrulaması) |
+| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %35 | K5-C1 `gruplar.py` (yerel, sentetik S9); sonra tek Colab oturumunda K5-B3 taban harita görselleri (+ harita boyutu doğrulaması) ve K5-C2 provası; K5-E benzerlik ölçütleri |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
@@ -86,7 +86,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K5-A | Göz oranı fonksiyonu + testler (sentetik) | K5 | H1 · 3 Ara | — | K5-C | ✅ |
 | K5-B | Ortalama göz haritası (bir-dışarıda) + merkez haritası | K5 | H1 · 7 Ara | K4-B | K5-C | 🟦 B1, B2 bitti (ara boyut yok: Tufts haritaları 1615 × 840); B3 Colab görselleştirmesi kaldı |
 | K5-C | Dört grup analizi — Tufts maskeleriyle provası | K5 | H2 · 11 Ara | K5-A, K5-B, K4-B | K5-F | ⬜ |
-| K5-D | Mann–Whitney U, Wilcoxon, Holm, bootstrap (görüntü düzeyinde) | K5 | H2 · 13 Ara | K5-A | K5-F | 🟦 D1 bitti (önceden kayıtlı test planı, `results/analiz/test_plani.md`); D2–D4 kaldı |
+| K5-D | Mann–Whitney U, Wilcoxon, Holm, bootstrap (görüntü düzeyinde) | K5 | H2 · 13 Ara | K5-A | K5-F | ✅ D1 önceden kayıtlı test planı (`results/analiz/test_plani.md`); D2–D4 `src/analysis/istatistik.py` + `tests/test_analiz_istatistik.py` (24 test geçti) |
 | K5-E | Harita benzerlik ölçütleri CC/SIM/KL (+ varsa NSS/AUC) | K5 | H2 · 14 Ara | K4-B | K5-F | ⬜ |
 | K5-F | Gerçek model çıktılarıyla analiz | K5 | H3 · 20 Ara | K4-E, K2-I | rapor | ⬜ |
 | K5-G | (koşullu) Öğrenci göz verisiyle tavan kıyası | K5 | H3 | K4-A (öğrenci verisi var mı?) | — | ⬜ |
