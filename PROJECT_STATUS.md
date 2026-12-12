@@ -37,7 +37,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
-| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %50 | Tek Colab oturumunda K5-B3 taban harita görselleri (+ harita boyutu doğrulaması) ve K5-C2 provası; K5-E3 K6'nın ⏭️ kararını bekliyor |
+| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %50 | Tek Colab oturumunda K5-B3 taban harita görselleri (+ harita boyutu doğrulaması) ve K5-C2 provası; K5-E3 K6'nın ⏭️ kararını bekliyor; H1 ve I1 taslakları başladı (sonuçlar K5-F'yi bekliyor) |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
@@ -90,8 +90,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K5-E | Harita benzerlik ölçütleri CC/SIM/KL (+ varsa NSS/AUC) | K5 | H2 · 14 Ara | K4-B | K5-F | 🟦 E1–E2 bitti (`src/analysis/benzerlik.py` CC/SIM/KL + 14 test; KL ε = 2.2e-16, `test_plani.md` §6); E3 K6'nın ⏭️ kararını bekliyor |
 | K5-F | Gerçek model çıktılarıyla analiz | K5 | H3 · 20 Ara | K4-E, K2-I | rapor | ⬜ |
 | K5-G | (koşullu) Öğrenci göz verisiyle tavan kıyası | K5 | H3 | K4-A (öğrenci verisi var mı?) | — | ⬜ |
-| K5-H | Rapor bölümü | K5 | H4 · 23 Ara | K5-F | K3-I | ⬜ |
-| K5-I | Sunum içeriği teslimi + prova | K5 | H4 · 24 Ara | K5-H | K6-J | ⬜ |
+| K5-H | Rapor bölümü | K5 | H4 · 23 Ara | K5-F | K3-I | 🟦 H1 taslağı: yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı (`rapor/bolumler/K5_goz_analizi.md`); sonuçlar K5-F'yi bekliyor |
+| K5-I | Sunum içeriği teslimi + prova | K5 | H4 · 24 Ara | K5-H | K6-J | 🟦 I1 iskeleti (`rapor/bolumler/K5_sunum.md`); ana mesajlar ve sayılar K5-F'yi bekliyor |
 | K6-A | `requirements.txt` sürüm sabitleme, `.gitignore`, README iskeleti, PR şablonu (depo + `main` koruması + davetler depo sahibinde, yapıldı) | K6 | H1 · 1–2 Ara | — | herkes | ✅ |
 | K6-B | `src/common` (fdi, sabitler, yollar, deney_kaydi) + test | K6 | H1 · 1 Ara | — | K1-B, herkes | ✅ |
 | K6-C | DENTEX değerlendirme kodunu çalışır hale getirme | K6 | H1 · 7 Ara | K1-C | K2-D, K3-C, K6-F | ✅ |

@@ -1,0 +1,191 @@
+# Model doğru sebeple mi biliyor? Göz analizi
+
+> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-12).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Sonuç başlıkları K5-F (gerçek model çıktılarıyla analiz, 18–20 Ara) tamamlanınca doldurulacak; bu sürümde **hiçbir sonuç sayısı yoktur**.
+> Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar ve grafikler yalnızca sayı içerir.
+
+## 1. Amaç
+
+Üçüncü araştırma sorusu: **model doğru sebeple mi biliyor?** DENTEX'te eğitilen model bir dişe tanı koyduğunda, radyoloğun dikkatinin ne kadarının o dişe düştüğünü sayısal olarak ölçüyoruz. İki hipotezi sınıyoruz:
+
+- **H3:** Uzman, modelin **doğru** tanı koyduğu dişlere, **yanlış alarm** verdiği dişlerden farklı ölçüde bakar (beklenen yön: doğru grupta daha fazla).
+- **H4:** Modelin dikkat haritası uzmanın göz haritasına, uzmanın genel bakış alışkanlığından (bir-dışarıda ortalama harita) daha çok benzer.
+
+Göz haritasının bir zaman boyutu yoktur ve dikkat haritası göz haritasıyla aynı şey değildir. Bu yüzden sonuçlar "model ile uzman aynı bölgelere ağırlık veriyor mu?" sorusunun cevabıdır. Klinik bir iddia değildir.
+
+## 2. Veri
+
+| Kaynak | İçerik | Sözleşme |
+|---|---|---|
+| Tufts Dental Database (Panetta ve ark., 2022) | Her röntgen için uzmanın gri tonlu göz ısı haritası. Bakış noktası listesi ve zaman bilgisi **yok**. Haritalar röntgenle aynı boyutta (1615 × 840) | S8, `docs/TUFTS_VERI_YAPISI.md` §3, §4 |
+| Göz haritası yükleyicisi (K4) | Haritayı röntgen boyutunda ve toplamı 1 olacak biçimde verir; K5 bunu yeniden yapmaz, yalnızca toplamı denetler | S8 `goz_haritasi_yukle` |
+| Tufts eşleşme tablosu (K4) | Her satır bir diş ya da bulgu: grup (`dogru`, `yanlis_alarm`, `kacirilan`, `saglikli_rastgele`), diş numarası, kutu, kaynak | S9 `results/tufts/eslesme.csv` |
+| Model dikkat haritaları (K2, K1'in fonksiyonuyla) | EigenCAM, tanı bulucunun `model.15` katmanı; orijinal röntgen boyutunda, toplamı 1. Katman DENTEX doğrulama setinde seçildi ve sonuca bakılarak değiştirilmez | S10, `results/dikkat/katman_secimi.md` |
+
+Model Tufts'ta yeniden eğitilmedi; eşikler DENTEX doğrulama setinde donduruldu (K4 bölümü). Tufts'ta çürük ve derin çürük etiketi bulunmadığından dış testin kapsamı ekip kararına bağlıdır (`PROJECT_STATUS.md` §8 madde 10). Grupların hangi tanıları içerdiği K5-F'de bu karara göre yazılacak.
+
+## 3. Yöntem
+
+### 3.1 Diş bazında göz oranı
+
+Ana ölçüt (karar D-10) diş bazında göz oranıdır:
+
+$$
+\text{oran} = \frac{\sum_{(i,j)\,\in\,\text{kutu}} G_{ij}}{\text{kutu alanı} \,/\, \text{görüntü alanı}}, \qquad \sum_{i,j} G_{ij} = 1
+$$
+
+Burada G uzmanın göz haritasıdır. Uzman görüntünün her yerine eşit baksaydı oran tam 1 olurdu. Oran bu nedenle kutu büyüklüğünden bağımsız olarak "rastgele bakışa göre kaç kat" anlamına gelir: 1'den büyükse uzman bu dişe alanının gerektirdiğinden fazla bakmıştır.
+
+- Kutu orijinal röntgen pikselindedir (`[x1, y1, x2, y2]`). `x1, y1` aşağı, `x2, y2` yukarı yuvarlanır; böylece kutunun değdiği her piksel dahil olur. Kutu görüntü sınırına kırpılır.
+- Ayrıntılı tanım ve gerekçe: `results/analiz/goz_orani_tanimi.md`. Kod: `src/analysis/goz_orani.py`.
+
+### 3.2 Dört grup
+
+Her satırın grubu K4'ün eşleşme kuralından gelir (S9; "değiyor" kuralı, karar D-09). Kuralın ayrıntısı K4 bölümündedir; aşağıdaki tablo özettir:
+
+| Grup | Anlamı | Kutu |
+|---|---|---|
+| `dogru` | Modelin tanısı Tufts maskesine değiyor | Diş kutusu |
+| `yanlis_alarm` | Modelin tanısı hiçbir maskeye değmiyor | Diş kutusu |
+| `kacirilan` | Maske var, model tanı koymamış | Diş kutusu varsa o, yoksa maskenin sınırlayıcı kutusu |
+| `saglikli_rastgele` | Bulgusu olmayan dişlerden görüntü başına en çok 2 diş (seed = 42) | Diş kutusu |
+
+Grup tanımları ve dışlamalar sonuçlar görülmeden kaydedildi (§3.6, V6 ve V7). Bir lezyon çoğu zaman 2–3 dişe değdiği için `dogru` grubuna lezyon başına yalnızca **en çok örtüştüğü diş** girer. Dışlanan satırlar silinmez, nedeniyle işaretlenir ve grup başına sayılır. Kod: `src/analysis/gruplar.py`.
+
+### 3.3 Taban haritalar
+
+Uzman oranının yüksek çıkması yalnızca "dişler genelde bakılan yerde duruyor" anlamına da gelebilir. Bunu ayırmak için aynı oran iki taban haritada da hesaplanır:
+
+- **Bir-dışarıda ortalama harita:** O röntgen hariç bütün uzman göz haritalarının ortalaması (toplamı 1). Uzmanın röntgenden bağımsız genel bakış alışkanlığını temsil eder. H4'ün ana taban çizgisidir.
+- **Merkez haritası:** Görüntü merkezinde Gauss (standart sapma = genişlik ve yüksekliğin 0,25'i), toplamı 1. En basit kıyas noktasıdır; betimsel olarak raporlanır.
+
+Kod: `src/analysis/taban.py`, `src/analysis/gruplar.py` (`birdisarida_getirici`).
+
+### 3.4 Harita benzerlik ölçütleri
+
+Bylinskii ve ark. (2019) tanımları kullanılır. G uzman haritası, M model dikkat haritası ya da taban haritadır. İki harita aynı boyuttadır ve SIM ile KL'de ikisi de toplamı 1'e normalize edilir.
+
+| Ölçüt | Tanım | Aralık ve yorum |
+|---|---|---|
+| CC | Pearson korelasyonu, ρ(G, M) | [−1, 1]; yüksek = daha benzer |
+| SIM | Σ min(G, M) | [0, 1]; yüksek = daha benzer |
+| KL | Σ G · log(ε + G / (ε + M)), ε = 2,2 × 10⁻¹⁶ | ≥ 0; **düşük** = daha benzer; simetrik değildir (sıra: uzman, model) |
+
+Tufts'ta bakış noktası olmadığı için nokta tabanlı ölçütler (NSS, AUC-Judd) hesaplanmaz (V1). Kod: `src/analysis/benzerlik.py`.
+
+### 3.5 İstatistik
+
+| Konu | Karar |
+|---|---|
+| Anlamlılık düzeyi | α = 0,05; bütün doğrulayıcı testler çift yönlü, etkinin yönü ayrıca raporlanır |
+| Çoklu test | Doğrulayıcı aile 5 testtir (aşağıda); Holm düzeltmesi uygulanır; her test için ham ve düzeltilmiş p verilir |
+| Bağımsızlık (D-14) | Aynı röntgendeki dişler aynı okumadan gelir ve bağımsız değildir. Diş düzeyindeki her sonucun yanında **görüntü düzeyinde küme bootstrap** güven aralığı verilir: dişler değil röntgenler yerine koyarak yeniden örneklenir |
+| Bootstrap | 1000 tekrar, seed = 42, yüzdelik %95 güven aralığı |
+| Etki büyüklüğü | Mann–Whitney: rank-biserial r = 2U / (n₁n₂) − 1 · Wilcoxon: medyan fark ve eşleşmiş rank-biserial r |
+
+Doğrulayıcı aile:
+
+| Kimlik | Sıfır hipotezi | Birim | Test |
+|---|---|---|---|
+| H3 | Uzman göz oranı `dogru` ve `yanlis_alarm` gruplarında aynı dağılımdan gelir | Diş | Mann–Whitney U + grup medyan farkı için küme bootstrap %95 GA |
+| H4-CC | Model↔uzman CC'si, ortalama harita↔uzman CC'sine eşittir | Görüntü | Eşleşmiş Wilcoxon işaretli sıra |
+| H4-SIM | Aynısı, SIM ile | Görüntü | Eşleşmiş Wilcoxon |
+| H4-KL | Aynısı, KL ile | Görüntü | Eşleşmiş Wilcoxon |
+| H4-dis | Modelin tanı koyduğu dişlerde uzman oranı, ortalama haritanın aynı kutudaki oranına eşittir | Görüntü | Görüntü başına medyan(oran_uzman − oran_ortalama) üzerinde tek örneklem Wilcoxon + diş düzeyi küme bootstrap %95 GA |
+
+H3'te Mann–Whitney ile küme bootstrap güven aralığı çelişirse (p < 0,05 ama aralık 0'ı içeriyor, ya da tersi) bu açıkça yazılır ve yorum güven aralığına dayanır. Model dikkat haritaları gelmezse (S10 gecikmesi) H4-CC/SIM/KL "yapılamadı (ikincil)" olarak raporlanır ve aileden çıkar; ana ölçüt (H3, H4-dis) etkilenmez (D-10).
+
+Kod: `src/analysis/istatistik.py` (`mann_whitney`, `wilcoxon_eslesmis`, `holm`, `kume_bootstrap`).
+
+### 3.6 Önceden kayıtlı plan
+
+Test planı (`results/analiz/test_plani.md`) model çıktıları ve dikkat haritaları üretilmeden, 7 Aralık'ta commit'lendi (`5c6765f`). Veri kararları:
+
+| # | Konu | Karar |
+|---|---|---|
+| V1 | Bakış noktası yok | NSS ve AUC-Judd hesaplanmaz; yalnızca CC, SIM, KL |
+| V2 | Öğrenci göz verisi tek kişiye ait | Öğrenci↔uzman kıyası keşif analizi; "insan tavanı" denmez, "tek gözlemci" olarak raporlanır |
+| V3 | Boş göz haritası | Görüntü o analizden dışlanır, sayısı raporlanır; yerine harita konmaz |
+| V4 | Bakışın maskeye hiç düşmediği görüntü | Görüntü numarasına göre dışlama yapılmaz; yalnızca genel kurallar uygulanır |
+| V5 | Düşük harita değerleri | Ham harita kullanılır, eşikleme yok (K4'ün ölçümüne göre 5'in altını sıfırlamak sonucu değiştirmiyor: sıra korelasyonu 0,9998) |
+| V6 | Bir lezyon birden çok dişe değiyor | `dogru` grubuna lezyon başına yalnızca en çok örtüşen diş girer |
+| V7 | Genel dışlamalar | (a) Diş kutusu olmayan model bulgusu (D-20), (b) görüntü dışında kalan kutu, (c) hiçbir dişe değmeyen lezyon diş bazlı analize girmez; her birinin sayısı grup başına raporlanır |
+
+**Veri görülmeden yapılan değişiklik (test planı §6, 12 Aralık):** KL'deki ε, ilk kayıttaki 10⁻⁷ değerinden makine epsilonuna (2,2 × 10⁻¹⁶; Bylinskii ve ark.'nın özgün kodundaki değer) çekildi. Tufts haritası 1615 × 840 piksel ve toplamı 1 olduğu için ortalama piksel değeri ≈ 7,4 × 10⁻⁷'dir. ε = 10⁻⁷ bununla aynı büyüklükte olduğundan, sentetik haritalarla yapılan ölçümde bir haritanın kendisiyle KL'si sıfır yerine −0,10 ile −0,13 arasında çıktı. KL değerleri de haritanın ne kadar odaklı olduğuna bağlı olarak sıkıştı. Bu, H4-KL'de model ile ortalama haritayı farklı etkileyebilirdi. Değişiklik S9 ve S10 üretilmeden yapıldı; plan sapması değildir.
+
+**Plan sapmaları:** <K5-F'den sonra doldurulacak. Yoksa "Plandan sapma olmadı" yazılacak. Özellikle: S9'da `en_cok_ortusen` sütunu gelmezse H3 gevşek tanımla koşulur ve bu, sapma olarak `results/analiz/testler.csv`'de işaretlenir (V6 yedek kuralı).>
+
+### 3.7 Yazılım ve doğrulama
+
+Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim testlerinden geçer (`tests/test_analiz_goz_orani.py`, `test_analiz_istatistik.py`, `test_analiz_gruplar.py`, `test_analiz_benzerlik.py`). Bütün rastgelelik seed = 42'ye bağlıdır; aynı girdiyle iki koşu birebir aynı sonucu verir.
+
+## 4. Sonuçlar
+
+> **K5-F'den sonra doldurulacak.** Her sayı `results/analiz/` altındaki bir CSV satırından gelecek (S12). Bu taslakta sonuç sayısı yoktur.
+
+### 4.1 Analize giren ve dışlanan satırlar
+
+<K5-F'den sonra doldurulacak: grup başına dahil diş sayısı ve dışlama nedenleri (D-20, V7b, V7c, V6), `gruplar.dislanma_ozeti` çıktısından. V3 nedeniyle dışlanan görüntü sayısı.>
+
+### 4.2 Dört grupta göz oranı
+
+<K5-F'den sonra doldurulacak: `results/analiz/goz_orani_gruplar.csv` (S12: `grup, n, medyan, ortalama, ci95_alt, ci95_ust`); uzman, ortalama ve merkez haritaları için (S12 harita ayrımı K6 kararına bağlı, `docs/BULGULAR.md` 2026-12-12). Kutu grafiği: `results/analiz/goz_orani_gruplar.png`.>
+
+| Grup | n | Medyan | Ortalama | %95 GA |
+|---|---|---|---|---|
+| Doğru | — | — | — | — |
+| Yanlış alarm | — | — | — | — |
+| Kaçırılan | — | — | — | — |
+| Rastgele sağlıklı | — | — | — | — |
+
+### 4.3 H3: doğru ve yanlış alarm
+
+<K5-F'den sonra doldurulacak: Mann–Whitney U, ham ve Holm p, rank-biserial r, medyan fark ve küme bootstrap %95 GA; ikisi çelişiyorsa açık not.>
+
+### 4.4 H4: harita benzerliği
+
+<K5-F'den sonra doldurulacak: `results/analiz/harita_benzerlik.csv` (S12) özeti; model↔uzman, ortalama harita↔uzman ve merkez haritası↔uzman için CC, SIM, KL; eşleşmiş Wilcoxon sonuçları. S10 gelmezse "yapılamadı (ikincil)".>
+
+### 4.5 H4-dis: tanı konan dişte uzman ve ortalama harita
+
+<K5-F'den sonra doldurulacak: görüntü düzeyinde Wilcoxon ve diş düzeyi küme bootstrap %95 GA.>
+
+### 4.6 Doğrulayıcı aile ve Holm düzeltmesi
+
+<K5-F'den sonra doldurulacak: `results/analiz/testler.csv` (S12: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2`).>
+
+| Hipotez | Test | İstatistik | p (ham) | p (Holm) | Etki büyüklüğü | n₁ | n₂ |
+|---|---|---|---|---|---|---|---|
+| H3 | Mann–Whitney U | — | — | — | — | — | — |
+| H4-CC | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
+| H4-SIM | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
+| H4-KL | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
+| H4-dis | Wilcoxon (tek örneklem) | — | — | — | — | — | — |
+
+### 4.7 Akıl sağlığı kontrolü (model yok)
+
+<K5-C2'den sonra doldurulacak: Tufts maskesine değen dişler ile rastgele sağlam dişlerde uzman göz oranı. Hipotez testi değildir; yöntemin ve hizalamanın doğru çalıştığını gösterir.>
+
+### 4.8 Keşif analizleri
+
+<K5-F ve K5-G'den sonra doldurulacak: merkez haritasıyla H4 karşılaştırmaları; `kacirilan` ve `dogru` gibi ek grup karşılaştırmaları; öğrenci↔uzman ile model↔uzman benzerliği (tek gözlemci, V2). Hepsi "keşif" etiketiyle, Holm ailesi dışında.>
+
+## 5. Tartışma
+
+<K5-F'den sonra doldurulacak. Yazılırken: benzerlik "model doğru sebeple biliyor" diye klinik bir iddiaya çevrilmez; göz haritasından zaman yorumu yapılmaz.>
+
+## 6. Sınırlılıklar
+
+- **Tek uzman:** Her röntgen için tek bir uzman haritası vardır; uzmanlar arası değişkenlik ölçülemez. Öğrenci verisi de tek bir kişiye aittir; öğrenci kıyası bir grubu temsil etmez (V2).
+- **Zamansız harita:** Göz haritası bakışın toplam yoğunluğudur. "Uzman önce şuraya baktı" gibi sıra yorumları yapılamaz. Bakış noktası olmadığı için nokta tabanlı ölçütler de kullanılamaz (V1).
+- **Haritanın üretimi belgelenmemiş:** Tufts göz haritalarının nasıl üretildiği (örneğin bulanıklaştırma çekirdeğinin genişliği) belgelenmemiştir (`docs/TUFTS_VERI_YAPISI.md` §3). Geniş bir bulanıklaştırma, yoğunluğu kutu dışına taşırarak küçük dişlerde oranı düşürebilir.
+- **Bağımsızlık:** Aynı röntgendeki dişler bağımsız değildir (D-14). Mann–Whitney bağımsızlık varsayar; bu yüzden her diş düzeyi sonuç görüntü düzeyinde küme bootstrap ile birlikte verilir.
+- **Komşu dişler:** Diş kutuları örtüşebilir; aynı göz yoğunluğu birden çok dişin oranına girebilir. Oranlar diş başına yorumlanır, toplanmaz. Bir lezyonun birden çok dişe değmesi V6 ile sınırlandırıldı.
+- **Dikkat haritası ≠ göz haritası:** EigenCAM, modelin bir katmanındaki etkinliğin özetidir; modelin "nereye baktığının" doğrudan ölçüsü değildir. Benzerlik iki haritanın aynı bölgeleri öne çıkarıp çıkarmadığını gösterir, nedensellik göstermez.
+- **Dış testin kapsamı:** Tufts'ta çürük ve derin çürük etiketi yoktur; gruplar ekip kararına göre sınırlı tanıları içerir (`PROJECT_STATUS.md` §8 madde 10).
+- **KL'deki ε:** Önceden kayıtlı değer veri görülmeden değiştirildi (§3.6); değişikliğin gerekçesi ve ölçümü test planında kayıtlıdır.
+
+## 7. Kaynakça
+
+- Bylinskii Z, Judd T, Oliva A, Torralba A, Durand F. What do different evaluation metrics tell us about saliency models? IEEE TPAMI 41(3), 2019: 740–757.
+- Holm S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6(2), 1979: 65–70.
+- Panetta K ve ark. Tufts Dental Database. IEEE JBHI 26(4), 2022: 1650–1659.
