@@ -233,3 +233,24 @@ def test_sinif_analizi_val_seti_ve_karisiklik_yonu(tmp_path):
     m[0, 1] = 7
     s = {r["gercek"]: r for r in sa.karisiklik_satirlari(m)}
     assert s["derin çürük"]["çürük"] == 7 and s["çürük"]["derin çürük"] == 0
+
+
+# --- K3-E1/E3 hata_dentex: LabelMe test okuma ve hata türleri (val_analiz ile aynı sayım) ---
+from src.report import hata_dentex as hd  # noqa: E402
+
+
+def test_hata_dentex_labelme_okuma_ve_turler(tmp_path):
+    lm = {"imagePath": "t1.png", "imageWidth": 200, "imageHeight": 100, "shapes": [
+        {"label": "1-çürük-36", "points": [[10, 10], [50, 10], [50, 60], [10, 60]]},
+        {"label": "2-kanal-11", "points": [[0, 0], [5, 5]]},          # DENTEX karşılığı yok: atlanır
+        {"label": "3-gömülü-48", "points": [[100, 20], [150, 80]]}]}
+    (tmp_path / "t1.json").write_text(json.dumps(lm, ensure_ascii=False), encoding="utf-8")
+    gt = hd.gt_test_oku(tmp_path)["t1"]["kutular"]
+    assert gt == [{"tani": "çürük", "fdi": 36, "kutu": [10, 10, 50, 60]},
+                  {"tani": "gömülü diş", "fdi": 48, "kutu": [100, 20, 150, 80]}]
+    bulgular = [{"tani": "derin çürük", "dis": 36, "guven": 0.9, "kutu": [10, 10, 50, 60]},   # doğru diş, yanlış tanı
+                {"tani": "çürük", "dis": 21, "guven": 0.8, "kutu": [160, 0, 190, 30]}]       # yanlış alarm
+    kayit = hd.hata_ayir(bulgular, gt)
+    say = {t: sum(k["tur"] == t for k in kayit) for t in hd.TURLER}
+    assert say == va.hata_turleri(bulgular, gt)
+    assert say["dogru_dis_yanlis_tani"] == 1 and say["yanlis_alarm"] == 1 and say["kacirilan"] == 1
