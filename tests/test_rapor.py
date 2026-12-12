@@ -210,3 +210,26 @@ def test_raporlar_semaya_uyar():
     r = va.raporlar(veri, conf=0.25, iou_esik=0.3)
     rapor_dogrula(r[0])
     assert len(r[0]["bulgular"]) == 1 and r[0]["bulgular"][0]["dis"] == 36
+
+
+# --- K3-C1/C2 sinif_analizi: val seti kurulumu ve karışıklık yönü (model çalıştırmadan) ---
+from src.report import sinif_analizi as sa  # noqa: E402
+
+
+def test_sinif_analizi_val_seti_ve_karisiklik_yonu(tmp_path):
+    (tmp_path / "img").mkdir()
+    (tmp_path / "img" / "a.png").write_bytes(b"png")
+    gt = {"images": [{"id": 1, "file_name": "a.png", "width": 100, "height": 50}],
+          "categories_3": [{"id": 0, "name": "Impacted"}, {"id": 1, "name": "Caries"}],
+          "annotations": [{"image_id": 1, "category_id_3": 1, "bbox": [10, 10, 20, 10]}]}
+    yml = sa.val_seti_kur(tmp_path / "img", gt, tmp_path / "tani_val")
+    assert "train: images/train" in yml.read_text(encoding="utf-8")
+    # "Caries" -> TANI_ADLARI'ndaki çürük indeksi (DENTEX sırası değil)
+    satir = (tmp_path / "tani_val/labels/val/a.txt").read_text(encoding="utf-8").split()
+    assert satir[0] == str(sa.TANI_ADLARI.index("çürük")) and satir[1:3] == ["0.200000", "0.300000"]
+    # Ultralytics matrisi [tahmin, gerçek]: gerçek derin çürük (1) -> tahmin çürük (0) = 7
+    n = len(sa.TANI_ADLARI) + 1
+    m = np.zeros((n, n))
+    m[0, 1] = 7
+    s = {r["gercek"]: r for r in sa.karisiklik_satirlari(m)}
+    assert s["derin çürük"]["çürük"] == 7 and s["çürük"]["derin çürük"] == 0
