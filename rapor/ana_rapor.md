@@ -87,19 +87,27 @@ Bütün bölümlerde aynı terim kullanılır. Sol sütun dışındaki yazımlar
 
 ## Kaynaklar
 
+<!-- Künyeler 2026-12-12'de kaynağından doğrulandı (arXiv, DOI, PubMed/DBLP, yayıncı kayıtları). DENTEX künyesi
+     veri setinin GitHub README'sinin istediği biçimdir; arXiv v2 (13 Kas 2025) başlığı ve 43 kişilik yazar listesi
+     farklıdır ("DENTEX: Dental Enumeration and Tooth Pathosis Detection Benchmark for Panoramic X-ray"). -->
+
 - Hamamci, I. E., Er, S., Simsar, E., Yuksel, A. E., Gultekin, S., Ozdemir, S. D., Yang, K., Li, H. B., Pati, S.,
-  Stadlinger, B., Mehl, A., Gundogar, M., Sekerci, U., Ezhov, M., Menze, B. (2023). DENTEX: An Abnormal Tooth Detection
-  with Dental Enumeration and Diagnosis Benchmark for Panoramic X-rays. arXiv:2305.19112.
+  Stadlinger, B., ve ark. (2023). DENTEX: An Abnormal Tooth Detection with Dental Enumeration and Diagnosis Benchmark
+  for Panoramic X-rays. arXiv:2305.19112. https://doi.org/10.48550/arXiv.2305.19112
 - Hamamci, I. E., Er, S., Simsar, E., Sekuboyina, A., Gundogar, M., Stadlinger, B., Mehl, A., Menze, B. (2023).
-  Diffusion-Based Hierarchical Multi-Label Object Detection to Analyze Panoramic Dental X-rays. MICCAI 2023, LNCS 14225,
-  389–399.
+  Diffusion-Based Hierarchical Multi-label Object Detection to Analyze Panoramic Dental X-Rays. MICCAI 2023,
+  Lecture Notes in Computer Science, 389–399. Springer. https://doi.org/10.1007/978-3-031-43987-2_38
 - Panetta, K., Rajendran, R., Ramesh, A., Rao, S. P., Agaian, S. (2022). Tufts Dental Database: A Multimodal Panoramic
   X-Ray Dataset for Benchmarking Diagnostic Systems. IEEE Journal of Biomedical and Health Informatics, 26(4), 1650–1659.
 - Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., Batra, D. (2017). Grad-CAM: Visual Explanations from
   Deep Networks via Gradient-Based Localization. ICCV 2017, 618–626.
 - Muhammad, M. B., Yeasin, M. (2020). Eigen-CAM: Class Activation Map using Principal Components. IJCNN 2020, 1–7.
+  https://doi.org/10.1109/IJCNN48605.2020.9206626
 - Bylinskii, Z., Judd, T., Oliva, A., Torralba, A., Durand, F. (2019). What Do Different Evaluation Metrics Tell Us About
   Saliency Models? IEEE Transactions on Pattern Analysis and Machine Intelligence, 41(3), 740–757.
-- Zuiderveld, K. (1994). Contrast Limited Adaptive Histogram Equalization. Graphics Gems IV, 474–485. Academic Press.
-- Jocher, G., Chaurasia, A., Qiu, J. (2023). Ultralytics YOLOv8 (sürüm 8.x). https://github.com/ultralytics/ultralytics
-- Lin, T.-Y., Maire, M., Belongie, S., ve ark. (2014). Microsoft COCO: Common Objects in Context. ECCV 2014, 740–755.
+- Zuiderveld, K. (1994). Contrast Limited Adaptive Histogram Equalization. P. S. Heckbert (Ed.), Graphics Gems IV
+  içinde (474–485). Academic Press.
+- Jocher, G., Chaurasia, A., Qiu, J. (2023). YOLO by Ultralytics (sürüm 8.0.0). https://github.com/ultralytics/ultralytics
+  (Bu çalışmada 8.4.225 kullanıldı.)
+- Lin, T.-Y., Maire, M., Belongie, S., ve ark. (2014). Microsoft COCO: Common Objects in Context. ECCV 2014, Lecture Notes in Computer Science 8693, 740–755.
+  https://doi.org/10.1007/978-3-319-10602-1_48
