@@ -135,3 +135,78 @@ def test_tani_tahmin_gercek_agirlik_bicim_ve_orijinal_piksel():
     # kutular 1024'lük girdide değil orijinal pikselde: en az biri 1024'ü aşar, hepsi görüntü içinde
     assert max(d["kutu"][2] for d in liste) > 1024
     assert all(0 <= x1 < x2 <= 2872 and 0 <= y1 < y2 <= 1504 for x1, y1, x2, y2 in (d["kutu"] for d in liste))
+
+
+# ---------------------------------------------------------------- K3-C/D/E: val_analiz (sentetik, modelsiz)
+from src.report import val_analiz as va  # noqa: E402
+
+GT_SENTETIK = {
+    "images": [{"id": 1, "file_name": "val_1.png", "width": 1000, "height": 500}],
+    "categories_1": [{"id": i, "name": str(i + 1)} for i in range(4)],
+    "categories_2": [{"id": i, "name": str(i + 1)} for i in range(8)],
+    "categories_3": [{"id": 0, "name": "Impacted"}, {"id": 1, "name": "Caries"},
+                     {"id": 2, "name": "Periapical Lesion"}, {"id": 3, "name": "Deep Caries"}],
+    "annotations": [  # 36 derin çürük, 48 gömülü diş
+        {"id": 1, "image_id": 1, "bbox": [100, 100, 100, 200], "category_id_1": 2, "category_id_2": 5, "category_id_3": 3},
+        {"id": 2, "image_id": 1, "bbox": [600, 100, 100, 200], "category_id_1": 3, "category_id_2": 7, "category_id_3": 0}],
+}
+
+
+def _veri(tanilar, disler):
+    ob = {"dis_agirlik": "d.pt", "tani_agirlik": "t.pt", "dis_conf": 0.25,
+          "goruntuler": {"val_1": {"disler": disler, "tanilar": tanilar}}}
+    return ob, va.birlestir_veri(ob, GT_SENTETIK)
+
+
+def _dis(fdi, kutu):
+    return {"fdi": fdi, "guven": 0.9, "kutu": kutu, "ikinci_fdi": None, "duzeltildi": False}
+
+
+def test_gt_oku_fdi_ve_tani_adla():
+    g = va.gt_oku(GT_SENTETIK)["val_1"]["kutular"]
+    assert [(k["fdi"], k["tani"]) for k in g] == [(36, "derin çürük"), (48, "gömülü diş")]
+    assert g[0]["kutu"] == [100, 100, 200, 300]
+
+
+def test_conf_taramasi_tp_fp_fn():
+    tanilar = [{"tani": "derin çürük", "guven": 0.8, "kutu": [100, 100, 200, 300]},   # TP
+               {"tani": "çürük", "guven": 0.2, "kutu": [600, 100, 700, 300]}]          # yanlış sınıf -> FP
+    _, veri = _veri(tanilar, [])
+    s = {r["conf_rapor"]: r for r in va.conf_taramasi(veri, [0.1, 0.5])}
+    assert (s[0.1]["tp"], s[0.1]["fp"], s[0.1]["fn"]) == (1, 1, 1)
+    assert (s[0.5]["tp"], s[0.5]["fp"], s[0.5]["fn"]) == (1, 0, 1)
+    assert va.en_iyi_conf(list(s.values())) == 0.5
+
+
+def test_ap50_birlesik_curuk_karisikligi_affeder():
+    tanilar = [{"tani": "çürük", "guven": 0.9, "kutu": [100, 100, 200, 300]},          # gerçek: derin çürük
+               {"tani": "gömülü diş", "guven": 0.9, "kutu": [600, 100, 700, 300]}]
+    _, veri = _veri(tanilar, [])
+    assert va.ap50(veri)["derin çürük"]["ap50"] == 0.0
+    b = va.ap50(veri, lambda a: va.CURUK_BIRLESIK.get(a, a))
+    assert b["çürük (birleşik)"]["ap50"] == 1.0 and b["gömülü diş"]["ap50"] == 1.0
+
+
+def test_iou_taramasi_ve_kahin():
+    tanilar = [{"tani": "derin çürük", "guven": 0.8, "kutu": [100, 100, 200, 300]}]
+    # diş bulucu yanlış numara verdi (35) ama kutu doğru yerde; kâhin gerçek numarayı (36) bilir
+    _, veri = _veri(tanilar, [_dis(35, [100, 100, 200, 300])])
+    assert va.iou_taramasi(veri, 0.5, [0.3])[0]["dogru_dis_orani"] == 0.0
+    assert va.iou_taramasi(veri, 0.5, [0.3], disler_anahtari="kahin")[0]["dogru_dis_orani"] == 1.0
+
+
+def test_hata_turleri():
+    gercek = va.gt_oku(GT_SENTETIK)["val_1"]["kutular"]
+    bulgular = [{"tani": "çürük", "guven": 0.9, "kutu": [100, 100, 200, 300], "dis": 36},       # doğru diş, yanlış tanı
+                {"tani": "çürük", "guven": 0.9, "kutu": [800, 100, 900, 300], "dis": 18}]       # yanlış alarm
+    h = va.hata_turleri(bulgular, gercek)
+    assert h["dogru_dis_yanlis_tani"] == 1 and h["yanlis_alarm"] == 1 and h["kacirilan"] == 1 and h["dogru"] == 0
+
+
+def test_raporlar_semaya_uyar():
+    tanilar = [{"tani": "derin çürük", "guven": 0.8, "kutu": [100, 100, 200, 300]},
+               {"tani": "çürük", "guven": 0.01, "kutu": [600, 100, 700, 300]}]
+    _, veri = _veri(tanilar, [_dis(36, [100, 100, 200, 300])])
+    r = va.raporlar(veri, conf=0.25, iou_esik=0.3)
+    rapor_dogrula(r[0])
+    assert len(r[0]["bulgular"]) == 1 and r[0]["bulgular"][0]["dis"] == 36
