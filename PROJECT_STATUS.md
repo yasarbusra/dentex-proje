@@ -33,7 +33,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
-| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %69 | H1 veri hattı + K1-J EigenCAM + K1-E CLAHE tamam; sıradaki: K1-F1 panel kodu ve K1-H/I taslakları |
+| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %71 | H1 + K1-J + K1-E + K1-F1 tamam; sıradaki: K1-H1/I1 rapor-sunum ve K1-F2/F3 Tufts |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
@@ -51,7 +51,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1-C | Tam dönüşüm + FDI görsel kontrol (20 görüntü) | K1 | H1 · 4 Ara | K1-B | K2-C, K3-B (tam) | ✅ |
 | K1-D | Sızıntı kontrolü (MD5 + algısal hash) + sınıf istatistikleri | K1 | H1 · 5 Ara | K1-C | K6-F | ✅ |
 | K1-E | CLAHE deneyi (ileri düzey) | K1 | H2 · 14 Ara | K1-C, K2-A, K3-B (karşılaştırma için tanı eğitimi) | — | ✅ |
-| K1-F | Tufts hata analizi panelleri + sesli düşünme | K1 | H3 · 21 Ara | K4-E, K2-I, S8 | rapor | ⬜ |
+| K1-F | Tufts hata analizi panelleri + sesli düşünme | K1 | H3 · 21 Ara | K4-E, K2-I, S8 | rapor | 🟦 F1 (`paneller.py`) hazır ve DENTEX val ile test edildi; F2/F3 için K4-E ve K2-I bekleniyor |
 | K1-G | Temiz Colab'da README'ye göre baştan çalıştırma | K1 | H4 · 24 Ara | K6-D, README | teslim | ⬜ |
 | K1-H | Rapor bölümü | K1 | H4 · 23 Ara | K1-D/E/F | K3-I | ⬜ |
 | K1-I | Sunum içeriği teslimi (tablolar, 1–2 slayt özeti, görseller) + prova | K1 | H4 · 24 Ara | K1-H | K6-J | ⬜ |
