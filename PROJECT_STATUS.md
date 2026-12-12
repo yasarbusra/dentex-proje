@@ -35,7 +35,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %57 | H1 veri hattı + K1-J EigenCAM (`model.15`) tamam; sıradaki: K1-E CLAHE veya K1-I sunum içeriği |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %54 | K3-D4 pipeline ile 5 val görüntüsünde uçtan uca kontrol; K3-C1/C2 sınıf analizi kodu |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %64 | K3-E1 DENTEX test hata analizi (K6-F'yi bekliyor); K3-I1 künye doğrulama |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %58 | K5-F gerçek analiz (S9 ve S10 bekleniyor, 18 Ara); K5-E3 K6'nın ⏭️ kararını bekliyor; H1 ve I1 taslakları K5-F sonuçlarını bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
@@ -68,8 +68,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
-| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | 🟦 C3 bitti (birleşik çürük AP50 0.519); C1/C2 kodu bekliyor |
-| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 D1–D3 bitti: `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 bekliyor |
+| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |
+| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 ✅ `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 pipeline 5/5 rapor geçti |
 | K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | 🟦 E2 kâhin bitti (val); E1 val provası hazır, test tahminleri K6-F'yi bekliyor |
 | K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ⬜ |
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | ⬜ |
