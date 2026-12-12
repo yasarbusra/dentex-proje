@@ -34,7 +34,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %74 | H1 + K1-J + K1-E + K1-F1 + H1/I1 taslakları tamam; K1-F2/F3 (K4/K2) ve K1-G (K6) bekleniyor |
-| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %71 | ✅ `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu (12 Ara) → K6-F, K4-E başlayabilir; sıradaki K2-I Tufts dikkat haritaları |
+| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %81 | ✅ `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu (12 Ara); ✅ S10: 1000 Tufts EigenCAM haritası (`<KOK>/outputs/dikkat_eigencam_tufts.zip`); ✅ rapor bölümü; sıradaki sunum |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %58 | K5-F gerçek analiz (S9 ve S10 bekleniyor, 18 Ara); K5-E3 K6'nın ⏭️ kararını bekliyor; H1 ve I1 taslakları K5-F sonuçlarını bekliyor |
@@ -62,9 +62,9 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | ✅ `results/dis_bulucu/son_islem_karsilastirma.csv`, `son_islem_etkisi.csv` (son işlem: 8 düzeltme / 24 bozma, F1 0.913 → 0.906) |
 | K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ✅ `dis_bulucu_final.pt` (= h1, MD5 `results/dis_bulucu/final_agirlik.md`) + `configs/esik_dis.yaml` (conf 0.35) donduruldu 12 Ara |
 | K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ |
-| K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ⬜ |
+| K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ✅ `rapor/bolumler/K2_dis_bulucu.md` |
 | K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | 🟦 H1 `rapor/bolumler/K2_sunum.md` + slaytlar (ekip şablonu) |
-| K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ⬜ |
+| K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ✅ 1000/1000 harita (`tani_bulucu_final.pt`, `model.15`), S10 denetimi geçti; `<KOK>/outputs/dikkat_eigencam_tufts.zip` (açınca `eigencam/<kimlik>.npy`) |
 | K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
@@ -187,7 +187,7 @@ flowchart LR
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | 🟨 | — |
 | S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |
 | S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | 🟦 kod hazır (`src/tufts/eslestir.py`, sütunlar S9 ile aynı; sahte veriyle prova); gerçek CSV'ler K4-E'de model çıktısıyla | — |
-| S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ⬜ | — |
+| S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ✅ 1000 harita, `<KOK>/outputs/dikkat_eigencam_tufts.zip` (tek arşiv: paylaşılan klasöre dosya dosya yazmak Colab'da her dosyada ayrı klasör açıyordu). Not: 5 örneğin 3'ünde tepe noktası kenarda (EigenCAM kenar etkisi) | — |
 | S11 deney kaydı | herkes → K6 | sürekli | ⬜ | — |
 | S12 analiz sonuçları | K5 → K6 | 20 Ara | ⬜ | — |
 
