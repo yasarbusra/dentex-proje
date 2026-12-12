@@ -1,0 +1,107 @@
+{
+  "goruntu": "val_0.png",
+  "genislik": 2872,
+  "yukseklik": 1504,
+  "model": {
+    "dis": "dis_bulucu_h1.pt",
+    "tani": "tani_bulucu_h1.pt",
+    "conf_rapor": 0.35
+  },
+  "bulgular": [
+    {
+      "dis": 47,
+      "tani": "çürük",
+      "guven": 0.691,
+      "kutu": [
+        747.6,
+        794.5,
+        1045.2,
+        1053.8
+      ],
+      "dis_kutusu": [
+        711.5,
+        801.0,
+        1039.2,
+        1086.8
+      ],
+      "eslesme_iou": 0.7591,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 37,
+      "tani": "çürük",
+      "guven": 0.6777,
+      "kutu": [
+        2016.2,
+        760.7,
+        2296.5,
+        1044.7
+      ],
+      "dis_kutusu": [
+        2022.3,
+        767.2,
+        2315.3,
+        1072.5
+      ],
+      "eslesme_iou": 0.8185,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 18,
+      "tani": "gömülü diş",
+      "guven": 0.6557,
+      "kutu": [
+        605.4,
+        481.8,
+        734.9,
+        716.9
+      ],
+      "dis_kutusu": [
+        610.7,
+        455.9,
+        734.0,
+        717.7
+      ],
+      "eslesme_iou": 0.8592,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 34,
+      "tani": "çürük",
+      "guven": 0.5944,
+      "kutu": [
+        1770.7,
+        834.4,
+        1894.7,
+        1136.4
+      ],
+      "dis_kutusu": [
+        1772.2,
+        843.4,
+        1895.0,
+        1182.8
+      ],
+      "eslesme_iou": 0.8302,
+      "dusuk_guven": false
+    },
+    {
+      "dis": 45,
+      "tani": "çürük",
+      "guven": 0.5619,
+      "kutu": [
+        1154.3,
+        846.5,
+        1285.0,
+        1132.4
+      ],
+      "dis_kutusu": [
+        1152.2,
+        850.5,
+        1286.8,
+        1167.5
+      ],
+      "eslesme_iou": 0.8531,
+      "dusuk_guven": false
+    }
+  ]
+}
