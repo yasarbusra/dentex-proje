@@ -218,3 +218,17 @@ def test_tufts_haritalari_drive_hatasi_kaydedilir(tmp_path, monkeypatch):
                                       yerel_klasor=tmp_path / "y", harita_fn=duzgun_harita, bekle=0)
     assert kayit["calistirmalar"][-1]["yazilamayan"] == ["1", "2"]
     assert (tmp_path / "y" / "1.npy").exists()  # yerel kopya kaybolmaz
+
+
+def test_hizli_izdusum_tam_svd_ile_ayni():
+    rng = np.random.default_rng(0)
+    akt = rng.random((2, 16, 6, 7)).astype(np.float32)
+    beklenen = []
+    for a in akt.copy():
+        r = a.reshape(a.shape[0], -1).transpose()
+        r = r - r.mean(axis=0)
+        _, _, vt = np.linalg.svd(r, full_matrices=True)
+        beklenen.append((r @ vt[0, :]).reshape(a.shape[1:]))
+    hizli = th.hizli_2d_izdusum(akt.copy())
+    for b, h in zip(beklenen, hizli):  # SVD işareti belirsiz: mutlak değerce aynı
+        assert np.allclose(np.abs(b), np.abs(h), atol=1e-4)

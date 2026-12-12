@@ -13,6 +13,10 @@
   FileNotFoundError / OSError 95 veriyor; kopya 3 kez denenir, olmazsa o görüntü `yazilamayan` listesine girer).
 - `<cikti>/kayit.json`: ağırlık MD5'i, katman ve sayılar. Aynı klasörü başka ağırlık ya da katmanla sürdürmek hata verir.
 - Tufts görseli ya da haritası depoya GİRMEZ (D-17): çıktı klasörü Drive'dadır.
+- Hız: pytorch-grad-cam'in `get_2d_projection`'ı `np.linalg.svd(..., full_matrices=True)` ile her görüntüde ~16384 × 16384'lük
+  gereksiz bir U matrisi hesaplıyor (1000 görüntü saatler sürüyordu). Yalnız `VT[0]` kullanıldığından `full_matrices=False`
+  aynı izdüşümü verir; `eigencam_hizlandir()` bunu çalışma anında değiştirir (K1'in dosyasına dokunmadan). 2026-12-12 koşusu:
+  1000 harita 9,3 dk (T4).
 
 Bu dosyanın sahibi K2'dir.
 """
@@ -45,6 +49,30 @@ def harita_dogrula(harita: np.ndarray, sekil) -> None:
     assert np.isfinite(harita).all(), "NaN/sonsuz değer var"
     assert (harita >= 0).all(), "negatif değer var"
     assert abs(float(harita.sum(dtype=np.float64)) - 1.0) < TOLERANS, f"toplam {harita.sum(dtype=np.float64)} != 1"
+
+
+def hizli_2d_izdusum(aktivasyon: np.ndarray) -> np.ndarray:
+    """pytorch_grad_cam.utils.svd_on_activations.get_2d_projection ile aynı sonuç, full_matrices=False ile."""
+    aktivasyon[np.isnan(aktivasyon)] = 0
+    cikti = []
+    for a in aktivasyon:
+        r = a.reshape(a.shape[0], -1).transpose()
+        r = r - r.mean(axis=0)
+        _, _, vt = np.linalg.svd(r, full_matrices=False)
+        cikti.append((r @ vt[0, :]).reshape(a.shape[1:]))
+    return np.float32(cikti)
+
+
+def eigencam_hizlandir() -> bool:
+    """pytorch-grad-cam'in izdüşüm fonksiyonunu hızlı sürümle değiştirir; kütüphane yoksa False."""
+    try:
+        import pytorch_grad_cam.eigen_cam as ec
+        import pytorch_grad_cam.utils.svd_on_activations as sv
+    except ImportError:
+        return False
+    sv.get_2d_projection = hizli_2d_izdusum
+    ec.get_2d_projection = hizli_2d_izdusum
+    return True
 
 
 def _kopyala(kaynak: Path, hedef: Path, deneme: int = 3, bekle: float = 2.0) -> bool:
@@ -86,6 +114,7 @@ def tufts_haritalari_uret(cikti_klasoru, agirlik, katman: str = KATMAN, veri=Non
         from src.tufts.yukle import TuftsVeri
         veri = TuftsVeri()
     if harita_fn is None:
+        eigencam_hizlandir()
         from src.dikkat.eigencam import eigencam_haritasi as harita_fn
 
     cikti.mkdir(parents=True, exist_ok=True)
