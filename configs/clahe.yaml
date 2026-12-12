@@ -1,0 +1,4 @@
+# K1-E1: CLAHE kontrast artırma ayarları
+clipLimit: 2.0
+tileGridSize: [8, 8]
+seed: 42
