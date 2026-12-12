@@ -1,0 +1,4 @@
+satir,ap50,ap50_95,bolme,goruntu,conf
+ham (agnostic_nms=False),0.9313,0.5552,val,63,0.001
+agnostic_nms=True,0.9087,0.5419,val,63,0.001
+agnostic_nms + son_islem,0.6416,0.366,val,63,0.001
