@@ -35,7 +35,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %57 | H1 veri hattı + K1-J EigenCAM (`model.15`) tamam; sıradaki: K1-E CLAHE veya K1-I sunum içeriği |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %54 | K3-D4 pipeline ile 5 val görüntüsünde uçtan uca kontrol; K3-C1/C2 sınıf analizi kodu |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %58 | K5-F gerçek analiz (S9 ve S10 bekleniyor, 18 Ara); K5-E3 K6'nın ⏭️ kararını bekliyor; H1 ve I1 taslakları K5-F sonuçlarını bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
@@ -68,9 +68,9 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
-| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ⬜ |
-| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | ⬜ |
-| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | ⬜ |
+| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | 🟦 C3 bitti (birleşik çürük AP50 0.519); C1/C2 kodu bekliyor |
+| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 D1–D3 bitti: `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 bekliyor |
+| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | 🟦 E2 kâhin bitti (val); E1 val provası hazır, test tahminleri K6-F'yi bekliyor |
 | K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ⬜ |
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | ⬜ |
 | K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | ⬜ |
@@ -182,7 +182,7 @@ flowchart LR
 | S2 sızıntı raporu | K1 → K6 | 5 Ara | ✅ `results/veri/{cakisma_raporu.csv,test_cikarilanlar.txt,sizinti_notu.md}` | — |
 | S3 istatistikler | K1 → K3 | 5 Ara | ✅ `results/veri/{sinif_dagilimi.csv,goruntu_boyutlari.csv}` | — |
 | S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | 🟦 `son_islem` (#9) ve `dis_tahmin` (#11) `main`'de; ağırlık 15 Ara | — |
-| S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` dal `k3/tani-tahmin` (Colab'da `tani_bulucu_h1.pt` ile doğrulandı); ağırlık 15 Ara | — |
+| S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` (#24) `main`'de; ağırlık `tani_bulucu_final.pt` donduruldu 12 Ara (MD5 `results/tani_bulucu/final_agirlik.md`) | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ✅ kod `main`'de (#4); örnek `results/tani_bulucu/ornek_rapor.json` | — |
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | 🟨 | — |
 | S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |

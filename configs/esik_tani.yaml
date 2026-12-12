@@ -1,0 +1,6 @@
+# Tanı bulucu eşikleri (K3-D3). Ağırlık: <KOK>/weights/tani_bulucu_final.pt (MD5: results/tani_bulucu/final_agirlik.md)
+# Seçim: DENTEX val (50 görüntü, 182 kutu), src/report/val_analiz.py. AP için conf_ap, dental rapor için conf_rapor: karıştırmayın.
+conf_ap: 0.001
+conf_rapor: 0.35        # D2: 0.1-0.6 taraması, en yüksek F1 (0.556; P 0.569, R 0.544, 1.5 yanlış alarm/görüntü)
+iou_birlestirme: 0.3    # D1: en yüksek doğru diş oranı
+imgsz: 1024

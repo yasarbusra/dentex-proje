@@ -1,0 +1,8 @@
+sinif,ap50,gt_kutu,hesap
+derin çürük,0.4931,32,ayrı
+gömülü diş,0.841,40,ayrı
+periapikal lezyon,0.4618,9,ayrı
+çürük,0.3781,101,ayrı
+gömülü diş,0.841,40,çürük+derin birleşik
+periapikal lezyon,0.4618,9,çürük+derin birleşik
+çürük (birleşik),0.5191,133,çürük+derin birleşik

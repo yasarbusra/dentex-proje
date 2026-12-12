@@ -1,0 +1,27 @@
+{
+  "conf_rapor": 0.35,
+  "iou_birlestirme": 0.3,
+  "dis_agirlik": "dis_bulucu_h1.pt",
+  "tani_agirlik": "tani_bulucu_h1.pt",
+  "dis_conf": 0.25,
+  "dentex_val": {
+    "AP": 0.3466426982509591,
+    "AP50": 0.5404616420034279,
+    "AP75": 0.40343504631621424,
+    "AR": 0.6219749507375361
+  },
+  "kahin_val": {
+    "AP": 0.3691419917680103,
+    "AP50": 0.5796042757319585,
+    "AP75": 0.42550760015759614,
+    "AR": 0.6290733216648543
+  },
+  "hata_val": {
+    "dogru": 94,
+    "dogru_dis_yanlis_tani": 11,
+    "dogru_tani_yanlis_numara": 3,
+    "ikisi_yanlis": 2,
+    "yanlis_alarm": 64,
+    "kacirilan": 72
+  }
+}
