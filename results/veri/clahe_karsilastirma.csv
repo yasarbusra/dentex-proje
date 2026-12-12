@@ -1,0 +1,3 @@
+yontem,deney_id,ayar,imgsz,seed,en_iyi_donem,toplam_donem,val_mAP50,val_mAP50_95,precision,recall,yorum
+Orijinal,tani_v8s_1024,configs/tani_bulucu.yaml,1024,42,35,55,0.5633,0.3588,0.751,0.542,"K3 H1 temel egitim (30 Kasim)"
+CLAHE,tani_clahe_v8s_1024,"configs/tani_bulucu.yaml + configs/clahe.yaml (clip=2.0, grid=8x8, PNG)",1024,42,44,64,0.5709,0.3677,0.740,0.539,"Val mAP50 +0.0076; tek kosuda anlamli fark yok (baseline 30 Kasim)"
