@@ -141,14 +141,24 @@ def test_ayni_kutu_tekrari_teke_iner_en_yuksek_guven_kalir():
     assert ayik.attrs["dogru_tanimi"] == ham.attrs["dogru_tanimi"]
 
 
-def test_tekrar_ayiklama_diger_gruplara_dokunmaz(kati):
-    t = kati.copy()
-    t.attrs = dict(kati.attrs)
-    ilk = t.index[t["dahil"] & (t["grup"] == "yanlis_alarm")][0]
-    cift = pd.concat([t, t.loc[[ilk]]], ignore_index=False)
+@pytest.mark.parametrize("grup", ["yanlis_alarm", "kacirilan", "saglikli_rastgele"])
+def test_tekrar_ayiklama_butun_gruplarda(kati, grup):
+    ilk = kati.index[kati["dahil"] & (kati["grup"] == grup)][0]
+    cift = pd.concat([kati, kati.loc[[ilk, ilk]]], ignore_index=True)
     cift.attrs = dict(kati.attrs)
     ayik = s9.tekrarlari_ayikla(cift)
-    assert (ayik["dislanma_nedeni"] == s9.NEDEN_TEKRAR).sum() == 0
+    tekrar = ayik[ayik["dislanma_nedeni"] == s9.NEDEN_TEKRAR]
+    assert len(tekrar) == 2 and set(tekrar["grup"]) == {grup}
+    kalan = ayik[ayik["dahil"]]
+    assert kalan.duplicated(["grup", "goruntu", *s9.KUTU_SUTUNLARI]).sum() == 0
+
+
+def test_farkli_gruplarda_ayni_kutu_ayiklanmaz(kati):
+    ilk = kati.index[kati["dahil"] & (kati["grup"] == "dogru")][0]
+    baska = kati.loc[[ilk]].assign(grup="kacirilan", kaynak="tufts_maske", guven=np.nan)
+    t = pd.concat([kati, baska], ignore_index=True)
+    t.attrs = dict(kati.attrs)
+    assert (s9.tekrarlari_ayikla(t)["dislanma_nedeni"] == s9.NEDEN_TEKRAR).sum() == 0
 
 
 def test_tekrar_dislanmasi_sayiliyor_ve_h3_n1_dusuyor(tmp_path):

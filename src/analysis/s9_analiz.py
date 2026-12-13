@@ -18,9 +18,9 @@
   keşif testleri aileye girmez. S12 `testler.csv` sütunları + test planının istediği `plan_sapmasi`
   sütunu (test_plani.md başlık notu); ayrıntılar (GA, medyan fark, çelişki) `testler_ayrinti.csv`.
 
-V6 uygulama ayrıntısı (test_plani.md §6.1, sonuç görülmeden): aynı görüntüde aynı kutuya düşen birden çok dahil
-`dogru` satırı (aynı dişe konmuş birden çok model bulgusu; ör. görüntü 784) teke indirilir; en yüksek güvenli satır
-kalır, ötekiler `ayni_kutu_tekrari_V6` nedeniyle dışlanır ve sayılır. `s9_oranlari` bunu `oranlari_hesapla`'dan
+Uygulama ayrıntısı (test_plani.md §6.1, sonuç görülmeden): her grupta aynı görüntüde aynı kutuya düşen birden çok
+dahil satır (ör. aynı dişe konmuş birden çok model bulgusu, görüntü 784) teke indirilir; en yüksek güvenli satır
+kalır, ötekiler `ayni_kutu_tekrari` nedeniyle dışlanır ve grup başına sayılır. `s9_oranlari` bunu `oranlari_hesapla`'dan
 sonra uygular; F1–F4 fonksiyonları ayıklanmamış tabloyu reddeder.
 
 V6: S9'da `en_cok_ortusen` yoksa `dogru` gevşek tanımla kurulur (`gruplar.dislanma_isaretle` uyarır).
@@ -65,7 +65,7 @@ KUNYE_SUTUNLARI = ["dosya", "harita", "oran_sutunu", "dogru_tanimi", "plan_sapma
 SAPMA_V6 = ("V6: S9'da en_cok_ortusen sütunu yok; dogru grubu gevşek tanımla (lezyona değen bütün model "
             "bulguları) kuruldu")
 
-NEDEN_TEKRAR = "ayni_kutu_tekrari_V6"
+NEDEN_TEKRAR = "ayni_kutu_tekrari"
 KUTU_SUTUNLARI = ["kutu_x1", "kutu_y1", "kutu_x2", "kutu_y2"]
 
 TEST_H3 = "mann_whitney_u_cift_yonlu"
@@ -102,15 +102,16 @@ def _ayiklandi_mi(oranlar: pd.DataFrame) -> None:
 
 
 def tekrarlari_ayikla(oranlar: pd.DataFrame) -> pd.DataFrame:
-    """V6 uygulama ayrıntısı (test_plani.md §6.1): aynı görüntüde aynı kutuya düşen dahil `dogru` satırlarından
-    yalnızca en yüksek `guven`li olan kalır (eşitlikte ilk satır); ötekiler `dahil=False`,
-    `dislanma_nedeni=ayni_kutu_tekrari_V6`. Diğer gruplara dokunmaz. Kopya döndürür; attrs korunur."""
+    """Uygulama ayrıntısı (test_plani.md §6.1): **her grupta** aynı görüntüde aynı kutuya düşen dahil satırlardan
+    yalnızca biri kalır: en yüksek `guven`li olan (güveni olmayan gruplarda ve eşitlikte tablodaki ilk satır);
+    ötekiler `dahil=False`, `dislanma_nedeni=ayni_kutu_tekrari`. Farklı gruplardaki aynı kutu birbirini
+    etkilemez. Kopya döndürür; attrs korunur."""
     dogru_tanimi(oranlar)
     t = oranlar.copy()
-    aday = t[t["dahil"] & (t["grup"] == "dogru")]
+    aday = t[t["dahil"]]
     sirali = aday.assign(_guven=aday["guven"].astype(float).fillna(-np.inf)).sort_values(
         "_guven", ascending=False, kind="stable")
-    tekrar = sirali.index[sirali.duplicated(["goruntu", *KUTU_SUTUNLARI], keep="first")]
+    tekrar = sirali.index[sirali.duplicated(["grup", "goruntu", *KUTU_SUTUNLARI], keep="first")]
     t.loc[tekrar, "dahil"] = False
     t.loc[tekrar, "dislanma_nedeni"] = NEDEN_TEKRAR
     t.attrs = {**oranlar.attrs, "v6_tekrar_ayiklandi": True}
