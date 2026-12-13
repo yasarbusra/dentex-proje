@@ -61,11 +61,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-C | Pilot eğitim → ilk tam eğitim (YOLOv8s, 32 sınıf) | K2 | H1 · 7 Ara | K1-B, K1-C | K2-D | 🟨 C3 (Hafta 1 `dis_v8s_1024`, val mAP50 0.940) ve C4 (eğitim eğrisi) tamam; pilot C1/C2 gereksiz kaldı |
 | K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | ✅ `results/dis_bulucu/son_islem_karsilastirma.csv`, `son_islem_etkisi.csv` (son işlem: 8 düzeltme / 24 bozma, F1 0.913 → 0.906) |
 | K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ✅ `dis_bulucu_final.pt` (= h1, MD5 `results/dis_bulucu/final_agirlik.md`) + `configs/esik_dis.yaml` (conf 0.35) donduruldu 12 Ara |
-| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ atlanması istendi (GPU kotası doldu; isteğe bağlı) |
+| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⏭️ K6 kararı, 2026-12-13: isteğe bağlı, GPU kotası doldu |
 | K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ✅ `rapor/bolumler/K2_dis_bulucu.md` |
 | K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | 🟦 H1, H2 ✅ (`rapor/bolumler/K2_sunum.md`, `<KOK>/outputs/K2_dis_bulucu_sunum.pptx`); H3 prova bekliyor |
 | K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ✅ 1000/1000 harita (`tani_bulucu_final.pt`, `model.15`), S10 denetimi geçti; `<KOK>/outputs/dikkat_eigencam_tufts.zip` (açınca `eigencam/<kimlik>.npy`) |
-| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ atlanması istendi (isteğe bağlı) |
+| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⏭️ K6 kararı, 2026-12-13: isteğe bağlı, GPU kotası doldu |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
 | K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |
@@ -177,7 +177,7 @@ flowchart LR
 | Sözleşme | Üreten → Tüketen | Teslim hedefi | Durum | Doğrulayan tüketen |
 |---|---|---|---|---|
 | S0 ortak modül | K6 → herkes | 1 Ara (bugün; K1-B ve K2-A buna bağlı) | ✅ | — |
-| S1 YOLO verisi (pilot) | K1 → K2, K3 | 3 Ara | ⬜ | — |
+| S1 YOLO verisi (pilot) | K1 → K2, K3 | 3 Ara | ⏭️ pilot set üretilmedi, tam veri kullanıldı | — |
 | S1 YOLO verisi (tam) | K1 → K2, K3 | 4 Ara | ✅ Colab `/content/data/yolo/` + `results/veri/donusum_bilgisi.json` | — |
 | S2 sızıntı raporu | K1 → K6 | 5 Ara | ✅ `results/veri/{cakisma_raporu.csv,test_cikarilanlar.txt,sizinti_notu.md}` | — |
 | S3 istatistikler | K1 → K3 | 5 Ara | ✅ `results/veri/{sinif_dagilimi.csv,goruntu_boyutlari.csv}` | — |
