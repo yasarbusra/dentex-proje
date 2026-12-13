@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | periapikal lezyon | | | | |
 
-Satır K6-F3 gelince doldurulacak. Tufts değeri hazır: `results/tufts/duyarlilik.csv`, `dentex_tani` = periapikal lezyon / `duyarlilik` (0.212). Karşılaştırma aynı ölçütle yapılacak.
+Satır K6-F3 gelince doldurulacak. Tufts değeri hazır: `results/tufts/duyarlilik.csv`, `dentex_tani` = periapikal lezyon / `duyarlilik` (0.212). İki veri setinde de "değiyor" kuralı (aynı tanı, güven ≥ 0,35, en az bir piksel kesişme) kullanılacak; ölçüt test sonucundan önce belirlendi (`rapor/bolumler/K4_tufts.md` §8.2). DENTEX'te bu kural, komşu diş kutuları birbirine bindiği için cömert olabilir.
 
 ## Sayılar ve kaynakları
 | Slayttaki sayı | CSV yolu | Satır / sütun | Veri seti, bölme, görüntü sayısı |
@@ -39,7 +39,7 @@ Satır K6-F3 gelince doldurulacak. Tufts değeri hazır: `results/tufts/duyarlil
 | `<KOK>/outputs/sunum/K4/kacirilan_ornekler/` (5 PNG; mor = uzman lezyon sınırı, beyaz = lezyonun dişi, yeşil = modelin aynı röntgende yakaladığı başka bir lezyon) | Seed 42 ile seçilen 5 kaçırılan periapikal lezyon: tam röntgen ve büyütülmüş bölge | 10 | evet; sunumda gösterilmesi `PROJECT_STATUS.md` §8 madde 8'deki izin teyidine bağlı |
 
 ## Sınırlılık (tek cümle)
-Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor ve Tufts röntgenleri DENTEX'tekilerden küçük (1615 × 840), bu yüzden düşüşün ne kadarının kurum farkından, ne kadarının çözünürlük farkından geldiği ayrılamıyor.
+Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor (hata analizi de yalnızca bu sınıfı kapsıyor, çürüğe genellenemez) ve Tufts röntgenleri DENTEX'tekilerden küçük (1615 × 840), bu yüzden düşüşün ne kadarının kurum farkından, ne kadarının çözünürlük farkından geldiği ayrılamıyor.
 
 ## Atıf ve kaynak
 - Panetta K., Rajendran R., Ramesh A., Rao S. P., Agaian S. Tufts Dental Database: A Multimodal Panoramic X-Ray Dataset for Benchmarking Diagnostic Systems. *IEEE Journal of Biomedical and Health Informatics*, 26(4):1650–1659, 2022.

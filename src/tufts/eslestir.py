@@ -19,6 +19,10 @@ Kurallar (plans/K4.md K4-D2, docs/TUFTS_VERI_YAPISI.md §11):
   dişi, lezyonun en çok örtüştüğü Tufts dişiyle AYNI ise yakalanmış sayılır. Diş kimliği numaraya göre değil
   piksel örtüşmesiyle belirlenir (model numaralandırma hatası bu ölçüte karışmaz). Lezyon hiçbir dişe
   değmiyorsa katı ölçüt normal ölçüte eşittir.
+- `en_cok_ortusen` (S9 sürüm 2, D-22): dogru satırında True, satırın kutusu değdiği aynı tanılı lezyonlardan en az
+  biri için katı kuralı sağlıyorsa (kutunun en çok örtüştüğü diş = lezyonun en çok örtüştüğü diş; lezyon dişe
+  değmiyorsa True). Öteki gruplarda boş. Katı duyarlılıkla aynı karşılaştırmadan üretilir: bir lezyon katı
+  ölçütte yakalanmışsa onu yakalayan True satırlardan en az biri vardır.
 - Koordinatlar orijinal röntgen pikseli, kutu [x1, y1, x2, y2]. Yuvarlama goz_orani() ile aynı:
   x1, y1 aşağı; x2, y2 yukarı. Kutu görüntüye kırpılır.
 
@@ -40,7 +44,7 @@ from src.common.sabitler import SEED, TANI_ADLARI
 from src.tufts.yukle import maske_kutusu
 
 S9_SUTUNLARI = ["goruntu", "grup", "dentex_tani", "dis_fdi", "kutu_x1", "kutu_y1", "kutu_x2", "kutu_y2", "guven",
-                "kaynak"]
+                "kaynak", "en_cok_ortusen"]   # en_cok_ortusen: S9 sürüm 2 (D-22), isteğe bağlı son sütun
 DUYARLILIK_SUTUNLARI = ["dentex_tani", "gercek_bulgu", "yakalanan", "duyarlilik"]
 GRUPLAR = ("dogru", "yanlis_alarm", "kacirilan", "saglikli_rastgele")
 SAGLIKLI_SAYISI = 2
@@ -111,11 +115,11 @@ def _sayi(v, basamak):
     return int(v) if v.is_integer() else round(v, basamak)
 
 
-def _satir(goruntu, grup, tani, fdi, kutu, guven, kaynak) -> dict:
+def _satir(goruntu, grup, tani, fdi, kutu, guven, kaynak, en_cok_ortusen="") -> dict:
     x1, y1, x2, y2 = kutu
     return {"goruntu": goruntu, "grup": grup, "dentex_tani": tani or "", "dis_fdi": "" if fdi is None else int(fdi),
             "kutu_x1": _sayi(x1, 1), "kutu_y1": _sayi(y1, 1), "kutu_x2": _sayi(x2, 1), "kutu_y2": _sayi(y2, 1),
-            "guven": _sayi(guven, 4), "kaynak": kaynak}
+            "guven": _sayi(guven, 4), "kaynak": kaynak, "en_cok_ortusen": en_cok_ortusen}
 
 
 def _veri(veri):
@@ -145,7 +149,14 @@ def eslestir_ayrintili(rapor_json, kimlik: str, veri=None, kesif: bool = False):
     def kutu_disi(kutu):
         return _en_cok([ortusme_pikseli(kutu, d["maske"]) for d in disler])
 
-    satirlar, bulgular, degdigi = [], [], []
+    # Lezyonun en çok örtüştüğü kalıcı diş (yoksa None); katı ölçüt ve en_cok_ortusen aynı değeri kullanır
+    lez_disleri = [_en_cok([int(np.logical_and(l["maske"], d["maske"]).sum()) for d in disler]) for l in lezyonlar]
+
+    def kati_saglar(kutu_dis, i):
+        """Katı kural (§11.7): bulgunun dişi = lezyonun en çok örtüştüğü diş; lezyon dişe değmiyorsa True."""
+        return lez_disleri[i] is None or kutu_dis == lez_disleri[i]
+
+    satirlar, degdigi, kati_cift = [], [], set()
     for b in rapor["bulgular"]:
         if b["tani"] not in tanilar:
             neden = ("değerlendirilemez" if b["tani"] in veri.esleme.degerlendirilemez()
@@ -155,8 +166,13 @@ def eslestir_ayrintili(rapor_json, kimlik: str, veri=None, kesif: bool = False):
         degen = [i for i, l in enumerate(lezyonlar) if l["dentex_tani"] == b["tani"] and degiyor(b["kutu"], l["maske"])]
         kutu = b["dis_kutusu"] if b["dis_kutusu"] is not None else b["kutu"]
         grup = "dogru" if degen else "yanlis_alarm"
-        satirlar.append(_satir(kimlik, grup, b["tani"], b["dis"], kutu, b["guven"], "model"))
-        bulgular.append(b)
+        en_cok_ortusen = ""                       # S9 sürüm 2 (D-22): yalnız dogru satırlarında dolu
+        if degen:
+            kutu_dis = kutu_disi(kutu)
+            saglanan = [i for i in degen if kati_saglar(kutu_dis, i)]
+            kati_cift.update((len(degdigi), i) for i in saglanan)
+            en_cok_ortusen = bool(saglanan)
+        satirlar.append(_satir(kimlik, grup, b["tani"], b["dis"], kutu, b["guven"], "model", en_cok_ortusen))
         degdigi.append(degen)
         ozet[f"model: {grup}"] += 1
         if b["dis"] is None:
@@ -165,14 +181,8 @@ def eslestir_ayrintili(rapor_json, kimlik: str, veri=None, kesif: bool = False):
     maskeler = []
     for i, l in enumerate(lezyonlar):
         yakalayan = [j for j, d in enumerate(degdigi) if i in d]
-        lez_dis = _en_cok([int(np.logical_and(l["maske"], d["maske"]).sum()) for d in disler])
-        if not yakalayan:
-            kati = False
-        elif lez_dis is None:
-            kati = True
-        else:
-            kati = any(kutu_disi(bulgular[j]["dis_kutusu"] if bulgular[j]["dis_kutusu"] is not None
-                                 else bulgular[j]["kutu"]) == lez_dis for j in yakalayan)
+        lez_dis = lez_disleri[i]
+        kati = any((j, i) in kati_cift for j in yakalayan)
         maskeler.append({"goruntu": kimlik, "dentex_tani": l["dentex_tani"], "yakalandi": bool(yakalayan),
                          "yakalandi_kati": kati})
         if not yakalayan:
