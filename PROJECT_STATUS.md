@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %74 | H1 + K1-J + K1-E + K1-F1 + H1/I1 taslakları tamam; K1-F2/F3 (K4/K2) ve K1-G (K6) bekleniyor |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %81 | ✅ `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu (12 Ara); ✅ S10: 1000 Tufts EigenCAM haritası (`<KOK>/outputs/dikkat_eigencam_tufts.zip`); ✅ rapor bölümü; sıradaki sunum |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Sırada: K4-G1 sonuç bölümü, K4-H1 sunum; K4-E3 K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %65 | F1, F2, F4, F5 S9'u bekliyor; K5-E3 K6'nın ⏭️ kararını bekliyor; H4 duyarlılık analizi K6 kararını bekliyor (BULGULAR 2026-12-13); H1 §4.4 ve §4.8 dolduruldu, kalan sonuçlar S9'u bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
@@ -81,8 +81,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
 | K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1, E2, E4 bitti (13 Ara): 1000/1000 geçerli rapor (Drive `<KOK>/outputs/tufts_rapor/`), `results/tufts/` S9 CSV'leri; periapikal duyarlılık 46/217 = 0,212 (katı 0,138). E3 (DENTEX → Tufts düşüşü) K6-F3'ü bekliyor |
 | K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | ✅ `results/tufts/numara_dogrulugu.csv` (13 Ara): bulunma %88,7, numara doğruluğu %91,5, kadran %99,7 |
-| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 modelden bağımsız kısımlar yazıldı (`rapor/bolumler/K4_tufts.md`); sonuç başlıkları K4-E'yi bekliyor |
-| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | ⬜ |
+| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 `rapor/bolumler/K4_tufts.md`: yöntem, Tufts sonuçları (§8.1, 8.3–8.5) ve yorum yazıldı (13 Ara); §8.2 DENTEX → Tufts düşüşü K6-F3'ü bekliyor |
+| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | 🟦 H1 taslağı (`rapor/bolumler/K4_sunum.md`, 13 Ara, Tufts sayılarıyla); düşüş tablosu satırı K6-F3'ü bekliyor |
 | K5-A | Göz oranı fonksiyonu + testler (sentetik) | K5 | H1 · 3 Ara | — | K5-C | ✅ |
 | K5-B | Ortalama göz haritası (bir-dışarıda) + merkez haritası | K5 | H1 · 7 Ara | K4-B | K5-C | ✅ B1, B2 (`src/analysis/taban.py`); B3 Colab: 1000/1000 harita 1615 × 840 doğrulandı, 5 röntgende taban harita görseli Drive'da (D-17) |
 | K5-C | Dört grup analizi — Tufts maskeleriyle provası | K5 | H2 · 11 Ara | K5-A, K5-B, K4-B | K5-F | ✅ C1 `src/analysis/gruplar.py`, C3 kutu grafiği şablonu; C2 Colab provası (204 periapikal görüntü, akıl sağlığı kontrolü beklenen yönde; `rapor/bolumler/K5_goz_analizi.md` §4.7) |
