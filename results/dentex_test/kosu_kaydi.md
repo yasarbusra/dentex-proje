@@ -65,11 +65,15 @@ goruntu, etiket = Path('/content/data/raw/images/test'), Path('/content/data/raw
 goruntu.mkdir(parents=True, exist_ok=True); etiket.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(yol) as z:
     for u in z.namelist():
+        if '-checkpoint' in u:      # Jupyter artığı (val zip'inde vardı: src/data/indir.py)
+            continue
         if u.startswith('disease/input/') and u.endswith('.png'):
             (goruntu / Path(u).name).write_bytes(z.read(u))
         elif u.startswith('disease/label/') and u.endswith('.json'):
             (etiket / Path(u).name).write_bytes(z.read(u))
-print(len(list(goruntu.glob('*.png'))), 'görüntü,', len(list(etiket.glob('*.json'))), 'etiket')   # 250, 250 beklenir
+adet = (len(list(goruntu.glob('*.png'))), len(list(etiket.glob('*.json'))))
+print(adet[0], 'görüntü,', adet[1], 'etiket')
+assert adet == (250, 250), 'Beklenmeyen sayı: 4. hücreyi ÇALIŞTIRMA'
 ```
 
 ### Hücre 4: TEK KOŞU (akış) ve hemen Drive yedeği
@@ -134,3 +138,19 @@ Kod `acb7356` (PR #57), Colab CPU, dondurulmuş ağırlıklar (ikisinin MD5'i tu
 
 Sınıf başına duyarlılık (conf >= 0.35): çürük 44/101, derin çürük 15/32, periapikal lezyon 4/9, gömülü diş 36/40;
 toplam 99/182. K3'ün dondurma ölçümüyle (`results/tani_bulucu/final_agirlik.md`: AP 0.347, AP50 0.540) uyumlu.
+
+## Prova 2 (val, 2026-12-13): "değiyor" ölçütü
+
+Kod `252c23f` (PR #66), Colab, dondurulmuş ağırlıklar (ikisinin MD5'i tuttu), val 50 görüntü, `--bolme val`.
+50 rapor, 1532 bulgu, dişsiz bulgu yok; hatasız çalıştı. AP değerleri ve IoU duyarlılığı ilk provayla aynı.
+İlk denemede val zip'indeki `val_0-checkpoint.png` de açıldığı için 51 rapor oluştu ve değerlendirme durdu;
+dosya silinip yeniden koşuldu. Test görüntüsü indirilmedi.
+
+| Sınıf (conf >= 0.35) | IoU >= 0.5 | değiyor |
+|---|---|---|
+| çürük | 44/101 | 64/101 |
+| derin çürük | 15/32 | 16/32 |
+| periapikal lezyon | 4/9 | 4/9 |
+| gömülü diş | 36/40 | 36/40 |
+
+Sayılar son işlemli ve son işlemsiz koşuda aynı. Val sayılarıdır; test sonucu ya da Tufts kıyası olarak kullanılmaz.

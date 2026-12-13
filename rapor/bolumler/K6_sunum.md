@@ -26,7 +26,7 @@
 - **Başka hastanede?** Diş numaralandırma büyük ölçüde korunuyor (%91,5), periapikal lezyonların yalnızca beşte biri yakalanıyor (46/217).
 - **Doğru sebeple mi?** Model dikkat haritası uzmanın bakışına, ortalama bakış haritasından daha az benziyor; <göz oranı sonucu (H3)>.
 
-**Sınırlılık:** Eşikler küçük doğrulama setlerinde seçildi; test setinde derin çürük yok; Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor; göz verisi tek uzmandan ve zaman bilgisi içermiyor.
+**Sınırlılık:** Eşikler küçük doğrulama setlerinde seçildi; test setinde derin çürük yok; Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor (hata analizi de yalnız bu sınıfı kapsıyor, çürüğe genellenemez); göz verisi tek uzmandan ve zaman bilgisi içermiyor.
 
 ## Slayt 14: Atıflar
 
