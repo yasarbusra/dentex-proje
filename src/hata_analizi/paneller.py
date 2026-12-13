@@ -102,3 +102,255 @@ def panel_rapordan_ciz(
         baslik=baslik,
         cikti_yolu=cikti_yolu,
     )
+
+
+import io
+import random
+import re
+import shutil
+import zipfile
+import pandas as pd
+
+from src.common.yollar import drive_kok
+from src.tufts.numara import evrensel_to_fdi
+from src.tufts.yukle import (
+    goz_haritasi_yukle,
+    goruntu_yukle,
+    sesli_dusunme,
+)
+
+
+def hata_havuzlari_kur(
+    eslesme_yolu: str | Path = "results/tufts/eslesme.csv",
+    numara_yolu: str | Path = "results/tufts/numara_dogrulugu.csv",
+) -> dict[str, list[str]]:
+    """Tufts sonuç CSV'lerinden 3 hata kategorisi için sıralı benzersiz kimlik havuzları kurar."""
+    eslesme = pd.read_csv(eslesme_yolu)
+    numara = pd.read_csv(numara_yolu)
+
+    yanlis_alarm = sorted(
+        {str(int(x)) for x in eslesme.loc[eslesme["grup"] == "yanlis_alarm", "goruntu"].dropna()},
+        key=int,
+    )
+    kacirilan = sorted(
+        {str(int(x)) for x in eslesme.loc[eslesme["grup"] == "kacirilan", "goruntu"].dropna()},
+        key=int,
+    )
+    yanlis_numara = sorted(
+        {
+            str(int(x))
+            for x in numara.loc[numara["model_fdi"].notna() & (numara["dogru"] == 0), "goruntu"].dropna()
+        },
+        key=int,
+    )
+    return {
+        "yanlis_alarm": yanlis_alarm,
+        "kacirilan": kacirilan,
+        "yanlis_numara": yanlis_numara,
+    }
+
+
+def ornek_sec(
+    havuzlar: dict[str, list[str]],
+    n: int = 6,
+    seed: int = 42,
+    cikti_csv: str | Path | None = "results/hata_analizi/secilen_ornekler.csv",
+) -> dict[str, list[str]]:
+    """Her havuzdan deterministik olarak n örnek seçer ve CSV'ye kaydeder."""
+    rng = random.Random(seed)
+    secilen: dict[str, list[str]] = {}
+    satirlar = []
+    for kategori in ["yanlis_alarm", "kacirilan", "yanlis_numara"]:
+        havuz = havuzlar[kategori]
+        secilen[kategori] = rng.sample(havuz, min(n, len(havuz)))
+        for k in secilen[kategori]:
+            satirlar.append({"kategori": kategori, "goruntu": str(k)})
+
+    if cikti_csv is not None:
+        hedef = Path(cikti_csv)
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(satirlar).to_csv(hedef, index=False)
+    return secilen
+
+
+def _metinden_fdi_cikar(metin: str | None) -> list[int]:
+    """Sesli düşünme metninden Universal (#1..#32) ve olası FDI numaralarını çıkarır; ham metin döndürmez."""
+    if not metin:
+        return []
+    bulunan: set[int] = set()
+    for m in re.findall(r"#\s*(\d{1,2})\b|(?:tooth|number)\s*(\d{1,2})\b", metin, flags=re.I):
+        ham = m[0] or m[1]
+        if ham:
+            no = int(ham)
+            if 1 <= no <= 32:
+                fdi = evrensel_to_fdi(no)
+                if fdi is not None:
+                    bulunan.add(int(fdi))
+    for m in re.findall(r"\b([1-4][1-8])\b", metin):
+        bulunan.add(int(m))
+    return sorted(bulunan)
+
+
+def _uzman_gorusu_ozetle(metin: str | None, hedef_fdi_listesi: list[int]) -> tuple[str, str]:
+    """Ham uzman metnini dışarı sızdırmadan kısa Türkçe bulgu özeti ve diş eşleşme durumu üretir."""
+    if not metin or not str(metin).strip():
+        return "sesli_dusunme_yok", "Belirtilmemis"
+
+    low = str(metin).lower()
+    etiketler = []
+    anahtarlar = [
+        ("periapikal/radyolusensi", r"periapical|radiolucen|abscess|lesion|apical"),
+        ("curuk", r"caries|carious|decay|cavity"),
+        ("gomulu_dis", r"impacted|unerupted|embedded"),
+        ("dolgu/kanal/kron", r"restoration|filling|amalgam|composite|crown|root canal|endodontic"),
+        ("kemik_kaybi", r"bone loss|periodontal"),
+        ("eksik_dis", r"missing|edentulous|extracted"),
+    ]
+    for ad, desen in anahtarlar:
+        if re.search(desen, low):
+            etiketler.append(ad)
+    if not etiketler:
+        etiketler.append("genel_degerlendirme")
+
+    metin_fdi = _metinden_fdi_cikar(metin)
+    if not hedef_fdi_listesi or not metin_fdi:
+        eslesme = "Belirtilmemis"
+    elif any(f in metin_fdi for f in hedef_fdi_listesi):
+        eslesme = "Evet"
+    else:
+        eslesme = "Hayir"
+
+    return ", ".join(etiketler), eslesme
+
+
+def _ayna_fdi(fdi: int) -> int:
+    q, t = divmod(int(fdi), 10)
+    ayna_q = {1: 2, 2: 1, 3: 4, 4: 3}.get(q, q)
+    return ayna_q * 10 + t
+
+
+def _yanlis_numara_nedeni(alt_df: pd.DataFrame, toplam_tufts_dis: int) -> tuple[str, str]:
+    ciftler = []
+    nedenler = set()
+    eksik_ipucu = toplam_tufts_dis < 28
+    for _, r in alt_df.iterrows():
+        tf = int(r["tufts_fdi"])
+        mf = int(r["model_fdi"])
+        ciftler.append(f"{tf}->{mf}")
+        if int(r.get("ayna_hatasi", 0) or 0) == 1 or _ayna_fdi(tf) == mf:
+            nedenler.add("ayna_hatasi")
+        elif (tf // 10 == mf // 10) and abs((tf % 10) - (mf % 10)) == 1:
+            nedenler.add("komsu_+-1")
+        elif tf // 10 != mf // 10:
+            nedenler.add("kadran_hatasi")
+        else:
+            nedenler.add("uzak_fdi_kaymasi")
+        if int(r.get("duzeltildi", 0) or 0) == 1:
+            nedenler.add("duzeltme_sonrasi")
+    if eksik_ipucu:
+        nedenler.add("eksik_disli_cene")
+    return "; ".join(ciftler[:5]), ", ".join(sorted(nedenler))
+
+
+def tufts_panelleri_ve_ozet(
+    secilen: dict[str, list[str]],
+    yerel_kok: str | Path = "/content/hata_analizi",
+    eslesme_yolu: str | Path = "results/tufts/eslesme.csv",
+    numara_yolu: str | Path = "results/tufts/numara_dogrulugu.csv",
+    drive_kopyala: bool = True,
+) -> pd.DataFrame:
+    """Seçilen örnekler için 18 adet 4'lü panel ve özet tablo üretir."""
+    kok = drive_kok()
+    rapor_dir = kok / "outputs" / "tufts_rapor"
+    eig_zip = kok / "outputs" / "dikkat_eigencam_tufts.zip"
+    yerel = Path(yerel_kok)
+    yerel.mkdir(parents=True, exist_ok=True)
+
+    eslesme = pd.read_csv(eslesme_yolu)
+    numara = pd.read_csv(numara_yolu)
+    ozet_satirlar = []
+
+    with zipfile.ZipFile(eig_zip, "r") as zf:
+        zip_isimleri = set(zf.namelist())
+        for kategori, kimlikler in secilen.items():
+            for kimlik in kimlikler:
+                k_str = str(kimlik)
+                k_int = int(kimlik)
+                goruntu = goruntu_yukle(k_str)
+                goz = goz_haritasi_yukle(k_str)
+
+                zip_uye = f"eigencam/{k_str}.npy"
+                if zip_uye not in zip_isimleri:
+                    aday = [n for n in zip_isimleri if n.endswith(f"/{k_str}.npy") or n == f"{k_str}.npy"]
+                    if not aday:
+                        raise FileNotFoundError(f"Zip içinde dikkat haritası yok: {k_str}")
+                    zip_uye = aday[0]
+                dikkat = np.load(io.BytesIO(zf.read(zip_uye)))
+
+                assert goruntu.shape[:2] == dikkat.shape[:2] == goz.shape[:2], (
+                    f"Boyut uyuşmazlığı ({k_str}): img={goruntu.shape[:2]}, dikkat={dikkat.shape[:2]}, goz={goz.shape[:2]}"
+                )
+
+                rapor_yolu = rapor_dir / f"{k_str}.json"
+                rapor = json.loads(rapor_yolu.read_text(encoding="utf-8"))
+                bulgular = rapor.get("bulgular", [])
+
+                cikti_png = yerel / kategori / f"{k_str}.png"
+                panel_ciz(
+                    goruntu=goruntu,
+                    bulgular=bulgular,
+                    dikkat_haritasi=dikkat,
+                    goz_haritasi=goz,
+                    baslik=f"{kategori} | {k_str} · {len(bulgular)} model bulgusu",
+                    cikti_yolu=cikti_png,
+                )
+
+                alt_e = eslesme[eslesme["goruntu"] == k_int]
+                alt_n = numara[numara["goruntu"] == k_int]
+                metin = sesli_dusunme(k_str)
+
+                if kategori == "yanlis_alarm":
+                    ya = alt_e[alt_e["grup"] == "yanlis_alarm"]
+                    hedef_fdi = [int(x) for x in ya["dis_fdi"].dropna().tolist()]
+                    detay = "; ".join(
+                        f"{r['dentex_tani']} (FDI={int(r['dis_fdi']) if pd.notna(r['dis_fdi']) else 'yok'}, guven={r['guven']:.3f}, esik_farki=+{r['guven']-0.35:.3f})"
+                        for _, r in ya.iterrows()
+                    )
+                    olasi_neden = "esige_yakin" if (ya["guven"] < 0.45).any() else "yuksek_guvenli_yanlis_alarm"
+                elif kategori == "kacirilan":
+                    kc = alt_e[alt_e["grup"] == "kacirilan"]
+                    hedef_fdi = [int(x) for x in kc["dis_fdi"].dropna().tolist()]
+                    detay = "; ".join(
+                        f"tufts={r['dentex_tani']} (FDI={int(r['dis_fdi']) if pd.notna(r['dis_fdi']) else 'dis_kutusu_yok'})"
+                        for _, r in kc.iterrows()
+                    )
+                    if kc["dis_fdi"].isna().any():
+                        olasi_neden = "dis_kutusu_yok_D20"
+                    elif len(bulgular) == 0:
+                        olasi_neden = "model_hic_bulgu_uretmedi"
+                    else:
+                        olasi_neden = "esik_alti_veya_sinif_farki"
+                else:
+                    yn = alt_n[alt_n["model_fdi"].notna() & (alt_n["dogru"] == 0)]
+                    hedef_fdi = sorted({int(x) for x in yn["tufts_fdi"].tolist()})
+                    detay, olasi_neden = _yanlis_numara_nedeni(yn, toplam_tufts_dis=len(alt_n))
+
+                uzman_ozet, uzman_eslesme = _uzman_gorusu_ozetle(metin, hedef_fdi)
+                ozet_satirlar.append({
+                    "kategori": kategori,
+                    "goruntu": k_str,
+                    "model_bulgu_sayisi": len(bulgular),
+                    "hedef_fdi": ",".join(str(x) for x in hedef_fdi) if hedef_fdi else "yok",
+                    "detay": detay,
+                    "olasi_neden": olasi_neden,
+                    "uzman_ozeti": uzman_ozet,
+                    "uzman_dis_eslesmesi": uzman_eslesme,
+                })
+
+    df_ozet = pd.DataFrame(ozet_satirlar)
+    df_ozet.to_csv(yerel / "ozet_tablo.csv", index=False)
+
+    if drive_kopyala:
+        shutil.copytree(yerel, kok / "outputs" / "hata_analizi", dirs_exist_ok=True)
+
+    return df_ozet
