@@ -17,6 +17,7 @@ from src.eval.duyarlilik import sinif_duyarliligi
 from src.eval.test_etiket import CIKARILANLAR, haric_listesi, test_gt
 
 SUTUNLAR = ("bolme", "kosu", "duzey", "olcut", "deger", "dogru", "toplam", "goruntu_sayisi")
+DUYARLILIK = {"Duyarlilik": "iou", "DuyarlilikDegiyor": "degiyor"}  # CSV/JSON düzeyi -> ölçüt
 
 
 def csv_ekle(yol: Path, bolme: str, kosu: str, sonuc: dict, goruntu_sayisi: int):
@@ -29,10 +30,10 @@ def csv_ekle(yol: Path, bolme: str, kosu: str, sonuc: dict, goruntu_sayisi: int)
         raise ValueError(f"{yol}: '{bolme} / {kosu}' satırları zaten var")
     ortak = {"bolme": bolme, "kosu": kosu, "goruntu_sayisi": goruntu_sayisi}
     satirlar = [{**ortak, "duzey": duzey, "olcut": olcut, "deger": round(float(deger), 4)}
-                for duzey, d in sonuc.items() if duzey != "Duyarlilik" for olcut, deger in d.items()]
-    satirlar += [{**ortak, "duzey": "Duyarlilik", "olcut": tani, "dogru": d["dogru"], "toplam": d["toplam"],
+                for duzey, d in sonuc.items() if duzey not in DUYARLILIK for olcut, deger in d.items()]
+    satirlar += [{**ortak, "duzey": duzey, "olcut": tani, "dogru": d["dogru"], "toplam": d["toplam"],
                   "deger": "" if d["duyarlilik"] is None else round(d["duyarlilik"], 4)}
-                 for tani, d in sonuc["Duyarlilik"].items()]
+                 for duzey in DUYARLILIK for tani, d in sonuc[duzey].items()]
     yol.parent.mkdir(parents=True, exist_ok=True)
     with open(yol, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=SUTUNLAR)
@@ -70,11 +71,13 @@ def main(argv=None) -> dict:
     for duzey, d in sonuc.items():
         print(f"{duzey:<12}" + "  ".join(f"{m} {d[m]:.4f}" for m in ("AP", "AP50", "AP75", "AR")))
     conf_rapor = yaml.safe_load(Path(a.esik_tani).read_text(encoding="utf-8"))["conf_rapor"]
-    sonuc["Duyarlilik"] = sinif_duyarliligi(raporlar, gt, conf_rapor)
-    print(f"duyarlılık (conf >= {conf_rapor}, IoU >= 0.5):")
-    for tani, d in sonuc["Duyarlilik"].items():
-        oran = "-" if d["duyarlilik"] is None else f"{d['duyarlilik']:.4f}"
-        print(f"  {tani:<20}{oran}  ({d['dogru']}/{d['toplam']})")
+    for duzey, olcut in DUYARLILIK.items():
+        sonuc[duzey] = sinif_duyarliligi(raporlar, gt, conf_rapor, olcut)
+        kural = "IoU >= 0.5" if olcut == "iou" else "değiyor"
+        print(f"duyarlılık (conf >= {conf_rapor}, {kural}):")
+        for tani, d in sonuc[duzey].items():
+            oran = "-" if d["duyarlilik"] is None else f"{d['duyarlilik']:.4f}"
+            print(f"  {tani:<20}{oran}  ({d['dogru']}/{d['toplam']})")
     if a.csv:
         csv_ekle(a.csv, a.bolme, a.kosu, sonuc, len(gt["images"]))
     if a.cikti:

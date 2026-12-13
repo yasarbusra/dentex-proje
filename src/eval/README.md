@@ -28,6 +28,7 @@ done
 
 - Model çıkarımı bir kez yapılır; iki rapor kümesi aynı tahminlerden gelir.
 - AP `conf_ap` ile yazılmış bütün bulgulardan, sınıf başına duyarlılık `conf_rapor` ve üstü bulgulardan hesaplanır.
+- Sınıf başına duyarlılık iki ölçütle yazılır: `Duyarlilik` (IoU >= 0,5, bire bir) ve `DuyarlilikDegiyor` (en az bir ortak piksel). DENTEX → Tufts düşüşünün ana ölçütü ikincisidir (`rapor/bolumler/K4_tufts.md` §8.2).
 - Testte yalnız çürük, periapikal lezyon ve gömülü diş etiketi vardır. "Küretaj", "kanal" vb. dişlerdeki tahminler yanlış alarm sayılır; kadran ve numara düzeyi de yalnız bu üç tanının kutularıyla hesaplanır.
 
 ## Resmi değerlendirme ne yapıyor (K6-C1)
