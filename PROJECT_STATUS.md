@@ -33,11 +33,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
-| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %57 | H1 veri hattı + K1-J EigenCAM (`model.15`) tamam; sıradaki: K1-E CLAHE veya K1-I sunum içeriği |
-| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %48 | K2-C pilot/tam eğitim (K1-B/C verisi bekleniyor) |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %36 | K3-C sınıf analizi (çürük ↔ derin çürük; periapikal test setinde) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
-| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %23 | K5-D2–D4 istatistik fonksiyonları ve testleri; K5-B3 Colab'da taban harita görselleri (+ harita boyutu doğrulaması) |
+| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %83 | ✅ K1-F (18 Tufts paneli + özet tablo Drive'da) ve ✅ K1-H (`K1_veri.md`); sırada K1-G (K6 bekleniyor) ve K1-I2/I3 prova |
+| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %84 | ✅ zorunlu işlerin hepsi (dondurma, S10, rapor, sunum teslimi); kalan: K2-H3 prova; K2-C1/C2, F1, J1 için K6 ⏭️ kararı |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
+| K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %65 | F1, F2, F4, F5 S9'u bekliyor; K5-E3 K6'nın ⏭️ kararını bekliyor; H4 duyarlılık analizi K6 kararını bekliyor (BULGULAR 2026-12-13); H1 §4.4 ve §4.8 dolduruldu, kalan sonuçlar S9'u bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
@@ -50,48 +50,48 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1-B | Pilot dönüşüm (~50 görüntü) | K1 | H1 · 3 Ara | K1-A, K6-B | K2-C, K3-B (pilot) | 🟦 B1 bitti; B2/B3 için K6'nın ⏭️ kararı bekleniyor |
 | K1-C | Tam dönüşüm + FDI görsel kontrol (20 görüntü) | K1 | H1 · 4 Ara | K1-B | K2-C, K3-B (tam) | ✅ |
 | K1-D | Sızıntı kontrolü (MD5 + algısal hash) + sınıf istatistikleri | K1 | H1 · 5 Ara | K1-C | K6-F | ✅ |
-| K1-E | CLAHE deneyi (ileri düzey) | K1 | H2 · 14 Ara | K1-C, K2-A, K3-B (karşılaştırma için tanı eğitimi) | — | ⬜ |
-| K1-F | Tufts hata analizi panelleri + sesli düşünme | K1 | H3 · 21 Ara | K4-E, K2-I, S8 | rapor | ⬜ |
+| K1-E | CLAHE deneyi (ileri düzey) | K1 | H2 · 14 Ara | K1-C, K2-A, K3-B (karşılaştırma için tanı eğitimi) | — | ✅ |
+| K1-F | Tufts hata analizi panelleri + sesli düşünme | K1 | H3 · 21 Ara | K4-E, K2-I, S8 | rapor | ✅ `results/hata_analizi/secilen_ornekler.csv` (18 örnek, `seed=42`), 18 panel + `ozet_tablo.csv` Drive `<KOK>/outputs/hata_analizi/` altında, `notebooks/07_hata_analizi.ipynb` |
 | K1-G | Temiz Colab'da README'ye göre baştan çalıştırma | K1 | H4 · 24 Ara | K6-D, README | teslim | ⬜ |
-| K1-H | Rapor bölümü | K1 | H4 · 23 Ara | K1-D/E/F | K3-I | ⬜ |
-| K1-I | Sunum içeriği teslimi (tablolar, 1–2 slayt özeti, görseller) + prova | K1 | H4 · 24 Ara | K1-H | K6-J | ⬜ |
+| K1-H | Rapor bölümü | K1 | H4 · 23 Ara | K1-D/E/F | K3-I | ✅ `rapor/bolumler/K1_veri.md` (DENTEX + CLAHE + EigenCAM + Tufts hata analizi + kaynaklar) |
+| K1-I | Sunum içeriği teslimi (tablolar, 1–2 slayt özeti, görseller) + prova | K1 | H4 · 24 Ara | K1-H | K6-J | 🟦 I1 (`rapor/bolumler/K1_sunum.md`) teslim taslağı hazır; prova bekleniyor |
 | K1-J | EigenCAM sarmalayıcısı + katman seçimi (DENTEX val) — K6'dan devredildi | K1 | H2 · 14 Ara | K2-C veya K3-B ağırlığı | K2-I | ✅ |
 | K2-A | Ortam, `src/train` sarmalayıcısı, coco8 duman testi, resume testi | K2 | H1 · 2 Ara | K6-A (requirements) | K3-B, K1-E | ✅ |
 | K2-B | Son işlem kuralları + birim testleri (sentetik) | K2 | H1 · 4 Ara | S4 tanımı | K6-D | ✅ |
-| K2-C | Pilot eğitim → ilk tam eğitim (YOLOv8s, 32 sınıf) | K2 | H1 · 7 Ara | K1-B, K1-C | K2-D | ⬜ |
-| K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | 🟦 |
-| K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ⬜ |
-| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ |
-| K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ⬜ |
-| K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | ⬜ |
-| K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ⬜ |
-| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ |
+| K2-C | Pilot eğitim → ilk tam eğitim (YOLOv8s, 32 sınıf) | K2 | H1 · 7 Ara | K1-B, K1-C | K2-D | 🟨 C3 (Hafta 1 `dis_v8s_1024`, val mAP50 0.940) ve C4 (eğitim eğrisi) tamam; pilot C1/C2 gereksiz kaldı |
+| K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | ✅ `results/dis_bulucu/son_islem_karsilastirma.csv`, `son_islem_etkisi.csv` (son işlem: 8 düzeltme / 24 bozma, F1 0.913 → 0.906) |
+| K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ✅ `dis_bulucu_final.pt` (= h1, MD5 `results/dis_bulucu/final_agirlik.md`) + `configs/esik_dis.yaml` (conf 0.35) donduruldu 12 Ara |
+| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ atlanması istendi (GPU kotası doldu; isteğe bağlı) |
+| K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ✅ `rapor/bolumler/K2_dis_bulucu.md` |
+| K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | 🟦 H1, H2 ✅ (`rapor/bolumler/K2_sunum.md`, `<KOK>/outputs/K2_dis_bulucu_sunum.pptx`); H3 prova bekliyor |
+| K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ✅ 1000/1000 harita (`tani_bulucu_final.pt`, `model.15`), S10 denetimi geçti; `<KOK>/outputs/dikkat_eigencam_tufts.zip` (açınca `eigencam/<kimlik>.npy`) |
+| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ atlanması istendi (isteğe bağlı) |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
-| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ⬜ |
-| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | ⬜ |
-| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | ⬜ |
+| K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |
+| K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 ✅ `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 pipeline 5/5 rapor geçti |
+| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | 🟦 E2 kâhin bitti (val); E1/E3 kodu `hata_dentex.py` + val provası (20 örnek görsel) hazır, test K6-F'yi bekliyor |
 | K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ⬜ |
-| K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | ⬜ |
-| K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | ⬜ |
+| K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | 🟦 G1 val sonuçlarıyla yazıldı (`rapor/bolumler/K3_tani_rapor.md`); test sonuçları K6-F'den sonra |
+| K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | 🟦 H1 taslağı (`K3_sunum.md`, val sayılarıyla); test skoru K6-F'den sonra |
 | K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
 | K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | ✅ |
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ✅ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ✅ |
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
-| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1 iskeleti (`src/tufts/calistir.py`, 16 test) ve Colab defteri (`notebooks/04_tufts.ipynb`) hazır; K6-D akışı (#20) ve K3 `tani_tahmin` (#24) `main`'de; prova Colab'da yapıldı (6 Ara: 20/20 geçerli rapor, E2–F1 hücreleri hatasız); gerçek koşu dondurulmuş ağırlık ve eşikleri (K2-E, K3-D, 15 Ara) bekliyor |
-| K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | 🟦 kod ve testler hazır (`src/tufts/numara_dogrulugu.py`; gerçek etiketle kendi kendini test %100); ölçüm model diş tahminlerini bekliyor |
-| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 modelden bağımsız kısımlar yazıldı (`rapor/bolumler/K4_tufts.md`); sonuç başlıkları K4-E'yi bekliyor |
-| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | ⬜ |
+| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1, E2, E4 bitti (13 Ara): 1000/1000 geçerli rapor (Drive `<KOK>/outputs/tufts_rapor/`), `results/tufts/` S9 CSV'leri; periapikal duyarlılık 46/217 = 0,212 (katı 0,138). E3 (DENTEX → Tufts düşüşü) K6-F3'ü bekliyor |
+| K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | ✅ `results/tufts/numara_dogrulugu.csv` (13 Ara): bulunma %88,7, numara doğruluğu %91,5, kadran %99,7 |
+| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 `rapor/bolumler/K4_tufts.md`: yöntem, Tufts sonuçları (§8.1, 8.3–8.5) ve yorum yazıldı (13 Ara); §8.2 DENTEX → Tufts düşüşü K6-F3'ü bekliyor |
+| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | 🟦 H1 taslağı (`rapor/bolumler/K4_sunum.md`, 13 Ara, Tufts sayılarıyla); düşüş tablosu satırı K6-F3'ü bekliyor |
 | K5-A | Göz oranı fonksiyonu + testler (sentetik) | K5 | H1 · 3 Ara | — | K5-C | ✅ |
-| K5-B | Ortalama göz haritası (bir-dışarıda) + merkez haritası | K5 | H1 · 7 Ara | K4-B | K5-C | 🟦 B1, B2 bitti (ara boyut yok: Tufts haritaları 1615 × 840); B3 Colab görselleştirmesi kaldı |
-| K5-C | Dört grup analizi — Tufts maskeleriyle provası | K5 | H2 · 11 Ara | K5-A, K5-B, K4-B | K5-F | ⬜ |
-| K5-D | Mann–Whitney U, Wilcoxon, Holm, bootstrap (görüntü düzeyinde) | K5 | H2 · 13 Ara | K5-A | K5-F | 🟦 D1 bitti (önceden kayıtlı test planı, `results/analiz/test_plani.md`); D2–D4 kaldı |
-| K5-E | Harita benzerlik ölçütleri CC/SIM/KL (+ varsa NSS/AUC) | K5 | H2 · 14 Ara | K4-B | K5-F | ⬜ |
-| K5-F | Gerçek model çıktılarıyla analiz | K5 | H3 · 20 Ara | K4-E, K2-I | rapor | ⬜ |
-| K5-G | (koşullu) Öğrenci göz verisiyle tavan kıyası | K5 | H3 | K4-A (öğrenci verisi var mı?) | — | ⬜ |
-| K5-H | Rapor bölümü | K5 | H4 · 23 Ara | K5-F | K3-I | ⬜ |
-| K5-I | Sunum içeriği teslimi + prova | K5 | H4 · 24 Ara | K5-H | K6-J | ⬜ |
+| K5-B | Ortalama göz haritası (bir-dışarıda) + merkez haritası | K5 | H1 · 7 Ara | K4-B | K5-C | ✅ B1, B2 (`src/analysis/taban.py`); B3 Colab: 1000/1000 harita 1615 × 840 doğrulandı, 5 röntgende taban harita görseli Drive'da (D-17) |
+| K5-C | Dört grup analizi — Tufts maskeleriyle provası | K5 | H2 · 11 Ara | K5-A, K5-B, K4-B | K5-F | ✅ C1 `src/analysis/gruplar.py`, C3 kutu grafiği şablonu; C2 Colab provası (204 periapikal görüntü, akıl sağlığı kontrolü beklenen yönde; `rapor/bolumler/K5_goz_analizi.md` §4.7) |
+| K5-D | Mann–Whitney U, Wilcoxon, Holm, bootstrap (görüntü düzeyinde) | K5 | H2 · 13 Ara | K5-A | K5-F | ✅ D1 önceden kayıtlı test planı (`results/analiz/test_plani.md`); D2–D4 `src/analysis/istatistik.py` + `tests/test_analiz_istatistik.py` (24 test geçti) |
+| K5-E | Harita benzerlik ölçütleri CC/SIM/KL (+ varsa NSS/AUC) | K5 | H2 · 14 Ara | K4-B | K5-F | 🟦 E1–E2 bitti (`src/analysis/benzerlik.py` CC/SIM/KL + 14 test; KL ε = 2.2e-16, `test_plani.md` §6); E3 K6'nın ⏭️ kararını bekliyor |
+| K5-F | Gerçek model çıktılarıyla analiz | K5 | H3 · 20 Ara | K4-E, K2-I | rapor | 🟦 F3 bitti: H4'te model haritası uzmana ortalama ve merkez haritasından daha az benziyor (1000 röntgen, ham p; `results/analiz/harita_benzerlik.csv`, BULGULAR 2026-12-13); F1, F2, F4, F5 S9'u bekliyor |
+| K5-G | (koşullu) Öğrenci göz verisiyle tavan kıyası | K5 | H3 | K4-A (öğrenci verisi var mı?) | — | ✅ G1 (keşif, tek gözlemci): 998 röntgen (2 boş öğrenci haritası V3 ile dışlandı); `results/analiz/ogrenci_benzerlik.csv`, `g1_ogrenci_testleri.csv` |
+| K5-H | Rapor bölümü | K5 | H4 · 23 Ara | K5-F | K3-I | 🟦 H1 taslağı: yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı (`rapor/bolumler/K5_goz_analizi.md`); sonuçlar K5-F'yi bekliyor |
+| K5-I | Sunum içeriği teslimi + prova | K5 | H4 · 24 Ara | K5-H | K6-J | 🟦 I1 iskeleti (`rapor/bolumler/K5_sunum.md`); ana mesajlar ve sayılar K5-F'yi bekliyor |
 | K6-A | `requirements.txt` sürüm sabitleme, `.gitignore`, README iskeleti, PR şablonu (depo + `main` koruması + davetler depo sahibinde, yapıldı) | K6 | H1 · 1–2 Ara | — | herkes | ✅ |
 | K6-B | `src/common` (fdi, sabitler, yollar, deney_kaydi) + test | K6 | H1 · 1 Ara | — | K1-B, herkes | ✅ |
 | K6-C | DENTEX değerlendirme kodunu çalışır hale getirme | K6 | H1 · 7 Ara | K1-C | K2-D, K3-C, K6-F | ✅ |
@@ -181,13 +181,13 @@ flowchart LR
 | S1 YOLO verisi (tam) | K1 → K2, K3 | 4 Ara | ✅ Colab `/content/data/yolo/` + `results/veri/donusum_bilgisi.json` | — |
 | S2 sızıntı raporu | K1 → K6 | 5 Ara | ✅ `results/veri/{cakisma_raporu.csv,test_cikarilanlar.txt,sizinti_notu.md}` | — |
 | S3 istatistikler | K1 → K3 | 5 Ara | ✅ `results/veri/{sinif_dagilimi.csv,goruntu_boyutlari.csv}` | — |
-| S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | 🟦 `son_islem` (#9) ve `dis_tahmin` (#11) `main`'de; ağırlık 15 Ara | — |
-| S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` dal `k3/tani-tahmin` (Colab'da `tani_bulucu_h1.pt` ile doğrulandı); ağırlık 15 Ara | — |
+| S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | ✅ `son_islem` (#9), `dis_tahmin` (#11) `main`'de; ağırlık `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu 12 Ara | — |
+| S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` (#24) `main`'de; ağırlık `tani_bulucu_final.pt` donduruldu 12 Ara (MD5 `results/tani_bulucu/final_agirlik.md`) | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ✅ kod `main`'de (#4); örnek `results/tani_bulucu/ornek_rapor.json` | — |
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | 🟨 | — |
 | S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |
-| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | 🟦 kod hazır (`src/tufts/eslestir.py`, sütunlar S9 ile aynı; sahte veriyle prova); gerçek CSV'ler K4-E'de model çıktısıyla | — |
-| S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ⬜ | — |
+| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | ✅ `results/tufts/eslesme.csv` ve `duyarlilik.csv` dondurulmuş modelle (13 Ara, K4-E2); isteğe bağlı `en_cok_ortusen` sütunu K6 onayını bekliyor | — |
+| S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ✅ 1000 harita, `<KOK>/outputs/dikkat_eigencam_tufts.zip` (tek arşiv: paylaşılan klasöre dosya dosya yazmak Colab'da her dosyada ayrı klasör açıyordu). Not: 5 örneğin 3'ünde tepe noktası kenarda (EigenCAM kenar etkisi) | — |
 | S11 deney kaydı | herkes → K6 | sürekli | ⬜ | — |
 | S12 analiz sonuçları | K5 → K6 | 20 Ara | ⬜ | — |
 
@@ -248,7 +248,7 @@ Lisans: CC BY-NC-SA 4.0, atıf zorunlu. Boyut ≈ 11.8 GB.
 
 | Model | Son doğrulama skoru | Deney ID | Drive yolu |
 |---|---|---|---|
-| Diş bulucu | — | — | — |
+| Diş bulucu | val mAP50 0.940 / mAP50-95 0.558 (63 görüntü); rapor eşiğinde F1 0.913 | `dis_v8s_1024` | `<KOK>/weights/dis_bulucu_final.pt` |
 | Tanı bulucu | — | — | — |
 
 ## 7. Engeller kaydı

@@ -1,1 +1,2 @@
 deney_id,tarih,kim,ayar_dosyasi,imgsz,augmentasyonlar,seed,dogrulama_skoru,metrik_adi,agirlik_drive_yolu,notlar
+tani_clahe_v8s_1024,2026-12-12,K1,configs/tani_bulucu.yaml,1024,"fliplr=0.0, degrees=5, mosaic=1.0",42,0.571,mAP50 (val),/content/drive/MyDrive/dentex_proje/runs/tani_clahe_v8s_1024/weights/best.pt,mAP50-95=0.3682; veri=/content/data/yolo/tani_clahe/tani_clahe.yaml

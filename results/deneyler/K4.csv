@@ -1,1 +1,2 @@
 deney_id,tarih,kim,ayar_dosyasi,imgsz,augmentasyonlar,seed,dogrulama_skoru,metrik_adi,agirlik_drive_yolu,notlar
+tufts_dis_test,2026-12-13,K4,configs/esik_dis.yaml;configs/esik_tani.yaml,1024,yok,42,0.212,tufts_periapikal_duyarlilik,/content/drive/MyDrive/dentex_proje/weights/dis_bulucu_final.pt;/content/drive/MyDrive/dentex_proje/weights/tani_bulucu_final.pt,"dış test, yeniden eğitim yok; MD5 /content/drive/MyDrive/dentex_proje/outputs/tufts_rapor/calistirma_kaydi.json (Colab diskinde üretildi, Drive'a kopyalandı)"

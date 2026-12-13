@@ -99,6 +99,9 @@ def _epoch_ozeti(ad, log, t0):
 
 
 def egit(veri_yaml, ayar_yaml, ad, kim, devam=False, **ek) -> Path:
+    kim = str(kim).strip().upper()
+    if kim not in deney_kaydi.KISILER:  # eğitimden ÖNCE: kayıt aşamasında hata verip satırı yazmamasın (BULGULAR 2026-12-03)
+        raise ValueError(f"geçersiz kim: {kim!r} (K1..K6 olmalı)")
     from ultralytics import YOLO
     ayar = ayar_oku(ayar_yaml, **ek)
     yerel, drive = YEREL_KOK / ad, drive_kok() / "runs" / ad
@@ -144,6 +147,8 @@ if __name__ == "__main__":
     ap.add_argument("veri_yaml"); ap.add_argument("ayar_yaml"); ap.add_argument("--ad", required=True)
     ap.add_argument("--kim", required=True); ap.add_argument("--devam", action="store_true")
     ap.add_argument("--epochs", type=int); ap.add_argument("--fraction", type=float)
+    ap.add_argument("--mosaic", type=float); ap.add_argument("--imgsz", type=int)
     a = ap.parse_args()
-    ek = {k: v for k, v in (("epochs", a.epochs), ("fraction", a.fraction)) if v is not None}
+    ek = {k: v for k, v in (("epochs", a.epochs), ("fraction", a.fraction), ("mosaic", a.mosaic), ("imgsz", a.imgsz))
+          if v is not None}
     print("BITTI", egit(a.veri_yaml, a.ayar_yaml, a.ad, a.kim, a.devam, **ek), flush=True)

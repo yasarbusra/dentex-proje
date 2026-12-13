@@ -1,6 +1,6 @@
 # Tufts Dental Database'de dış test
 
-> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: modelden bağımsız kısımlar (2026-12-02). Model sonucu gerektiren başlıklar K4-E tamamlanınca doldurulacak.
+> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: Tufts sonuçları girildi (2026-12-13). §8.2 (DENTEX'ten Tufts'a düşüş) K6'nın DENTEX test sonucu (K6-F3) gelince doldurulacak.
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -114,17 +114,94 @@ Ek gözlemler:
 
 ## 8. Sonuçlar
 
+Model, 13 Aralık 2026'da dondurulmuş ağırlık ve eşik dosyalarıyla 1000 Tufts röntgeninin tamamında çalıştırıldı. 1000 raporun hepsi denetimlerden geçti. Çalıştırma kaydındaki MD5 özetleri dondurulmuş dosyalarınkiyle aynı. Bu bölümdeki bütün sayılar `results/tufts/` altındaki CSV dosyalarından alındı. Güven aralıkları %95 Wilson aralığıdır.
+
 ### 8.1 Periapikal lezyon duyarlılığı
+
+| Ölçüt | Yakalanan / lezyon | Duyarlılık | %95 güven aralığı |
+|---|---|---|---|
+| "Değiyor" kuralı (ana ölçüt) | 46 / 217 | **0,212** | 0,163 – 0,271 |
+| Katı ölçüt (doğru diş) | 30 / 217 | 0,138 | 0,099 – 0,190 |
+
+Kaynak: `results/tufts/duyarlilik.csv`, `results/tufts/duyarlilik_kati.csv`.
+
+- **Lezyonların beşte biri yakalandı.** 217 periapikal lezyonun 171'ine hiçbir model bulgusu değmedi.
+- **Görüntü düzeyinde de sonuç aynı.** Periapikal lezyonlu 210 röntgenin 46'sında en az bir lezyon yakalandı; 164'ünde hiçbiri yakalanmadı. Röntgen başına lezyon sayısı neredeyse 1 olduğundan (217 / 210), aynı röntgendeki lezyonların birbirine bağımlı olması aralığı belirgin biçimde değiştirmez.
+- **Yakalananların üçte biri komşu dişe atfedildi.** Katı ölçüt "değiyor" kuralından 16 lezyon daha az sayıyor. Bu 16 lezyonda model bulgusu lezyona değiyor, ama bulgunun dişi lezyonun en çok örtüştüğü diş değil.
+- **Kaçırılan 10 lezyon hiçbir kalıcı dişe değmiyor.** Bunların satırlarında diş numarası boş (§6).
+- **Kaçırılan lezyonlara gözle bakış (keşif).** 171 kaçırılan lezyondan seed 42 ile rastgele seçilen 5'i, uzman açıklamalarıyla birlikte incelendi. Bu inceleme uzman olmayan bir göz tarafından yapıldı; görseller depo dışında. Beşinin hiçbiri sağlam bir dişin kök ucunda tipik, sınırları belirgin bir radyolüsensi değildi:
+  - İkisi diş eksik bölgede kök artıkları çevresindeydi; biri sinüs tabanıyla üst üste biniyordu.
+  - Biri yaygın sklerozan osteit, biri yalnızca kök ucundaki periodontal aralığın genişlemesiydi.
+  - Biri de uzman açıklamasına göre gömülü bir kesici dişe ait gelişimsel bir radyoopasiteydi.
+
+  Örnek küçük olduğu için bu gözlem bütün kaçırılanlara genellenemez.
+
+Modelin periapikal lezyon bulguları da şöyle:
+
+| Model bulgusu | Sayı | Röntgen | Ortanca güven |
+|---|---|---|---|
+| Bir Tufts lezyonuna değen (doğru) | 56 | 46 | 0,651 |
+| Hiçbir Tufts lezyonuna değmeyen (yanlış alarm) | 67 | 62 | 0,486 |
+
+Model 1000 röntgenin yalnızca 104'ünde periapikal lezyon bildirdi. Yanlış alarm veren 62 röntgenin 11'inde periapikal lezyon var, 51'inde yok. Yanlış alarm ana ölçüt değildir, çünkü Tufts uzmanı her lezyonu işaretlemiş olmayabilir (§10 madde 3). Güven farkı yalnızca betimleyicidir. Eşik, Tufts sonucuna bakılarak değiştirilmedi ve değiştirilmeyecek.
 
 ### 8.2 DENTEX'ten Tufts'a düşüş
 
+_Bu bölüm, K6'nın DENTEX test setindeki periapikal lezyon duyarlılığı (K6-F3) gelince doldurulacak (K4-E3)._ Karşılaştırma aynı ölçütle yapılacak: DENTEX test duyarlılığı ile Tufts duyarlılığı (0,212) yan yana, ikisinin farkı ve güven aralıklarıyla.
+
 ### 8.3 Keşif analizi: lezyonlu gömülü diş
+
+| Ölçüt | Yakalanan / lezyon | Duyarlılık | %95 güven aralığı |
+|---|---|---|---|
+| Perikoronal lezyona değen "gömülü diş" bulgusu | 40 / 48 | 0,833 | 0,704 – 0,913 |
+
+Kaynak: `results/tufts/kesif_duyarlilik.csv`.
+
+Bu sonuç dikkatle okunmalıdır:
+- Ölçülen şey gömülü diş tespiti değil; perikoronal lezyonun yanında bir "gömülü diş" bulgusu olup olmadığıdır (§4).
+- Model 1000 röntgende toplam 1124 gömülü diş bulgusu verdi. Bu kadar çok bulgu varken bir perikoronal lezyona değen bir bulgu çıkması kolaylaşır.
+- Tufts lezyonsuz gömülü dişleri etiketlemediği için bu bulguların ne kadarının gerçekten gömülü diş olduğu ölçülemiyor.
+- Örnek sayısı küçük (46 röntgende 48 lezyon). Bu sonuç ana sonuç değildir ve hipotez testine girmez.
 
 ### 8.4 Değerlendirilemeyen tanılar (çürük, derin çürük)
 
+Model 1000 Tufts röntgeninde 1583 çürük ve 416 derin çürük bulgusu verdi (`results/tufts/ozet.csv`). Tufts'ta çürük etiketi olmadığı için bu bulguların doğru mu yanlış mı olduğu söylenemez. Bunlar yanlış alarm sayılmadı ve duyarlılık satırları boş bırakıldı (`duyarlilik.csv`'de `gercek_bulgu = 0`).
+
 ### 8.5 Numaralandırma doğruluğu
 
+Tufts'ta numaralı kalıcı diş bulunan 968 röntgende 25.254 kalıcı diş değerlendirildi. Kaynak: `results/tufts/numara_dogrulugu.csv`.
+
+| Ölçüt | Sayı | Oran |
+|---|---|---|
+| Model diş kutusuyla eşlenen Tufts dişi (kesişim oranı ≥ 0,5) | 22.408 / 25.254 | %88,7 |
+| Eşlenen dişte numara doğru | 20.495 / 22.408 | **%91,5** |
+| Eşlenen dişte kadran doğru | 22.351 / 22.408 | %99,7 |
+| Sağ–sol karışması (ayna hatası) | 54 / 22.408 | %0,2 |
+
+Eşlenen dişlerde ortanca kesişim oranı 0,733.
+
+| Diş türü | Tufts dişi | Eşlenen | Numara doğru (eşlenenler içinde) |
+|---|---|---|---|
+| Kesici | 7170 | %87,1 | %95,5 |
+| Köpek dişi | 3671 | %84,6 | %94,9 |
+| Küçük azı | 6667 | %86,2 | %92,8 |
+| Büyük azı | 6268 | %95,3 | %83,0 |
+| Yirmi yaş dişi | 1478 | %90,8 | %96,8 |
+
+- **Hatalar çoğunlukla bir komşu kaymadır.** Kadranı doğru ama numarası yanlış 1856 dişin 1816'sında (%97,8) model numarası bir yandaki dişin numarası.
+- **Büyük azılarda numara doğruluğu en düşük.** Bu dişler en iyi bulunan grup, ama numarası en sık kayan grup da bunlar. En sık iki hata, numarayı bir diş geriye kaydırıyor: 2. büyük azıya yirmi yaş dişinin numarası verilmesi (582 diş) ve 1. büyük azıya 2. büyük azının numarası verilmesi (350 diş).
+- **Numaralandırma son işlemi Tufts'ta çoğunlukla zarar verdi.** Son işlemin numarasını değiştirdiği 728 dişte doğruluk %31,0 (226 / 728). Değiştirmediği 21.680 dişte %93,5. Bu bulgu K2'ye bildirildi (`docs/BULGULAR.md`, 2026-12-13); dondurulmuş akış bu sonuca bakılarak değiştirilmedi.
+
 ## 9. Yorum
+
+**Numaralandırma Tufts'ta büyük ölçüde korunuyor, tanı korunmuyor.** Model Tufts dişlerinin %88,7'sini buluyor ve bulduklarının %91,5'ine doğru numara veriyor. Buna karşılık periapikal lezyonların yalnızca %21,2'sini yakalıyor. Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; yani sorun çok sayıda yanlış bulgu değil, bulgunun hiç üretilmemesi.
+
+Bu düşüşün nedenleri bu çalışmada birbirinden ayrılamıyor:
+- Tufts röntgenleri DENTEX'tekilerden küçük (§10 madde 5).
+- İki veri setinde etiketleme mantığı farklı: DENTEX tanı kutusu dişi ya da dişin bir bölümünü çevreler, Tufts ise yalnızca lezyonu işaretler (§5). Ancak "değiyor" kuralı bir pikselde kesişmeyi yeterli saydığı için bu farkın duyarlılığa etkisi sınırlı olmalı.
+- Kurum ve cihaz farkı.
+
+DENTEX'teki performansla doğrudan karşılaştırma ve düşüşün büyüklüğü §8.2'de K6-F3 sonucuyla yapılacak. Bu bulgular bir araştırma prototipine aittir; klinik kullanım hakkında bir sonuç çıkarılmamalıdır.
 
 ## 10. Sınırlılıklar
 

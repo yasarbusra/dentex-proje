@@ -1,0 +1,8 @@
+# Diş bulucu eşikleri (K2-E2). Ağırlık: <KOK>/weights/dis_bulucu_final.pt (MD5: results/dis_bulucu/final_agirlik.md)
+# Seçim: DENTEX val (63 görüntü, 1821 diş kutusu), results/dis_bulucu/esik_taramasi.csv. AP için conf_ap, rapor için conf: karıştırmayın (D-06).
+conf_ap: 0.001
+conf: 0.35                  # E1: 0.10-0.60 taraması; en yüksek F1 hem agnostic_nms (0.913) hem agnostic_nms + son_islem (0.906) akışında 0.35'te
+iou: 0.7
+agnostic_nms: true          # D-05
+imgsz: 1024
+kural_bosluk_carpani: 1.5   # son_islem() varsayılanı; pipeline bu anahtarı okumaz (bilgi amaçlı)

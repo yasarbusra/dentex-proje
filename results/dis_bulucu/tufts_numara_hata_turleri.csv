@@ -1,0 +1,7 @@
+grup,deger,sayi,toplam,oran,kaynak_not
+yanlis_numara_turu,±1 (aynı kadranda komşu diş),1816,1913,0.9493,results/tufts/numara_dogrulugu.csv: eşleşen ve dogru=0 olan dişler
+yanlis_numara_turu,kadran farklı,57,1913,0.0298,
+yanlis_numara_turu,±2,37,1913,0.0193,
+yanlis_numara_turu,±3 ve üstü,3,1913,0.0016,
+goruntu_dis_sayisi,<28 diş (392 görüntü),5780,6634,0.8713,Tufts etiketli diş sayısı 28'den az; numara doğruluğu
+goruntu_dis_sayisi,>=28 diş (576 görüntü),14715,15774,0.9329,
