@@ -1,6 +1,6 @@
 # Model doğru sebeple mi biliyor? Göz analizi
 
-> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-12).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Sonuç başlıkları K5-F (gerçek model çıktılarıyla analiz, 18–20 Ara) tamamlanınca doldurulacak. Bu sürümdeki tek sonuç, model içermeyen akıl sağlığı kontrolüdür (§4.7, K5-C2); model sonucu yoktur.
+> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-13).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Dolu sonuçlar: §4.4 (H4 harita benzerliği, K5-F3), §4.7 (akıl sağlığı kontrolü, K5-C2) ve §4.8'deki öğrenci kıyası (K5-G1). S9'a bağlı sonuçlar (§4.1–4.3, §4.5) ve Holm düzeltmesi (§4.6) K5-F tamamlanınca doldurulacak.
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar ve grafikler yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -120,7 +120,7 @@ Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim tes
 
 ## 4. Sonuçlar
 
-> **§4.1–4.6 ve §4.8 K5-F'den sonra doldurulacak.** Her sayı `results/analiz/` altındaki bir CSV satırından gelecek (S12). Bu taslakta yalnızca §4.7 (model içermeyen akıl sağlığı kontrolü) doludur.
+> **§4.1–4.3, §4.5 ve §4.6 K5-F'den sonra doldurulacak** (S9 ve Holm). Her sayı `results/analiz/` altındaki bir CSV satırından gelir (S12). Bu taslakta §4.4, §4.7 ve §4.8'deki öğrenci kıyası doludur. §4.4'teki p değerleri **ham**dır; Holm düzeltmesi bütün doğrulayıcı aile (H3, H4-CC/SIM/KL, H4-dis) hazır olunca §4.6'da uygulanır.
 
 ### 4.1 Analize giren ve dışlanan satırlar
 
@@ -143,7 +143,39 @@ Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim tes
 
 ### 4.4 H4: harita benzerliği
 
-<K5-F'den sonra doldurulacak: `results/analiz/harita_benzerlik.csv` (S12) özeti; model↔uzman, ortalama harita↔uzman ve merkez haritası↔uzman için CC, SIM, KL; eşleşmiş Wilcoxon sonuçları. S10 gelmezse "yapılamadı (ikincil)".>
+**Veri:** Tufts'taki 1000 röntgenin hepsi. S10 arşivinde 1000 model dikkat haritası vardı (EigenCAM, `model.15`); hepsi S10 denetiminden geçti ve dışlanan görüntü olmadı. Her röntgen için uzman haritasının model haritasına, bir-dışarıda ortalama haritaya ve merkez haritasına benzerliği CC, SIM ve KL ile hesaplandı.
+
+**Sonuç (önceden kayıtlı H4, çift yönlü):** Model dikkat haritası uzman göz haritasına, bir-dışarıda ortalama haritadan da merkez haritasından da **daha az** benziyor. Bu, H4'ün beklediği yönün tersidir. Üç ölçüt aynı yönü gösteriyor ve fark neredeyse her röntgende tekrarlanıyor.
+
+| Ölçüt (daha iyi) | Model↔uzman, medyan | Ortalama↔uzman, medyan | Merkez↔uzman, medyan | Modelin ortalamadan iyi olduğu röntgen |
+|---|---|---|---|---|
+| CC (yüksek) | −0,030 | 0,462 | 0,311 | 12 / 1000 |
+| SIM (yüksek) | 0,252 | 0,508 | 0,445 | 2 / 1000 |
+| KL (düşük) | 7,11 | 0,80 | 1,00 | 0 / 1000 |
+
+Eşleşmiş Wilcoxon işaretli sıra testi, çift yönlü, n = 1000 röntgen, **ham p**. Medyan fark = medyan(model − karşılaştırma). r eşleşmiş rank-biserial; pozitifse modelin değeri büyüktür. KL'de büyük değer daha az benzer demektir.
+
+| Hipotez | Aile | Karşılaştırma | W | p (ham) | Medyan fark | r |
+|---|---|---|---|---|---|---|
+| H4-CC | doğrulayıcı | model − ortalama harita | 231 | 6,7 × 10⁻¹⁶⁵ | −0,488 | −0,999 |
+| H4-SIM | doğrulayıcı | model − ortalama harita | 14 | 3,5 × 10⁻¹⁶⁵ | −0,244 | −1,000 |
+| H4-KL | doğrulayıcı | model − ortalama harita | 0 | 3,3 × 10⁻¹⁶⁵ | +6,21 | +1,000 |
+| H4-CC-merkez | keşif | model − merkez haritası | 2731 | 1,2 × 10⁻¹⁶¹ | −0,341 | −0,989 |
+| H4-SIM-merkez | keşif | model − merkez haritası | 99 | 4,5 × 10⁻¹⁶⁵ | −0,185 | −1,000 |
+| H4-KL-merkez | keşif | model − merkez haritası | 0 | 3,3 × 10⁻¹⁶⁵ | +6,03 | +1,000 |
+
+p değerleri normal yaklaşımla hesaplanır. Bu büyüklükteki değerler yalnızca "son derece küçük" diye okunmalıdır; yorum etki büyüklüğüne ve yöne dayanır. Holm düzeltmesi §4.6'da bütün aileye uygulanacak; bu kadar küçük ham p değerlerinde düzeltme sonucun yönünü değiştirmez.
+
+Kaynaklar: `results/analiz/harita_benzerlik.csv` (S12; röntgen × ölçüt satırları) ve `results/analiz/h4_benzerlik_testleri.csv`; kod `src/analysis/harita_benzerlik.py`, Colab `notebooks/05_analiz.ipynb` hücre 5 (2026-12-13).
+
+**Gözle kontrol (nitel, K5, Colab, seed 42 ile seçilen 5 röntgen; görseller Drive'da, D-17):**
+- **Hizalama doğru:** Model haritası anatomiyle hizalı; diş ve çene hatlarını izliyor. Düşük benzerlik bir koordinat ya da boyut hatasından kaynaklanmıyor. Bütün haritalar S10 denetiminden de geçti (boyut = röntgen boyutu, toplam 1).
+- **Haritaların biçimi farklı:** EigenCAM haritası görüntüye yayılmış bir kenar ve doku haritası. Uzman haritası ise birkaç yumuşak lekeden oluşuyor. CC ve SIM piksel bazında örtüşmeyi ölçtüğü için bu biçim farkı benzerliği doğrudan düşürür.
+- **Kenar şeridi:** Model haritalarında görüntü kenarları boyunca parlak bir şerit var. Bu, K2'nin S10 teslim notundaki kenar etkisiyle uyumlu: 5 örneğin 3'ünde haritanın en yüksek değeri kenarda (`PROJECT_STATUS.md` §4 S10; `rapor/bolumler/K2_dis_bulucu.md`). Uzman haritasında karşılığı olmayan bu kütle benzerliği düşürür.
+
+**Yorum:** Bu sonuç bir uygulama hatası değil, kullanılan yöntemin sonucudur. EigenCAM, seçilen katmandaki etkinliğin ilk temel bileşenini gösterir; **sınıfa ve tanıya özgü değildir**. Yani modelin belirli bir tanı için "neye dayandığını" değil, katmanın genel olarak neye tepki verdiğini özetler. Bu nedenle H4'ün sonucu "model, tanı koyarken uzmanın baktığı yerlere bakmıyor" diye okunmamalıdır. Doğru okuma şudur: "EigenCAM'in gösterdiği genel etkinlik deseni, uzmanın bakış dağılımına taban haritalardan daha az benziyor." Göz analizinin ana ölçütü olan diş bazında göz oranı (H3, H4-dis; D-10) bu haritaya dayanmaz ve S9 gelince ayrıca sınanacaktır.
+
+**Henüz yapılmayanlar:** Kenar şeridini maskeleme ve model haritasını uzman lekeleri genişliğinde yumuşatma gibi bir duyarlılık analizi önceden kayıtlı planda yoktur. Sonuçlar görüldükten sonra eklenecekse yalnızca keşif olarak eklenir. Karar K6'da (`docs/BULGULAR.md` 2026-12-13).
 
 ### 4.5 H4-dis: tanı konan dişte uzman ve ortalama harita
 
@@ -183,7 +215,25 @@ Kaynak: Colab koşusu, 2026-12-12 (K5-C2); CSV Drive'da `<KOK>/outputs/K5/C2_pro
 
 ### 4.8 Keşif analizleri
 
-<K5-F ve K5-G'den sonra doldurulacak: merkez haritasıyla H4 karşılaştırmaları; `kacirilan` ve `dogru` gibi ek grup karşılaştırmaları; öğrenci↔uzman ile model↔uzman benzerliği (tek gözlemci, V2). Hepsi "keşif" etiketiyle, Holm ailesi dışında.>
+Bu bölümdeki analizler **keşif** analizleridir; Holm ailesine girmez. Merkez haritasıyla H4 karşılaştırmaları §4.4'teki tabloda "keşif" satırları olarak verildi.
+
+**Öğrenci kıyası (K5-G1, test planı V2):** Tufts'ta öğrenci göz haritası **tek bir öğrenciye** aittir. Bu yüzden sonuç bir insan grubunu ya da ulaşılabilecek bir üst sınırı temsil etmez; "tek bir gözlemcinin uzmanla uyumu" olarak okunmalıdır. Her röntgende öğrenci↔uzman ve model↔uzman benzerliği hesaplandı. Öğrenci haritası tamamen boş olan 2 röntgen (V3) dışlandı, 998 röntgen kaldı.
+
+| Ölçüt (daha iyi) | Öğrenci↔uzman, medyan | Model↔uzman, medyan | Medyan fark (model − öğrenci) | Modelin öğrenciden iyi olduğu röntgen | W | p (ham, keşif) | r |
+|---|---|---|---|---|---|---|---|
+| CC (yüksek) | 0,088 | −0,030 | −0,119 | 259 / 998 | 80849 | 2,5 × 10⁻⁷⁶ | −0,676 |
+| SIM (yüksek) | 0,274 | 0,252 | −0,011 | 455 / 998 | 201605 | 1,7 × 10⁻⁷ | −0,191 |
+| KL (düşük) | 11,06 | 7,11 | −3,63 | 787 / 998 | 63871 | 4,4 × 10⁻⁹² | −0,744 |
+
+Eşleşmiş Wilcoxon işaretli sıra, çift yönlü. Kaynaklar: `results/analiz/ogrenci_benzerlik.csv` ve `results/analiz/g1_ogrenci_testleri.csv`; Colab `notebooks/05_analiz.ipynb` hücre 6 (2026-12-13).
+
+**Yorum:**
+- **Öğrenci de uzmana az benziyor:** Öğrencinin bakış haritası da uzmanın haritasına piksel bazında az benziyor (CC medyanı 0,088). Bu tek gözlemcide de uzman haritasına yüksek piksel benzerliği görülmedi.
+- **CC ve SIM:** Model CC'de öğrencinin altında (medyan fark −0,119; röntgenlerin 259/998'inde model daha iyi). SIM'de ise öğrenciye çok yakın, biraz altında (medyan fark −0,011; 455/998).
+- **KL:** Model öğrenciden daha düşük, yani KL'ye göre uzmana daha yakın (787/998). Olası açıklama: KL, karşılaştırılan haritanın sıfıra yakın olduğu yerlerde uzman haritasında yoğunluk varsa çok büyük ceza verir. Model haritası bütün görüntüye yayıldığı için bu cezadan kaçınır, seyrek bir harita ise cezalanır. Öğrenci haritasının seyrekliği ölçülmedi; bu açıklama doğrulanmış değildir.
+- **Ölçütler çelişiyor:** CC ve SIM bir yönü, KL öbür yönü gösteriyor. Bu yüzden "model öğrenci kadar iyi" ya da "öğrenciden iyi" denemez.
+
+`kacirilan` ve `dogru` gibi ek grup karşılaştırmaları S9 gelince eklenecek.
 
 ## 5. Tartışma
 
@@ -197,6 +247,8 @@ Kaynak: Colab koşusu, 2026-12-12 (K5-C2); CSV Drive'da `<KOK>/outputs/K5/C2_pro
 - **Bağımsızlık:** Aynı röntgendeki dişler bağımsız değildir (D-14). Mann–Whitney bağımsızlık varsayar; bu yüzden her diş düzeyi sonuç görüntü düzeyinde küme bootstrap ile birlikte verilir.
 - **Komşu dişler:** Diş kutuları örtüşebilir; aynı göz yoğunluğu birden çok dişin oranına girebilir. Oranlar diş başına yorumlanır, toplanmaz. Bir lezyonun birden çok dişe değmesi V6 ile sınırlandırıldı.
 - **Dikkat haritası ≠ göz haritası:** EigenCAM, modelin bir katmanındaki etkinliğin özetidir; modelin "nereye baktığının" doğrudan ölçüsü değildir. Benzerlik iki haritanın aynı bölgeleri öne çıkarıp çıkarmadığını gösterir, nedensellik göstermez.
+- **EigenCAM sınıfa ve tanıya özgü değil:** Harita, katman etkinliğinin ilk temel bileşenidir; belirli bir tanının gerekçesini göstermez. Bu yüzden H4'teki düşük benzerlik "model tanı koyarken uzmanın baktığı yere bakmıyor" diye okunamaz (§4.4). Tanıya özgü bir harita (ör. kutuya özgü Grad-CAM, isteğe bağlı K2-J paketi) bu taslak yazılırken yoktu ve önceden kayıtlı H4'e girmez.
+- **Harita biçimi ve kenar etkisi:** EigenCAM haritası yaygın bir kenar ve doku haritası, uzman haritası ise birkaç yumuşak leke. Model haritalarında görüntü kenarı boyunca parlak bir şerit de var (EigenCAM kenar etkisi, K2'nin S10 notu). Piksel bazlı ölçütler (CC, SIM, KL) bu biçim farklarına duyarlıdır. Bunları düzelten bir duyarlılık analizi önceden kayıtlı değildir.
 - **Dış testin kapsamı:** Tufts'ta çürük ve derin çürük etiketi yoktur; gruplar ekip kararına göre sınırlı tanıları içerir (`PROJECT_STATUS.md` §8 madde 10).
 - **KL'deki ε:** Önceden kayıtlı değer veri görülmeden değiştirildi (§3.6); değişikliğin gerekçesi ve ölçümü test planında kayıtlıdır.
 

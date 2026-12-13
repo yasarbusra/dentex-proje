@@ -1,0 +1,7 @@
+hipotez,aile,karsilastirma,olcut,daha_iyi,test,istatistik,p_ham,etki_buyuklugu,medyan_fark,n1,n2,n_sifir_fark
+H4-CC,dogrulayici,model_vs_ortalama_harita,cc,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,231.0,6.652435744632755e-165,-0.9990769230769231,-0.48751936857279843,1000,1000,0
+H4-SIM,dogrulayici,model_vs_ortalama_harita,sim,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,14.0,3.4686367735029236e-165,-0.999944055944056,-0.24363773317455875,1000,1000,0
+H4-KL,dogrulayici,model_vs_ortalama_harita,kl,dusuk,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,0.0,3.325859118934513e-165,1.0,6.210293084511527,1000,1000,0
+H4-CC-merkez,kesif,model_vs_merkez_harita,cc,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,2731.0,1.157837194337949e-161,-0.9890869130869131,-0.34098770061644157,1000,1000,0
+H4-SIM-merkez,kesif,model_vs_merkez_harita,sim,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,99.0,4.4768313725638065e-165,-0.9996043956043956,-0.18509264090669847,1000,1000,0
+H4-KL-merkez,kesif,model_vs_merkez_harita,kl,dusuk,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,0.0,3.325859118934513e-165,1.0,6.026406439317798,1000,1000,0
