@@ -1,0 +1,4 @@
+hipotez,aile,karsilastirma,olcut,daha_iyi,test,istatistik,p_ham,etki_buyuklugu,medyan_fark,n1,n2,n_sifir_fark
+G1-CC,kesif,model_vs_ogrenci,cc,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,80849.0,2.5298533086696495e-76,-0.6756315433670143,-0.11870361034880694,998,998,0
+G1-SIM,kesif,model_vs_ogrenci,sim,yuksek,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,201605.0,1.685324301110225e-07,-0.19115508293865008,-0.011452681100432613,998,998,0
+G1-KL,kesif,model_vs_ogrenci,kl,dusuk,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,63871.0,4.359416755715194e-92,-0.7437477557718039,-3.6322527072400974,998,998,0
