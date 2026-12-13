@@ -71,3 +71,11 @@ Bu kararlar `docs/BULGULAR.md`'deki K4 → K5 bulgularına (2026-12-01) verilen 
 | Tarih | Ne değişti | Eski → yeni | Gerekçe ve kanıt |
 |---|---|---|---|
 | 2026-12-12 | KL'deki ε | 1e-7 → 2.2e-16 (`np.finfo(float).eps`) | Tufts haritası 1615 × 840 ve toplamı 1, yani ortalama piksel değeri ≈ 7.4e-7; ε = 1e-7 bununla aynı büyüklükte. Sentetik haritalarla ölçüm (K5-E1): ε = 1e-7 iken KL(G, G) = −0.10 ile −0.13 arası (sıfır olmalı); bir merkez haritasına karşı KL 2.48 yerine 1.40, daha geniş olanda 1.04 yerine 0.82. Sıkışma haritanın odaklılığına bağlı olduğu için H4-KL'de model ile ortalama harita farklı etkilenebilirdi. 2.2e-16, Bylinskii ve ark.'nın özgün kodundaki değer; bununla KL(G, G) = 0. Test: `tests/test_analiz_benzerlik.py::test_kl_epsilon_makine_epsilonu_ve_tufts_boyutunda_kl_sifir` |
+
+### 6.1 Sonuç görülmeden yapılan uygulama ayrıntıları
+
+S9 sürüm 2 (`results/tufts/eslesme.csv`, K4 PR #64, 2026-12-13) görüldükten sonra, ama gerçek göz haritalarıyla hiçbir göz oranı ya da test sonucu üretilmeden yazıldı. Planın kurallarını değiştirmez; V6'nın nasıl uygulandığını netleştirir. Plan sapması değildir.
+
+| Tarih | Konu | Ayrıntı | Gerekçe ve kanıt |
+|---|---|---|---|
+| 2026-12-13 | V6: aynı kutu tekrarı | Aynı görüntüde **aynı kutuya** düşen birden çok dahil `dogru` satırı teke indirilir; en yüksek `guven`li satır kalır, ötekiler `ayni_kutu_tekrari_V6` nedeniyle dışlanır ve sayısı raporlanır. Yalnızca `dogru` grubuna uygulanır | V6 "lezyon başına yalnızca en çok örtüştüğü diş" diyor; aynı dişe konmuş birden çok model bulgusu aynı lezyonu aynı dişte birden çok kez saydırıyordu. S9 sürüm 2'de görüntü 784'te üç bulgu aynı 36 kutusunda ve üçü de `en_cok_ortusen=True`. Ayıklamadan sonra `dogru` grubunda 30 satır kalır; bu, katı ölçütte yakalanan 30 lezyonla aynı sayıdır. Kod `src/analysis/s9_analiz.py` `tekrarlari_ayikla`; test `tests/test_analiz_s9_analiz.py::test_ayni_kutu_tekrari_teke_iner_en_yuksek_guven_kalir` |

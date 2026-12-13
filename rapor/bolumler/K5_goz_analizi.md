@@ -128,7 +128,7 @@ Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim tes
 
 ### 4.2 Dört grupta göz oranı
 
-<K5-F'den sonra doldurulacak: `results/analiz/goz_orani_gruplar.csv` (S12: `grup, n, medyan, ortalama, ci95_alt, ci95_ust`); uzman, ortalama ve merkez haritaları için (S12 harita ayrımı K6 kararına bağlı, `docs/BULGULAR.md` 2026-12-12). Kutu grafiği: `results/analiz/goz_orani_gruplar.png`.>
+<K5-F'den sonra doldurulacak: `results/analiz/goz_orani_gruplar.csv` (S12 sürüm 2: `grup, n, medyan, ortalama, ci95_alt, ci95_ust, harita`; uzman, ortalama ve merkez haritası tek dosyada 12 satır, D-24). Dışlama sayıları `goz_orani_dislanma.csv`, `dogru` tanımı `goz_orani_gruplar_kunye.csv`. Kutu grafiği: `results/analiz/goz_orani_gruplar.png`.>
 
 | Grup | n | Medyan | Ortalama | %95 GA |
 |---|---|---|---|---|
@@ -183,7 +183,7 @@ Kaynaklar: `results/analiz/harita_benzerlik.csv` (S12; röntgen × ölçüt sat�
 
 ### 4.6 Doğrulayıcı aile ve Holm düzeltmesi
 
-<K5-F'den sonra doldurulacak: `results/analiz/testler.csv` (S12: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2`).>
+<K5-F'den sonra doldurulacak: `results/analiz/testler.csv` (S12: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2` + test planının istediği `plan_sapmasi`); GA, medyan fark ve çelişki `results/analiz/testler_ayrinti.csv`.>
 
 | Hipotez | Test | İstatistik | p (ham) | p (Holm) | Etki büyüklüğü | n₁ | n₂ |
 |---|---|---|---|---|---|---|---|
@@ -247,9 +247,10 @@ Eşleşmiş Wilcoxon işaretli sıra, çift yönlü. Kaynaklar: `results/analiz/
 - **Bağımsızlık:** Aynı röntgendeki dişler bağımsız değildir (D-14). Mann–Whitney bağımsızlık varsayar; bu yüzden her diş düzeyi sonuç görüntü düzeyinde küme bootstrap ile birlikte verilir.
 - **Komşu dişler:** Diş kutuları örtüşebilir; aynı göz yoğunluğu birden çok dişin oranına girebilir. Oranlar diş başına yorumlanır, toplanmaz. Bir lezyonun birden çok dişe değmesi V6 ile sınırlandırıldı.
 - **Dikkat haritası ≠ göz haritası:** EigenCAM, modelin bir katmanındaki etkinliğin özetidir; modelin "nereye baktığının" doğrudan ölçüsü değildir. Benzerlik iki haritanın aynı bölgeleri öne çıkarıp çıkarmadığını gösterir, nedensellik göstermez.
-- **EigenCAM sınıfa ve tanıya özgü değil:** Harita, katman etkinliğinin ilk temel bileşenidir; belirli bir tanının gerekçesini göstermez. Bu yüzden H4'teki düşük benzerlik "model tanı koyarken uzmanın baktığı yere bakmıyor" diye okunamaz (§4.4). Tanıya özgü bir harita (ör. kutuya özgü Grad-CAM, isteğe bağlı K2-J paketi) bu taslak yazılırken yoktu ve önceden kayıtlı H4'e girmez.
+- **EigenCAM sınıfa ve tanıya özgü değil:** Harita, katman etkinliğinin ilk temel bileşenidir; belirli bir tanının gerekçesini göstermez. Bu yüzden H4'teki düşük benzerlik "model tanı koyarken uzmanın baktığı yere bakmıyor" diye okunamaz (§4.4). Tanıya özgü bir harita (ör. kutuya özgü Grad-CAM, isteğe bağlı K2-J paketi) üretilmedi (K2-J, K6 kararıyla ⏭️, 2026-12-13) ve önceden kayıtlı H4'e girmez.
 - **Harita biçimi ve kenar etkisi:** EigenCAM haritası yaygın bir kenar ve doku haritası, uzman haritası ise birkaç yumuşak leke. Model haritalarında görüntü kenarı boyunca parlak bir şerit de var (EigenCAM kenar etkisi, K2'nin S10 notu). Piksel bazlı ölçütler (CC, SIM, KL) bu biçim farklarına duyarlıdır. Bunları düzelten bir duyarlılık analizi önceden kayıtlı değildir.
 - **Dış testin kapsamı:** Tufts'ta çürük ve derin çürük etiketi yoktur; gruplar ekip kararına göre sınırlı tanıları içerir (`PROJECT_STATUS.md` §8 madde 10).
+- **Yalnızca periapikal lezyon:** S9'daki `dogru`, `yanlis_alarm` ve `kacirilan` satırlarının hepsi periapikal lezyondur (`results/tufts/eslesme.csv`, `dentex_tani`), çünkü Tufts'ta DENTEX tanılarından yalnızca bu etiketlidir. K1'in Tufts hata analizinde de incelenen 6 yanlış alarm ve 6 kaçırılan örneğin hepsi periapikal sınıftadır (`rapor/bolumler/K1_veri.md`, `results/hata_analizi/secilen_ornekler.csv`). Bu yüzden göz analizi ve hata analizi bulguları çürük ve derin çürük sınıflarına genellenemez.
 - **KL'deki ε:** Önceden kayıtlı değer veri görülmeden değiştirildi (§3.6); değişikliğin gerekçesi ve ölçümü test planında kayıtlıdır.
 
 ## 7. Kaynakça
