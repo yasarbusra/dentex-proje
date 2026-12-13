@@ -34,7 +34,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %83 | ✅ K1-F (18 Tufts paneli + özet tablo Drive'da) ve ✅ K1-H (`K1_veri.md`); sırada K1-G (K6 bekleniyor) ve K1-I2/I3 prova |
-| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %81 | ✅ `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu (12 Ara); ✅ S10: 1000 Tufts EigenCAM haritası (`<KOK>/outputs/dikkat_eigencam_tufts.zip`); ✅ rapor bölümü; sıradaki sunum |
+| K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %84 | ✅ zorunlu işlerin hepsi (dondurma, S10, rapor, sunum teslimi); kalan: K2-H3 prova; K2-C1/C2, F1, J1 için K6 ⏭️ kararı |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %65 | F1, F2, F4, F5 S9'u bekliyor; K5-E3 K6'nın ⏭️ kararını bekliyor; H4 duyarlılık analizi K6 kararını bekliyor (BULGULAR 2026-12-13); H1 §4.4 ve §4.8 dolduruldu, kalan sonuçlar S9'u bekliyor |
@@ -61,11 +61,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-C | Pilot eğitim → ilk tam eğitim (YOLOv8s, 32 sınıf) | K2 | H1 · 7 Ara | K1-B, K1-C | K2-D | 🟨 C3 (Hafta 1 `dis_v8s_1024`, val mAP50 0.940) ve C4 (eğitim eğrisi) tamam; pilot C1/C2 gereksiz kaldı |
 | K2-D | agnostic NMS + son işlemli/son işlemsiz AP | K2 | H2 · 12 Ara | K2-B, K2-C, K6-C | K2-E | ✅ `results/dis_bulucu/son_islem_karsilastirma.csv`, `son_islem_etkisi.csv` (son işlem: 8 düzeltme / 24 bozma, F1 0.913 → 0.906) |
 | K2-E | `esik_dis.yaml` seçimi + ağırlık dondurma | K2 | H2 sonu · 15 Ara | K2-D | K6-F, K4-E | ✅ `dis_bulucu_final.pt` (= h1, MD5 `results/dis_bulucu/final_agirlik.md`) + `configs/esik_dis.yaml` (conf 0.35) donduruldu 12 Ara |
-| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ |
+| K2-F | (ops.) mosaic açık/kapalı, imgsz 1280 | K2 | H3 | K2-C | — | ⬜ atlanması istendi (GPU kotası doldu; isteğe bağlı) |
 | K2-G | Rapor bölümü | K2 | H4 · 23 Ara | K2-E | K3-I | ✅ `rapor/bolumler/K2_dis_bulucu.md` |
-| K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | 🟦 H1 `rapor/bolumler/K2_sunum.md` + slaytlar (ekip şablonu) |
+| K2-H | Sunum içeriği teslimi + prova | K2 | H4 · 24 Ara | K2-G | K6-J | 🟦 H1, H2 ✅ (`rapor/bolumler/K2_sunum.md`, `<KOK>/outputs/K2_dis_bulucu_sunum.pptx`); H3 prova bekliyor |
 | K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ✅ 1000/1000 harita (`tani_bulucu_final.pt`, `model.15`), S10 denetimi geçti; `<KOK>/outputs/dikkat_eigencam_tufts.zip` (açınca `eigencam/<kimlik>.npy`) |
-| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ |
+| K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⬜ atlanması istendi (isteğe bağlı) |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
 | K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |

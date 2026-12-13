@@ -232,3 +232,10 @@ def test_hizli_izdusum_tam_svd_ile_ayni():
     hizli = th.hizli_2d_izdusum(akt.copy())
     for b, h in zip(beklenen, hizli):  # SVD işareti belirsiz: mutlak değerce aynı
         assert np.allclose(np.abs(b), np.abs(h), atol=1e-4)
+
+
+def test_gecersiz_kim_egitimden_once_hata(monkeypatch):
+    import sys
+    monkeypatch.setitem(sys.modules, "ultralytics", None)  # YOLO'ya hiç ulaşmadan durmalı
+    with pytest.raises(ValueError, match="geçersiz kim"):
+        egit_mod.egit("v.yaml", "configs/dis_bulucu.yaml", "deneme", "K7")
