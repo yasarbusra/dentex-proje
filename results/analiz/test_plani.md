@@ -71,3 +71,29 @@ Bu kararlar `docs/BULGULAR.md`'deki K4 → K5 bulgularına (2026-12-01) verilen 
 | Tarih | Ne değişti | Eski → yeni | Gerekçe ve kanıt |
 |---|---|---|---|
 | 2026-12-12 | KL'deki ε | 1e-7 → 2.2e-16 (`np.finfo(float).eps`) | Tufts haritası 1615 × 840 ve toplamı 1, yani ortalama piksel değeri ≈ 7.4e-7; ε = 1e-7 bununla aynı büyüklükte. Sentetik haritalarla ölçüm (K5-E1): ε = 1e-7 iken KL(G, G) = −0.10 ile −0.13 arası (sıfır olmalı); bir merkez haritasına karşı KL 2.48 yerine 1.40, daha geniş olanda 1.04 yerine 0.82. Sıkışma haritanın odaklılığına bağlı olduğu için H4-KL'de model ile ortalama harita farklı etkilenebilirdi. 2.2e-16, Bylinskii ve ark.'nın özgün kodundaki değer; bununla KL(G, G) = 0. Test: `tests/test_analiz_benzerlik.py::test_kl_epsilon_makine_epsilonu_ve_tufts_boyutunda_kl_sifir` |
+
+### 6.1 Sonuç görülmeden yapılan uygulama ayrıntıları
+
+S9 sürüm 2 (`results/tufts/eslesme.csv`, K4 PR #64, 2026-12-13) görüldükten sonra, ama gerçek göz haritalarıyla hiçbir göz oranı ya da test sonucu üretilmeden yazıldı. Planın kurallarını değiştirmez; V6'nın nasıl uygulandığını netleştirir. Plan sapması değildir.
+
+| Tarih | Konu | Ayrıntı | Gerekçe ve kanıt |
+|---|---|---|---|
+| 2026-12-13 | Aynı kutu tekrarı (V6'nın genellemesi), **tüm gruplar** | Her grupta (`dogru`, `yanlis_alarm`, `kacirilan`, `saglikli_rastgele`) aynı görüntüde **aynı kutuya** düşen birden çok dahil satır teke indirilir: en yüksek `guven`li satır kalır (güveni olmayan gruplarda ve eşitlikte tablodaki ilk satır), ötekiler `ayni_kutu_tekrari` nedeniyle dışlanır ve sayısı grup başına raporlanır. Farklı gruplardaki aynı kutu birbirini etkilemez. Diğer dışlamalardan (V6, V7) sonra uygulanır | Aynı diş kutusunun bir grupta birden çok kez sayılması o dişin göz oranını gruba birden çok kez sokar ve grubu şişirir (V6'nın gerekçesiyle aynı). S9 sürüm 2'de görüntü 784'te üç model bulgusu aynı 36 kutusunda ve üçü de `en_cok_ortusen=True`. Sayılar (S9 sürüm 2, göz oranı hesaplanmadan, kuru koşu): `dogru` 2, `yanlis_alarm` 1, `kacirilan` 0, `saglikli_rastgele` 0 satır dışlanır. Sonra `dogru` 30 satır (katı ölçütte yakalanan 30 lezyonla aynı sayı), `yanlis_alarm` 64. İlk sürüm (aynı gün, yalnız `dogru`) sonuç görülmeden tüm gruplara genişletildi. Kod `src/analysis/s9_analiz.py` `tekrarlari_ayikla`; testler `tests/test_analiz_s9_analiz.py::test_ayni_kutu_tekrari_teke_iner_en_yuksek_guven_kalir`, `test_tekrar_ayiklama_butun_gruplarda`, `test_farkli_gruplarda_ayni_kutu_ayiklanmaz` |
+
+## 7. Sonuç görüldükten sonra eklenen keşif analizi: H4 kenar maskesi ve yumuşatma (D-25)
+
+> **Bu bölüm H4 sonucu (K5-F3, `results/analiz/harita_benzerlik.csv`) görüldükten sonra eklendi.** Önceden kayıtlı değildir; yalnızca **keşif** analizidir. Holm ailesine girmez, p değerleri "keşif" etiketiyle verilir. H4-CC/SIM/KL'nin önceden kayıtlı sonucu ve yorumu değişmez. Ayarlar analiz kodu yazılmadan ve çalıştırılmadan sabitlendi (2026-12-13); sonuca bakılarak değiştirilmez.
+
+**Soru:** Model haritasının uzman haritasına düşük benzerliği ne ölçüde görüntü kenarı boyunca uzanan parlak şeritten (EigenCAM kenar etkisi, K2'nin S10 notu; K1 ve K2'nin görüşü `docs/BULGULAR.md` 2026-12-13) ve iki haritanın biçim farkından (yaygın kenar ve doku haritası ile birkaç yumuşak leke) kaynaklanıyor?
+
+**Karar:** K6, D-25 (`PROJECT_STATUS.md` §5; `docs/BULGULAR.md` 2026-12-13 K6 → K5). Son tarih **20 Aralık**; yetişmezse yapılmaz ve rapor bölümünde "yapılmadı" diye yazılır. H1 ve ana analizler önceliklidir.
+
+| Ayar | Değer (sabit) |
+|---|---|
+| (a) Kenar maskesi | Her kenardan genişliğin ve yüksekliğin %5'i sıfırlanır. Piksel sayısı `round(0,05 × W)` (sol ve sağ) ve `round(0,05 × H)` (üst ve alt); Tufts 1615 × 840 için 81 ve 42 piksel. Maske **dört haritaya da** (uzman, model, bir-dışarıda ortalama, merkez) uygulanır; her harita sonra yeniden toplamı 1'e normalize edilir |
+| (b) Kenar maskesi + yumuşatma | (a)'ya ek olarak **yalnızca model haritası** Gauss ile yumuşatılır: σ = `0,02 × W` piksel (Tufts'ta 32,3), iki eksende aynı. Sıra: model haritası maskelenir → yumuşatılır (`scipy.ndimage.gaussian_filter`, kenar dışı sıfır: `mode="constant"`, `cval=0`) → yumuşatmanın kenara taşırdığı kütle sıfırlanmak için maske yeniden uygulanır → toplam 1'e normalize edilir. Uzman, ortalama ve merkez haritası (a)'daki gibidir |
+| Ölçütler | CC, SIM, KL; §1'deki tanımlar ve ε = 2.2e-16 aynen |
+| Karşılaştırma | §3'teki H4 ile aynı: her röntgende model↔uzman ile ortalama↔uzman, eşleşmiş çift yönlü Wilcoxon (+ medyan fark, eşleşmiş rank-biserial r); merkez haritasıyla aynı kıyas da verilir. Birim görüntü |
+| Görüntüler | K5-F3'e giren 1000 röntgenin hepsi. Maskeden sonra toplamı 0 olan harita olursa o görüntü dışlanır ve sayılır (V3'teki gibi yerine harita konmaz) |
+| Çıktılar | (a) `results/analiz/h4_ek_kenar_maskeli.csv`, (b) `results/analiz/h4_ek_kenar_maskeli_yumusak.csv`; sütunlar `harita_benzerlik.csv` ile aynı (`goruntu, olcut, model, ortalama_harita, merkez_harita, fark`). Testler `results/analiz/h4_ek_testleri.csv` (`aile = kesif`). Yalnızca sayı (D-17); maskeli ya da yumuşatılmış harita görseli depoya girmez |
+| Yorum | Betimsel: (a) ve (b)'de model ile ortalama harita arasındaki farkın H4'e göre ne kadar küçüldüğü. Fark kapanmazsa kenar şeridi ve biçim farkı düşük benzerliği tek başına açıklamaz; kapanırsa bunun keşif bulgusu olduğu, H4'ün önceden kayıtlı sonucunu değiştirmediği yazılır |
