@@ -1,0 +1,135 @@
+# DENTEX nihai test koşusu (K6-F) · koşu kaydı
+
+> **Durum: koşu YAPILMADI.** Test bir kez çalıştırılır (D-08). Bu dosya 16 Aralık'ta yukarıdan aşağı uygulanır.
+
+## 1. Ön kontrol (K6-F1)
+
+Koşudan önce hepsi işaretli olmalı.
+
+- [ ] Ağırlık MD5'leri K2 ve K3'ün yazdıklarıyla aynı (2. hücre, koşu günü yeniden)
+- [ ] `configs/esik_dis.yaml` ve `configs/esik_tani.yaml` `main`'de commit'li
+- [ ] K3 teyidi: final tanı modeli hâlâ `tani_bulucu_h1.pt` (`results/tani_bulucu/final_agirlik.md`'deki `tani_v8m_1024` notu)
+- [ ] Ekip kararı yazıldı: "küretaj" ve "derin çürük" (aşağıda)
+- [ ] `results/veri/test_cikarilanlar.txt` uygulanıyor (akış komutunda `--haric`; 164 rapor beklenir)
+- [ ] `results/deneyler/*.csv` içinde DENTEX test skoru yok
+
+**Ekip kararı (küretaj / derin çürük):** _koşudan önce yazılacak (tarih, karar)_
+
+Karar verilmezse kodun davranışı: testte yalnız çürük, periapikal lezyon ve gömülü diş etiketi alınır; "küretaj", "kanal" vb.
+dişlerdeki tahminler yanlış alarm sayılır; "derin çürük" puanlanmaz.
+
+## 2. Koşu hücreleri (Colab, CPU yeter, tek sekme)
+
+Kural: **4. hücre yalnız bir kez çalışır.** Sonrasında hata olursa akış yeniden koşulmaz; raporlar Drive'daki yedekten
+açılır ve yalnız değerlendirme (5. hücre) tekrarlanır.
+
+### Hücre 1: kurulum
+
+```python
+from google.colab import drive, userdata
+drive.mount('/content/drive')
+import os
+if not os.path.exists('/content/proje'):
+    !git clone -q https://{userdata.get('GITHUB_TOKEN')}@github.com/yasarbusra/dentex-proje.git /content/proje
+%cd /content/proje
+!git pull -q
+!pip install -q -r requirements.txt
+!git log --oneline -1
+!git status --short
+```
+
+### Hücre 2: ağırlık kontrolü
+
+```python
+import hashlib, os
+KOK = '/content/drive/MyDrive/dentex_proje'
+YEDEK = f'{KOK}/outputs/nihai_test_raporlar.zip'
+beklenen = {'dis_bulucu_final.pt': '07afd2a8fa45b2f62498b928bf28fe09',
+            'tani_bulucu_final.pt': '70977ef451af490419dd150ce74cc803'}
+for ad, md5 in beklenen.items():
+    bulunan = hashlib.md5(open(f'{KOK}/weights/{ad}', 'rb').read()).hexdigest()
+    assert bulunan == md5, f'{ad} FARKLI: {bulunan}'
+    print(ad, 'TAMAM', md5)
+assert not os.path.exists(YEDEK), 'Test raporları Drive\'da zaten var: koşu yapılmış, yeniden koşma'
+```
+
+### Hücre 3: test görüntüleri ve etiketleri
+
+```python
+import zipfile
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+
+yol = hf_hub_download('ibrahimhamamci/DENTEX', 'DENTEX/test_data.zip', repo_type='dataset', local_dir='/content/hfzip')
+goruntu, etiket = Path('/content/data/raw/images/test'), Path('/content/data/raw/test_label')
+goruntu.mkdir(parents=True, exist_ok=True); etiket.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(yol) as z:
+    for u in z.namelist():
+        if u.startswith('disease/input/') and u.endswith('.png'):
+            (goruntu / Path(u).name).write_bytes(z.read(u))
+        elif u.startswith('disease/label/') and u.endswith('.json'):
+            (etiket / Path(u).name).write_bytes(z.read(u))
+print(len(list(goruntu.glob('*.png'))), 'görüntü,', len(list(etiket.glob('*.json'))), 'etiket')   # 250, 250 beklenir
+```
+
+### Hücre 4: TEK KOŞU (akış) ve hemen Drive yedeği
+
+```python
+import os, shutil
+assert not os.path.exists(YEDEK), 'Koşu yapılmış, yeniden koşma'
+os.makedirs('/content/test', exist_ok=True)
+!git log --oneline -1 | tee /content/test/kosu.log
+!python -m src.pipeline --girdi /content/data/raw/images/test --haric results/veri/test_cikarilanlar.txt --ap \
+    --cikti /content/test/son_islemli --son-islemsiz-cikti /content/test/son_islemsiz \
+    --dis "{KOK}/weights/dis_bulucu_final.pt" --tani "{KOK}/weights/tani_bulucu_final.pt" 2>&1 | tee -a /content/test/kosu.log
+
+sayi = [len(list(Path(f'/content/test/{k}').glob('*.json'))) for k in ('son_islemli', 'son_islemsiz')]
+print('rapor sayıları:', sayi)   # [164, 164] beklenir
+if sayi == [164, 164]:
+    shutil.make_archive('/content/nihai_test_raporlar', 'zip', '/content/test')
+    shutil.copy('/content/nihai_test_raporlar.zip', YEDEK)
+    print('Drive yedeği:', YEDEK)
+else:
+    print('BEKLENMEYEN SAYI: hiçbir şeyi yeniden koşmadan önce çıktıyı incele')
+```
+
+### Hücre 5: değerlendirme
+
+```python
+for kosu in ['son_islemli', 'son_islemsiz']:
+    !python -m src.eval --bolme test --raporlar /content/test/{kosu} --gt /content/data/raw/test_label \
+        --csv results/dentex_test/sonuclar.csv --kosu {kosu} 2>&1 | tee -a /content/test/kosu.log
+shutil.copy('results/dentex_test/sonuclar.csv', f'{KOK}/outputs/nihai_test_sonuclar.csv')
+shutil.copy('/content/test/kosu.log', f'{KOK}/outputs/nihai_test_kosu.log')
+!cat results/dentex_test/sonuclar.csv
+from google.colab import files
+files.download('results/dentex_test/sonuclar.csv'); files.download('/content/test/kosu.log')
+```
+
+## 3. Koşudan sonra
+
+- [ ] `sonuclar.csv` depoya kondu (`results/dentex_test/`)
+- [ ] Komut çıktısı (`kosu.log`) aşağıdaki "Nihai koşu" başlığına eklendi (K6-F2)
+- [ ] Yarışma kıyas tablosu `yarisma_kiyasi.md`, "yaklaşık" etiketiyle (K6-F4)
+- [ ] K3'e rapor yedeğinin yolu bildirildi (`docs/BULGULAR.md`)
+
+## Nihai koşu
+
+_Henüz yok._
+
+## Prova (val, 2026-12-13)
+
+Kod `acb7356` (PR #57), Colab CPU, dondurulmuş ağırlıklar (ikisinin MD5'i tuttu), val 50 görüntü, `--bolme val`.
+50 rapor, 1532 bulgu (`conf_ap`), dişsiz bulgu yok. Test görüntüsü indirilmedi.
+
+| Koşu | Düzey | AP | AP50 |
+|---|---|---|---|
+| son işlemli | kadran | 0.4060 | 0.6228 |
+| son işlemli | numara | 0.2859 | 0.4505 |
+| son işlemli | tanı | 0.3475 | 0.5430 |
+| son işlemli | ortalama | 0.3465 | 0.5388 |
+| son işlemsiz | numara | 0.2877 | 0.4541 |
+| son işlemsiz | ortalama | 0.3471 | 0.5400 |
+
+Sınıf başına duyarlılık (conf >= 0.35): çürük 44/101, derin çürük 15/32, periapikal lezyon 4/9, gömülü diş 36/40;
+toplam 99/182. K3'ün dondurma ölçümüyle (`results/tani_bulucu/final_agirlik.md`: AP 0.347, AP50 0.540) uyumlu.
