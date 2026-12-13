@@ -216,6 +216,9 @@ flowchart LR
 | D-19 | Pipeline'ın çağırdığı iki çıkarım fonksiyonu sözleşmeye eklendi: `dis_tahmin()` (K2, S4) ve `tani_tahmin()` (K3, S5). `tani_tahmin()` önceki planlarda dosya olarak vardı, adım olarak yoktu | S7 çağırabilsin diye | Bu plan, 2026-12-01 |
 | D-20 | Diş bulucu hiç diş bulmazsa S6'da `dis` ve `dis_kutusu` `null` olabilir (`dusuk_guven: true`); K4 bu bulguda `kutu_*` olarak tanı kutusunu yazar ve `dis_fdi`'yi boş bırakır; K5 `kaynak=model` + boş `dis_fdi` satırlarını diş bazlı hesaba almaz, sayısını raporlar | K3-A1'de zaten böyle; S6 örneği ve K4/K5 kodu bunu varsaymıyordu | Bu plan, 2026-12-01 |
 | D-21 | S6 rapor dosya adı: `<görüntü adı, uzantısız>.json`; `goruntu` alanı uzantılı dosya adı. Mevcut davranışın yazıya dökülmesi; sözleşme sürümü değişmedi | K4'ün sorusu (`docs/BULGULAR.md` 2026-12-02); `rapor_yaz` zaten böyle yazıyor | K6, 2026-12-03 |
+| D-22 | S9'a isteğe bağlı `en_cok_ortusen` sütunu eklendi (S9 sürüm 2) | Bir lezyon 2–3 diş kutusuna değebiliyor; aynı lezyon grupta birden fazla sayılmasın | K4 ve K5 önerisi, K6 onayı, 2026-12-13 |
+| D-23 | S10'da dikkat haritaları tek arşivde: `<KOK>/outputs/dikkat_eigencam_tufts.zip` (S10 sürüm 2) | Teslim edilen biçim bu; harita biçimi değişmedi | K5 isteği, K2 teyidi, K6, 2026-12-13 |
+| D-24 | S12 göz oranı grup tablosuna `harita` sütunu (S12 sürüm 2); üç harita tek dosyada | Sayılar tek dosyadan izlenebilsin | K5 önerisi, K6 onayı, 2026-12-13 |
 
 ## 6. Veri seti ve model bilgileri
 

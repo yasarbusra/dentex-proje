@@ -186,7 +186,7 @@ def fiksasyon_noktalari(kimlik: str) -> np.ndarray | None # Nx2 (x, y) varsa; yo
 
 ---
 
-## S9 — Tufts eşleşme sonuçları · Üreten: K4 · Tüketen: K5, K1 · Sürüm 1
+## S9 — Tufts eşleşme sonuçları · Üreten: K4 · Tüketen: K5, K1 · Sürüm 2
 
 `results/tufts/eslesme.csv` (yalnızca sayılar ve kimlikler; görüntü yok → GitHub'a konabilir):
 `goruntu, grup (dogru|yanlis_alarm|kacirilan|saglikli_rastgele), dentex_tani, dis_fdi, kutu_x1, kutu_y1, kutu_x2, kutu_y2, guven, kaynak (model|tufts_maske)`
@@ -194,19 +194,20 @@ def fiksasyon_noktalari(kimlik: str) -> np.ndarray | None # Nx2 (x, y) varsa; yo
 - `kacirilan` satırlarında kutu = kaçırılan maskenin sınırlayıcı kutusu; diş kutusu varsa onun kutusu tercih edilir (K4 belgeler).
 - `saglikli_rastgele`: bulgusu olmayan dişlerden, seed=42 ile görüntü başına en fazla 2 diş.
 - `kaynak=model` ve `dis_fdi` boşsa o bulgunun diş kutusu yoktur (S6'da `dis: null`); `kutu_*` tanı kutusudur. K5 bu satırları diş bazlı göz oranına almaz, sayısını raporlar.
+- İsteğe bağlı son sütun `en_cok_ortusen` (`True` / `False`; yalnız `dogru` satırlarında dolu, diğerlerinde boş): `True`, satırın kutusunun `duyarlilik_kati.csv`'deki katı kuralı değdiği aynı tanılı lezyonlardan en az biri için sağladığını gösterir (kutunun en çok örtüştüğü Tufts dişi = lezyonun en çok örtüştüğü Tufts dişi; lezyon hiçbir dişe değmiyorsa `True`). K5'in ana analizinde `dogru` grubuna yalnız `True` satırlar girer (`results/analiz/test_plani.md` V6). Sütunu K4 mevcut S6 raporlarından üretir; model yeniden çalıştırılmaz.
 
 `results/tufts/duyarlilik.csv`: `dentex_tani, gercek_bulgu, yakalanan, duyarlilik`
 
 ---
 
-## S10 — Model dikkat haritaları · Üreten: K1 (fonksiyon + katman seçimi), K2 (Tufts'ta toplu üretim) · Tüketen: K5, K1 (paneller) · Sürüm 1
+## S10 — Model dikkat haritaları · Üreten: K1 (fonksiyon + katman seçimi), K2 (Tufts'ta toplu üretim) · Tüketen: K5, K1 (paneller) · Sürüm 2
 
 ```python
 # src/dikkat/eigencam.py  (K1-J; K2'nin src/dikkat/tufts_haritalari.py bunu çağırır)
 def eigencam_haritasi(model_yolu: str, goruntu: np.ndarray, katman: str) -> np.ndarray   # HxW float32, orijinal boyut, toplam 1
 ```
 
-`<KOK>/outputs/dikkat/eigencam/<kimlik>.npy` (K2-I üretir) → HxW float32, **orijinal röntgen boyutunda**, negatif değer yok, toplamı 1.
+`<KOK>/outputs/dikkat_eigencam_tufts.zip` (K2-I üretir; tek arşiv) içinde `eigencam/<kimlik>.npy` ve `kayit.json`. Her `.npy` → HxW float32, **orijinal röntgen boyutunda**, negatif değer yok, toplamı 1.
 `results/dikkat/katman_secimi.md` → seçilen katman adı, gerekçe, doğrulama görüntülerindeki örnekler. Katman bir kez seçilir, sonra değişmez.
 
 ---
@@ -219,8 +220,10 @@ K6'nın `src/common/deney_kaydi.py` → `kaydet(...)` fonksiyonu satırı doğru
 
 ---
 
-## S12 — Analiz sonuçları · Üreten: K5 · Tüketen: K6 (rapor), herkes · Sürüm 1
+## S12 — Analiz sonuçları · Üreten: K5 · Tüketen: K6 (rapor), herkes · Sürüm 2
 
-`results/analiz/goz_orani_gruplar.csv`: `grup, n, medyan, ortalama, ci95_alt, ci95_ust`
+`results/analiz/goz_orani_gruplar.csv`: `grup, n, medyan, ortalama, ci95_alt, ci95_ust, harita`
 `results/analiz/testler.csv`: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2`
 `results/analiz/harita_benzerlik.csv`: `goruntu, olcut (cc|sim|kl), model, ortalama_harita, merkez_harita, fark`
+
+`harita` = `uzman` | `ortalama` (bir-dışarıda) | `merkez`: göz oranının hesaplandığı harita. Dört grup × üç harita tek dosyada 12 satırdır.
