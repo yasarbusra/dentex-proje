@@ -146,7 +146,7 @@ Yazıcı: `src/report/rapor.py` içinde `rapor_yaz(goruntu_adi, genislik, yuksek
 
 ---
 
-## S7 — Uçtan uca akış · Üreten: K6 · Tüketen: K4, K3 (demo), K1 (baştan çalıştırma) · Sürüm 1
+## S7 — Uçtan uca akış · Üreten: K6 · Tüketen: K4, K3 (demo), K1 (baştan çalıştırma) · Sürüm 2
 
 ```python
 # src/pipeline.py
@@ -154,10 +154,15 @@ def calistir(goruntu_yollari: list[str], cikti_klasoru: str,
              dis_agirlik: str, tani_agirlik: str,
              esik_dis: str = "configs/esik_dis.yaml",
              esik_tani: str = "configs/esik_tani.yaml",
-             gorsel: bool = True) -> list[str]   # yazılan JSON yolları
+             gorsel: bool = True,
+             ap: bool = False,                          # tanı eşiği conf_ap (D-06)
+             son_islemsiz_klasoru: str | None = None    # aynı çıkarımdan son_islem'siz ikinci rapor kümesi
+             ) -> list[str]   # yazılan JSON yolları
 ```
 
-Komut satırı: `python -m src.pipeline --girdi <klasor> --cikti <klasor> --dis <pt> --tani <pt>`
+Komut satırı: `python -m src.pipeline --girdi <klasor> --cikti <klasor> --dis <pt> --tani <pt>` (isteğe bağlı: `--ap`, `--son-islemsiz-cikti <klasor>`, `--haric <dosya>`)
+
+`ap` ve `son_islemsiz_klasoru` isteğe bağlıdır; verilmezse davranış değişmez. `ap=True` iken `model.conf_rapor` alanına kullanılan eşik (`conf_ap`) yazılır.
 
 İçeride sırası: diş bulucu → (K2) `son_islem` → tanı bulucu → (K3) `birlestir` → (K3) `rapor_yaz`. K6 bu fonksiyonların **içini değiştirmez**, yalnızca çağırır.
 

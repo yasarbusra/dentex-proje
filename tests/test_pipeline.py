@@ -70,7 +70,8 @@ def oku(yol):
 def test_imza_s7():
     p = inspect.signature(calistir).parameters
     assert list(p) == ["goruntu_yollari", "cikti_klasoru", "dis_agirlik", "tani_agirlik", "esik_dis",
-                       "esik_tani", "gorsel"]
+                       "esik_tani", "gorsel", "ap", "son_islemsiz_klasoru"]
+    assert (p["ap"].default, p["son_islemsiz_klasoru"].default) == (False, None)
     assert (p["esik_dis"].default, p["esik_tani"].default, p["gorsel"].default) == \
         ("configs/esik_dis.yaml", "configs/esik_tani.yaml", True)
 
@@ -151,3 +152,31 @@ def test_tufts_kosusu_bu_akisi_cagirir(ortam, sahte_dis):
     rapor = oku(cikti / "1.json")  # uzantısız dosya adı, uzantılı "goruntu" (S6)
     assert (rapor["goruntu"], rapor["genislik"], rapor["yukseklik"]) == ("1.JPG", tw, th)
     assert rapor["bulgular"][0]["kutu"] == TANI["kutu"] and rapor["bulgular"][0]["dis_kutusu"] == DIS["kutu"]
+
+
+def test_ap_ve_son_islemsiz_tek_cikarimdan(ortam, cagrilar, sahte_dis, monkeypatch):
+    import src.postprocess.numaralandirma
+
+    def son_islem(disler):
+        disler[0]["fdi"] = 35  # yerinde değiştirir: ham liste bundan etkilenmemeli
+        return disler
+
+    monkeypatch.setattr(src.postprocess.numaralandirma, "son_islem", son_islem)
+    a = ortam["ayar"]
+    cikti, ham, haric = ortam["kok"] / "cikti", ortam["kok"] / "ham", ortam["kok"] / "haric.txt"
+    haric.write_text("val_1.png\n")
+    yollar = main(["--girdi", str(ortam["girdi"]), "--cikti", str(cikti), "--dis", a["dis_agirlik"],
+                   "--tani", a["tani_agirlik"], "--esik-dis", a["esik_dis"], "--esik-tani", a["esik_tani"],
+                   "--ap", "--son-islemsiz-cikti", str(ham), "--haric", str(haric)])
+    assert yollar == [str(cikti / "val_0.json")] and not list(cikti.glob("*.png"))
+    assert len(cagrilar["dis"]) == len(cagrilar["tani"]) == 1
+    assert cagrilar["tani"][0]["conf"] == 0.001
+    assert oku(yollar[0])["model"]["conf_rapor"] == 0.001
+    assert oku(yollar[0])["bulgular"][0]["dis"] == 35
+    assert oku(ham / "val_0.json")["bulgular"][0]["dis"] == 36
+
+
+def test_son_islemsiz_klasoru_ciktiyla_ayni_olamaz(ortam, sahte_dis):
+    cikti = str(ortam["kok"] / "cikti")
+    with pytest.raises(ValueError, match="farklı olmalı"):
+        calistir(ortam["yollar"], cikti, son_islemsiz_klasoru=cikti, **ortam["ayar"])

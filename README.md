@@ -135,14 +135,14 @@ yollar = calistir(goruntu_yollari, cikti_klasoru, dis_agirlik, tani_agirlik, gor
 
 Sıra: `dis_tahmin` → `son_islem` → `tani_tahmin` → `birlestir` → `rapor_yaz`. Her röntgen için `<ad>.json` (S6) ve `--gorselsiz` verilmezse kutuların çizildiği `<ad>.png` yazılır. Çıktı klasörü girdi klasöründen farklı olmalıdır.
 
-**Şu an çalışması için eksikler:** K3'ün `src/report/tani_tahmin.py` dosyası (S5) ve eşik dosyaları. Testler tanı bulucunun sahtesiyle çalışır.
-
 | Eşik dosyası (varsayılan yol) | Akışın okuduğu anahtarlar |
 |---|---|
 | `configs/esik_dis.yaml` (K2) | `conf` (zorunlu); `iou`, `agnostic_nms`, `imgsz` (varsa) |
 | `configs/esik_tani.yaml` (K3) | `conf_rapor`, `iou_birlestirme` (zorunlu); `imgsz` (varsa) |
 
-Akış tanı bulucuyu `conf_rapor` ile çalıştırır. AP hesabı için raporlar, `conf_rapor: 0.001` yazılmış ayrı bir tanı eşik dosyası `--esik-tani` ile verilerek üretilir (D-06). Değerlendirme: [src/eval/README.md](src/eval/README.md).
+Akış tanı bulucuyu `conf_rapor` ile çalıştırır. AP hesabı için raporlar `--ap` ile (`conf_ap`) üretilir (D-06). Değerlendirme: [src/eval/README.md](src/eval/README.md).
+
+**Colab'da çok dosya yazarken** çıktıyı önce Colab diskine (`/content/...`) yazıp sonunda tek seferde Drive'a kopyalayın ve tek sekme açık tutun. Paylaşılan Drive klasörüne dosyaları tek tek yazmak aynı adlı birden çok klasör açabiliyor.
 
 ## Claude Code ile çalışma
 
