@@ -9,7 +9,26 @@ python -m src.eval --bolme val --raporlar <rapor klasörü> --gt /content/data/r
 - `<rapor klasörü>`: her val görüntüsü için bir S6 JSON'u (`rapor_yaz` çıktısı). Klasörde başka `.json` olmamalı. Bulgusuz görüntünün de raporu (boş `bulgular`) gerekir.
 - AP için raporlar `conf_ap=0.001` ile üretilmelidir (D-06). Rapor eşiğiyle üretilmiş raporlardan hesaplanan AP düşük çıkar.
 - Koddan: `evaluate(gt, tahmine_cevir(raporlari_oku(klasor), gt))` (`src/eval/dentex_eval.py`, `src/eval/donustur.py`).
-- `--bolme test` bilerek yoktur; test seti yalnız K6-F'de.
+- `--bolme test` yalnız K6-F'de kullanılır (aşağıda).
+
+## Nihai test koşusu (K6-F, yalnız bir kez)
+
+Önce K6-F1 ön kontrolü yapılır. Komutlar Colab'da depo kökünden çalışır; raporlar Colab diskine yazılır.
+
+```bash
+python -m src.pipeline --girdi /content/data/raw/images/test --haric results/veri/test_cikarilanlar.txt \
+    --cikti /content/test/son_islemli --son-islemsiz-cikti /content/test/son_islemsiz --ap \
+    --dis <KOK>/weights/dis_bulucu_final.pt --tani <KOK>/weights/tani_bulucu_final.pt
+
+for kosu in son_islemli son_islemsiz; do
+  python -m src.eval --bolme test --raporlar /content/test/$kosu --gt /content/data/raw/test_label \
+      --csv results/dentex_test/sonuclar.csv --kosu $kosu
+done
+```
+
+- Model çıkarımı bir kez yapılır; iki rapor kümesi aynı tahminlerden gelir.
+- AP `conf_ap` ile yazılmış bütün bulgulardan, sınıf başına duyarlılık `conf_rapor` ve üstü bulgulardan hesaplanır.
+- Testte yalnız çürük, periapikal lezyon ve gömülü diş etiketi vardır. "Küretaj", "kanal" vb. dişlerdeki tahminler yanlış alarm sayılır; kadran ve numara düzeyi de yalnız bu üç tanının kutularıyla hesaplanır.
 
 ## Resmi değerlendirme ne yapıyor (K6-C1)
 

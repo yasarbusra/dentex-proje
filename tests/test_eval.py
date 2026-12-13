@@ -1,4 +1,6 @@
-"""Akıl sağlığı testi (K6-C3): gerçek etiketler tahmin olarak verilince AP50 = 1."""
+"""Akıl sağlığı testi (K6-C3): gerçek etiketler tahmin olarak verilince AP50 = 1.
+K6-F hazırlığı (test etiketi, duyarlılık, CSV) dosyanın sonunda; yalnız SAHTE etiketle çalışır."""
+import csv
 import json
 
 import pytest
@@ -7,6 +9,8 @@ from src.data.donustur import DENTEX_TANI
 from src.eval.__main__ import main
 from src.eval.dentex_eval import evaluate
 from src.eval.donustur import tahmine_cevir
+from src.eval.duyarlilik import sinif_duyarliligi
+from src.eval.test_etiket import haric_listesi, test_gt as gt_kur
 
 DUZEYLER = ("Quadrant", "Enumeration", "Diagnosis")
 
@@ -138,3 +142,86 @@ def test_komut_satiri_test_setini_reddeder(tmp_path, bolme, onek):
     gt_yolu = _dosyalara_yaz(tmp_path / "raporlar", gt)
     with pytest.raises(SystemExit):
         main(["--bolme", bolme, "--raporlar", str(tmp_path / "raporlar"), "--gt", str(gt_yolu)])
+
+
+# --- Test seti (K6-F) ---
+
+KUTU = {"çürük": [100, 100, 180, 220], "lezyon": [300, 100, 380, 220], "küretaj": [500, 100, 580, 220]}
+
+
+def _etiket(klasor, ad, sekiller):
+    d = {"imagePath": f"{ad}.png", "imageWidth": 1000, "imageHeight": 500, "shapes": [
+        {"label": f"1-{sinif}-{fdi}", "points": [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]}
+        for sinif, fdi, (x1, y1, x2, y2) in sekiller]}
+    (klasor / f"{ad}.json").write_text(json.dumps(d), encoding="utf-8")
+
+
+def _rapor(ad, bulgular):
+    return {"goruntu": f"{ad}.png", "genislik": 1000, "yukseklik": 500, "model": {}, "bulgular": [
+        {"dis": fdi, "tani": tani, "guven": guven, "kutu": kutu, "dis_kutusu": kutu, "eslesme_iou": 1.0,
+         "dusuk_guven": False} for fdi, tani, guven, kutu in bulgular]}
+
+
+@pytest.fixture
+def etiketler(tmp_path):
+    klasor = tmp_path / "test_label"
+    klasor.mkdir()
+    _etiket(klasor, "test_0", [("çürük", 36, KUTU["çürük"]), ("lezyon", 46, KUTU["lezyon"]),
+                               ("küretaj", 11, KUTU["küretaj"])])
+    _etiket(klasor, "test_1", [])
+    _etiket(klasor, "test_2", [("çürük", 16, KUTU["çürük"])])  # sızıntı listesinde
+    (tmp_path / "cikarilan.txt").write_text("test_2.png\n")
+    return klasor
+
+
+def test_haric_listesi_bos(tmp_path):
+    (tmp_path / "a.txt").write_text("yok\n")
+    assert haric_listesi(tmp_path / "a.txt") == set()
+
+
+def test_gt_donusumu(etiketler):
+    gt = gt_kur(etiketler, {"test_2.png"})
+    assert [im["file_name"] for im in gt["images"]] == ["test_0.png", "test_1.png"]  # boş görüntü de kalır
+    assert len(gt["annotations"]) == 2  # küretaj dışarıda
+    a = gt["annotations"][0]
+    assert (a["id"], a["bbox"], a["category_id_1"], a["category_id_2"]) == (1, [100, 100, 80, 120], 2, 5)
+
+
+def test_duyarlilik_esik_ve_sinif(etiketler):
+    gt = gt_kur(etiketler, {"test_2.png"})
+    r = [_rapor("test_0", [(36, "çürük", 0.9, KUTU["çürük"]), (46, "periapikal lezyon", 0.1, KUTU["lezyon"])]),
+         _rapor("test_1", [])]
+    d = sinif_duyarliligi(r, gt, 0.35)
+    assert d["çürük"] == {"dogru": 1, "toplam": 1, "duyarlilik": 1.0}
+    assert d["periapikal lezyon"] == {"dogru": 0, "toplam": 1, "duyarlilik": 0.0}  # eşik altı
+    assert d["derin çürük"]["duyarlilik"] is None
+
+
+def test_komut_satiri_test_seti_ve_csv(etiketler, tmp_path):
+    raporlar = tmp_path / "raporlar"
+    raporlar.mkdir()
+    for ad, bulgular in (("test_0", [(36, "çürük", 0.9, KUTU["çürük"]),
+                                     (46, "periapikal lezyon", 0.8, KUTU["lezyon"])]), ("test_1", [])):
+        (raporlar / f"{ad}.json").write_text(json.dumps(_rapor(ad, bulgular)), encoding="utf-8")
+    (tmp_path / "esik.yaml").write_text("conf_rapor: 0.35\n")
+    arg = ["--bolme", "test", "--raporlar", str(raporlar), "--gt", str(etiketler), "--cikarilanlar",
+           str(tmp_path / "cikarilan.txt"), "--esik-tani", str(tmp_path / "esik.yaml"),
+           "--csv", str(tmp_path / "sonuclar.csv"), "--kosu"]
+    sonuc = main(arg + ["son_islemli"])
+    assert sonuc["Diagnosis"]["AP50"] == pytest.approx(1) and sonuc["Enumeration"]["AP50"] == pytest.approx(1)
+    main(arg + ["son_islemsiz"])
+    with open(tmp_path / "sonuclar.csv", newline="", encoding="utf-8") as f:
+        satirlar = list(csv.DictReader(f))
+    assert {s["kosu"] for s in satirlar} == {"son_islemli", "son_islemsiz"}
+    assert {s["goruntu_sayisi"] for s in satirlar} == {"2"}
+    with pytest.raises(ValueError, match="zaten var"):
+        main(arg + ["son_islemli"])
+
+
+def test_gecersiz_dis_numarasi_yalniz_tani_duzeyinde(etiketler):
+    _etiket(etiketler, "test_3", [("çürük", 99, KUTU["çürük"])])
+    gt = gt_kur(etiketler, {"test_0.png", "test_2.png"})
+    a, = gt["annotations"]
+    assert (a["category_id_1"], a["category_id_2"]) == (-1, -1)
+    raporlar = [_rapor("test_1", []), _rapor("test_3", [(36, "çürük", 0.9, KUTU["çürük"])])]
+    assert evaluate(gt, tahmine_cevir(raporlar, gt))["Diagnosis"]["AP50"] == pytest.approx(1)
