@@ -197,6 +197,20 @@ def test_duyarlilik_esik_ve_sinif(etiketler):
     assert d["derin çürük"]["duyarlilik"] is None
 
 
+def test_duyarlilik_degiyor(etiketler):
+    gt = gt_kur(etiketler, {"test_2.png"})
+    r = [_rapor("test_0", [(36, "çürük", 0.9, [179, 219, 300, 300]),  # tek piksel kesişim
+                           (46, "periapikal lezyon", 0.9, [380, 100, 420, 220]),  # yalnız kenar komşu
+                           (46, "periapikal lezyon", 0.1, KUTU["lezyon"])]),  # eşik altı
+         _rapor("test_1", [])]
+    d = sinif_duyarliligi(r, gt, 0.35, "degiyor")
+    assert d["çürük"] == {"dogru": 1, "toplam": 1, "duyarlilik": 1.0}
+    assert d["periapikal lezyon"]["dogru"] == 0
+    assert sinif_duyarliligi(r, gt, 0.35)["çürük"]["dogru"] == 0  # IoU ölçütünde sayılmaz
+    with pytest.raises(ValueError, match="ölçüt"):
+        sinif_duyarliligi(r, gt, 0.35, "baska")
+
+
 def test_komut_satiri_test_seti_ve_csv(etiketler, tmp_path):
     raporlar = tmp_path / "raporlar"
     raporlar.mkdir()
@@ -214,6 +228,8 @@ def test_komut_satiri_test_seti_ve_csv(etiketler, tmp_path):
         satirlar = list(csv.DictReader(f))
     assert {s["kosu"] for s in satirlar} == {"son_islemli", "son_islemsiz"}
     assert {s["goruntu_sayisi"] for s in satirlar} == {"2"}
+    for duzey in ("Duyarlilik", "DuyarlilikDegiyor"):
+        assert sum(s["duzey"] == duzey for s in satirlar) == 8  # 4 tanı x 2 koşu
     with pytest.raises(ValueError, match="zaten var"):
         main(arg + ["son_islemli"])
 

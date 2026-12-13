@@ -109,6 +109,7 @@ files.download('results/dentex_test/sonuclar.csv'); files.download('/content/tes
 ## 3. Koşudan sonra
 
 - [ ] `sonuclar.csv` depoya kondu (`results/dentex_test/`)
+- [ ] `sonuclar.csv`'de `DuyarlilikDegiyor` satırları var; `periapikal lezyon` `dogru` / `toplam` K4'e bildirildi (`rapor/bolumler/K4_tufts.md` §8.2)
 - [ ] Komut çıktısı (`kosu.log`) aşağıdaki "Nihai koşu" başlığına eklendi (K6-F2)
 - [ ] Yarışma kıyas tablosu `yarisma_kiyasi.md`, "yaklaşık" etiketiyle (K6-F4)
 - [ ] K3'e rapor yedeğinin yolu bildirildi (`docs/BULGULAR.md`)

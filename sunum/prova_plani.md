@@ -55,7 +55,7 @@ Cevaplar provada netleşir; sayılar yalnızca CSV'den söylenir.
 | Derin çürük neden çürükle karışıyor? Birleştirilince ne oluyor? | K3 | `results/tani_bulucu/karisiklik_matrisi.csv`, `birlesik_skor.csv` |
 | Eşik Tufts'ta düşürülseydi daha çok lezyon yakalanmaz mıydı? | K4 | D-06; test setinde ayar yapılmaz |
 | Testte "küretaj" ve "derin çürük" nasıl ele alındı? | K6 | `src/eval/README.md`, `results/dentex_test/kosu_kaydi.md` |
-| DENTEX → Tufts düşüşü hangi eşleşme ölçütüyle hesaplandı? | K4 | `rapor/bolumler/K4_tufts.md` §8.2 (ölçüt kararı bekliyor) |
+| DENTEX → Tufts düşüşü hangi eşleşme ölçütüyle hesaplandı? | K4 | `rapor/bolumler/K4_tufts.md` §8.2 (iki veri setinde "değiyor" kuralı; 13 Ara) |
 | Model dikkat haritası uzmanın bakışına neden benzemiyor? | K5 | `results/analiz/h4_benzerlik_testleri.csv`; EigenCAM sınıfa özgü değil |
 | Dişler bağımsız değilken Mann–Whitney nasıl kullanıldı? | K5 | `results/analiz/test_plani.md`, D-14 |
 
