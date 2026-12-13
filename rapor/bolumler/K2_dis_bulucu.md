@@ -1,6 +1,6 @@
 # Diş bulucu ve numaralandırma
 
-> Sahibi: K2 · Rapor bölümü (K2-G1) · Sürüm: 2026-12-13
+> Sahibi: K2 · Rapor bölümü (K2-G1) · Sürüm: 2026-12-13 (akşam: Tufts numara hataları, K2-F eklendi)
 
 Bu bölüm, panoramik röntgende her dişi bulup FDI numarası veren diş bulucuyu, numara hatalarını düzeltmek için
 yazılan kural tabanlı son işlemi, rapor eşiğinin seçimini ve modelin dondurulmasını anlatır. Bütün sayılar DENTEX
@@ -72,7 +72,12 @@ değiştirdi: 8'i yanlış numarayı düzeltti, 24'ü doğru numarayı bozdu, 5'
 Kaynak: `results/dis_bulucu/son_islem_etkisi.csv` (DENTEX val, 63 görüntü)
 
 Model numarayı zaten çoğunlukla doğru veriyor; kesin artan sıra kuralı, eksik dişli ya da kutusu kaymış ağızlarda doğru
-numaraları kaydırıyor. Tekrar eden numara dental raporda kabul edilemeyeceği için son işlem akışta bırakıldı ve fark
+numaraları kaydırıyor. Aynı yön Tufts'ta daha büyük ölçekte görüldü (K4-F1, dondurulmuş akış): son işlemin numarasını
+değiştirdiği 728 eşleşen dişte doğruluk %31,0 (226/728), değiştirmediği 21.680 dişte %93,5 (20.269/21.680). Kuralın
+nedeni de K4'ün gerçek etiket deneyinde görüldü: bütün güvenleri eşit (0,9) verilmiş ve numaraları zaten doğru olan
+Tufts etiketlerinde bile 10 görüntüde 26 diş yer değiştirdi. Kural, kadran içinde kutu merkezlerinin x sırasının numara
+sırasıyla aynı olduğunu varsayıyor; çapraşık, eğik ya da orta hatta çok yakın dişlerde komşu iki dişin merkezleri yer
+değiştirebiliyor ve kural doğru numaraları takas ediyor. Tekrar eden numara dental raporda kabul edilemeyeceği için son işlem akışta bırakıldı ve fark
 (F1 −0,006) not edildi. Önerilen düzeltme, son işlemin yalnızca tekrar eden numaraları çözmesi ve sıra kuralını
 uygulamamasıdır.
 
@@ -102,6 +107,23 @@ Kaynak: `results/tani_bulucu/iou_esik_secimi.csv`, `results/dentex_hata/kahin_de
 
 Kaynak: `results/dis_bulucu/final_agirlik.md`
 
+### Tufts'ta numara hataları
+
+Dondurulmuş diş bulucu Tufts'ta (yeniden eğitimsiz) eşleşen 22.408 dişin %91,5'ine doğru numara verdi. Yanlış numaraların
+%94,9'u (1816/1913) aynı kadranda komşu dişe kaymadır (±1); kadran hatası %3,0'dır (57). Etiketli diş sayısı 28'den az olan
+392 görüntüde numara doğruluğu %87,1, 28 ve üstü olan 576 görüntüde %93,3'tür: eksik diş, numaralar sıralı sayıldığında
+bütün kadranı bir kaydırabiliyor. K1'in 6 yanlış numara panelinde de 5 örnek ±1 kaymasıdır (`results/hata_analizi/`).
+
+Kaynak: `results/dis_bulucu/tufts_numara_hata_turleri.csv` (türetildiği dosya `results/tufts/numara_dogrulugu.csv`, Tufts 1000 görüntü)
+
+DENTEX val'de tek bir örnekte (val_15) uçtan uca rapordaki bir gömülü diş bulgusu 37 numaralı diş kutusuna 0,098 IoU ile
+bağlandı. Tanı kutusu 37'nin hemen distalinde (x 2073–2304 px, 37 kutusu 1941–2117 px), yani 38'in yerinde; raporda 38 kutusu
+yok. Diş bulucu bu yatay gömülü 38'i bulamamış (o denemede geçici eşik 0,25), birleştirme de tanıyı en yakın diş olan 37'ye
+vermiştir. Gömülü yirmilik dişler alışılmış diş biçiminde olmadığından diş bulucu için zor bir durumdur (38'de val duyarlılığı
+0,857).
+
+Kaynak: `<KOK>/outputs/pipeline_val5/val_15.json` (K6-D3 denemesi, `dis_bulucu_h1.pt`); `results/dis_bulucu/sinif_sonuclari.csv`
+
 ### Eğitim altyapısı
 
 Ortak eğitim sarmalayıcısı `egit()` (K2, K3 ve K1 kullanır) Colab'da Drive'a doğrudan yazarken çöküyordu: paylaşılan
@@ -121,11 +143,15 @@ aynı boyutta (840 × 1615), float32, negatifsiz ve toplamı 1 olduğu denetlend
 hesaplıyordu; aynı sonucu veren indirgenmiş SVD ile 1000 harita T4'te 9,3 dakikada üretildi. İkincisi, paylaşılan
 Drive klasörüne Colab'dan dosya dosya yazmak her dosya için ayrı klasör ağacı açtı; haritalar yerelde üretilip tek arşiv
 olarak taşındı: `<KOK>/outputs/dikkat_eigencam_tufts.zip` (içinde `eigencam/<kimlik>.npy` ve `kayit.json`, 3,6 GB).
+Arşivin yolu ve içindeki `eigencam/` klasör adı kesindir, değişmez (K5 arşivi açmadan okuyor).
 
 Beş haritanın gözle kontrolünde üçünde en yüksek değerin görüntü köşesinde ya da kenarında olduğu görüldü
 (ör. satır 0, sütun 1609). Bu, EigenCAM'in kenar ve dolgu bölgelerinde yüksek değer üretme eğilimiyle uyumludur; göz
 analizinde (K5) haritanın kütlesi kullanıldığı için tek tepe noktası belirleyici değildir, ama kenar etkisi sınırlılık
-olarak not edildi. Haritalar ve kontrol görselleri Tufts lisansı gereği depoya girmez (D-17), Drive'dadır.
+olarak not edildi. K5'in 1000 röntgendeki karşılaştırması da (H4) model haritalarında kenar boyunca parlak bir şerit gösterdi;
+K1'in tanı testleri letterbox dolgusunun değil, EigenCAM'in birinci temel bileşeninin işaret belirsizliğinin ve `model.15`'in
+görüntü sınırındaki davranışının (konvolüsyonların sıfır dolgusu sınırda keskin bir aktivasyon farkı üretir; sınıfa özgü
+olmayan birinci bileşen bu deseni de taşır) etkisini gösterdi. Haritalar ve kontrol görselleri Tufts lisansı gereği depoya girmez (D-17), Drive'dadır.
 
 ### Sınırlılıklar
 
@@ -133,5 +159,8 @@ olarak not edildi. Haritalar ve kontrol görselleri Tufts lisansı gereği depoy
 - Rapor eşiği aynı 63 görüntülük doğrulama setinde seçildi; doğrulama sayıları iyimserdir, tarafsız ölçüm test setindedir.
 - Son işlem net olarak skoru az da olsa düşürüyor; kural eşiği (`bosluk_carpani` 1,5) doğrulamada ayarlanmadı.
 - Son işlem kadran hatasını (ör. 45 yerine 35) düzeltmez.
+- Gelecek çalışma: son işlemin yalnızca tekrar eden numaraları çözmesi (sıra kuralı yok); ±1 kaymalarını azaltmak için eksik
+  diş boşluğunun daha iyi tanınması (eksik dişli çenelerde doğruluk %87,1); gömülü yirmilik dişler için ayrı ağırlık ya da
+  daha düşük eşik.
 - Tufts dikkat haritalarının bir kısmında en yüksek değer görüntü kenarındadır (EigenCAM kenar etkisi; 5 örnekten 3'ü).
 - Değerlendirme diş kutusu düzeyindedir (32 FDI sınıfı, COCO); resmi DENTEX hiyerarşik değerlendirmesi uçtan uca akışta K6'dadır.

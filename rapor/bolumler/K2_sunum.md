@@ -1,7 +1,7 @@
 # K2 — Diş bulucu ve numaralandırma · sunum içeriği
 
 > Şablon: `sunum/sunum_icerik_sablonu.md` · Slaytlar 5–6 · Süre 2 dk (varsayım) · Sürüm: 2026-12-12.
-> Sayılar **DENTEX val (63 görüntü)** sonuçlarıdır; test sonucu K6-F'de. Slayt dosyası (ekip şablonuyla, 2 slayt + yedek): `K2_dis_bulucu_sunum.pptx`, K6'ya ayrıca iletilir.
+> Sayılar **DENTEX val (63 görüntü)** sonuçlarıdır; test sonucu K6-F'de. Slayt dosyası (ekip şablonuyla, 2 slayt + yedek, konuşma metni notlarda): `<KOK>/outputs/K2_dis_bulucu_sunum.pptx`.
 
 ## Slayt 5: Diş bulucu: yöntem
 **Ana mesaj:** Her dişi bulup FDI numarası veren tek model; numara hatalarını kurallar düzeltiyor.
