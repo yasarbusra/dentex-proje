@@ -248,3 +248,68 @@ def test_bozuk_rapor_hata(veri):
         rapor_oku(r)
     with pytest.raises(ValueError):            # eşleştirme de rapor_oku'dan geçer
         eslestir(_rapor(_bulgu("periapikal lezyon", [0, 0, 300, 50])), "1", veri)  # görüntü dışı kutu
+
+
+# ------------------------------------------------------------------ S9 sürüm 2 (D-22): en_cok_ortusen
+
+def _model_satirlari(s):
+    return [x for x in s if x["kaynak"] == "model"]
+
+
+def test_en_cok_ortusen_ayni_dis_true(veri):
+    r = _rapor(_bulgu("periapikal lezyon", [25, 60, 50, 92], 46, [20, 30, 50, 80]))   # lezyon 46'nın kök ucunda
+    s, m, _ = eslestir_ayrintili(r, "1", veri)
+    assert [(x["grup"], x["en_cok_ortusen"]) for x in _model_satirlari(s)] == [("dogru", True)]
+    assert m[0]["yakalandi_kati"] is True
+
+
+def test_en_cok_ortusen_komsu_dis_false(veri):
+    # tanı kutusu lezyona değiyor ama bulgunun dişi 47; lezyonun en çok örtüştüğü diş 46
+    r = _rapor(_bulgu("periapikal lezyon", [44, 30, 80, 90], 47, [50, 30, 80, 80]))
+    s, m, _ = eslestir_ayrintili(r, "1", veri)
+    assert [(x["grup"], x["en_cok_ortusen"]) for x in _model_satirlari(s)] == [("dogru", False)]
+    assert m[0]["yakalandi"] is True and m[0]["yakalandi_kati"] is False
+
+
+def test_en_cok_ortusen_lezyon_dise_degmiyorsa_true():
+    v = SahteVeri(lezyonlar=[("Periapical", (112, 85, 118, 95))])   # dişler arasında, hiçbir dişe değmiyor
+    r = _rapor(_bulgu("periapikal lezyon", [100, 80, 115, 92], 48, [80, 30, 110, 80]))
+    s, m, _ = eslestir_ayrintili(r, "1", v)
+    assert [(x["grup"], x["en_cok_ortusen"]) for x in _model_satirlari(s)] == [("dogru", True)]
+    assert m[0]["yakalandi_kati"] is True
+
+
+def test_en_cok_ortusen_iki_lezyondan_biri_yeterli():
+    # kutu iki lezyona değiyor: 46'daki lezyon için katı kural sağlanıyor, 47'deki için sağlanmıyor
+    v = SahteVeri(lezyonlar=[("Periapical", (30, 70, 45, 90)), ("Periapical", (60, 70, 75, 90))])
+    r = _rapor(_bulgu("periapikal lezyon", [25, 60, 70, 92], 46, [20, 30, 50, 80]))
+    s, m, _ = eslestir_ayrintili(r, "1", v)
+    assert [x["en_cok_ortusen"] for x in _model_satirlari(s)] == [True]
+    assert [x["yakalandi_kati"] for x in m] == [True, False]
+
+
+def test_en_cok_ortusen_oteki_gruplarda_bos(veri):
+    r = _rapor(_bulgu("periapikal lezyon", [150, 30, 180, 80], 12, [150, 30, 180, 80]))   # yanlış alarm
+    s = eslestir(r, "1", veri)
+    assert {x["grup"] for x in s} == {"yanlis_alarm", "kacirilan", "saglikli_rastgele"}
+    assert all(x["en_cok_ortusen"] == "" for x in s)
+
+
+def test_en_cok_ortusen_kati_duyarlilikla_tutarli(veri, tmp_path):
+    # Katı ölçütte yakalanan lezyonu olan görüntüler = en az bir True satırı olan görüntüler
+    raporlar = {
+        "1": _rapor(_bulgu("periapikal lezyon", [25, 60, 50, 92], 46, [20, 30, 50, 80])),     # True
+        "2": _rapor(_bulgu("periapikal lezyon", [44, 30, 80, 90], 47, [50, 30, 80, 80])),     # False
+        "3": _rapor(),                                                                         # kaçırılan
+        "4": gercek_etiket_raporu(veri, "4"),                                                  # True
+    }
+    sonuc = toplu_eslestir(raporlar, veri)
+    kati = {x["goruntu"] for x in sonuc["maskeler"] if x["yakalandi_kati"]}
+    dogru_true = {x["goruntu"] for x in sonuc["satirlar"] if x["en_cok_ortusen"] is True}
+    assert kati == dogru_true == {"1", "4"}
+    e = csv_yaz(sonuc["satirlar"], tmp_path / "eslesme.csv", S9_SUTUNLARI)
+    with open(e, encoding="utf-8") as f:
+        satirlar = list(csv.DictReader(f))
+    assert list(satirlar[0])[-1] == "en_cok_ortusen" and list(satirlar[0])[:10] == S9_SUTUNLARI[:10]
+    assert {x["en_cok_ortusen"] for x in satirlar if x["grup"] == "dogru"} == {"True", "False"}
+    assert {x["en_cok_ortusen"] for x in satirlar if x["grup"] != "dogru"} == {""}
