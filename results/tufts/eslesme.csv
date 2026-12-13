@@ -1,0 +1,2229 @@
+goruntu,grup,dentex_tani,dis_fdi,kutu_x1,kutu_y1,kutu_x2,kutu_y2,guven,kaynak
+1,dogru,periapikal lezyon,47,509.8,494.9,671.4,679.1,0.8156,model
+1,saglikli_rastgele,,24,912,360,1000,528,,tufts_maske
+1,saglikli_rastgele,,41,776,480,808,624,,tufts_maske
+4,saglikli_rastgele,,22,808,328,872,504,,tufts_maske
+4,saglikli_rastgele,,47,440,472,544,648,,tufts_maske
+5,kacirilan,periapikal lezyon,,1102,602,1193,670,,tufts_maske
+5,saglikli_rastgele,,32,816,512,864,656,,tufts_maske
+5,saglikli_rastgele,,47,432,480,544,624,,tufts_maske
+7,saglikli_rastgele,,24,1048,323,1112,480,,tufts_maske
+7,saglikli_rastgele,,48,280,440,416,576,,tufts_maske
+8,kacirilan,periapikal lezyon,18,312,216,392,360,,tufts_maske
+8,saglikli_rastgele,,34,984,416,1048,592,,tufts_maske
+8,saglikli_rastgele,,48,280,368,376,496,,tufts_maske
+9,saglikli_rastgele,,32,824,504,872,648,,tufts_maske
+9,saglikli_rastgele,,43,664,496,728,664,,tufts_maske
+11,saglikli_rastgele,,23,912,368,960,528,,tufts_maske
+11,saglikli_rastgele,,43,752,536,800,704,,tufts_maske
+12,dogru,periapikal lezyon,44,603.6,416.9,686.1,612,0.6363,model
+12,saglikli_rastgele,,21,848,264,920,432,,tufts_maske
+12,saglikli_rastgele,,34,944,432,1008,592,,tufts_maske
+13,saglikli_rastgele,,26,1032,352,1127,520,,tufts_maske
+13,saglikli_rastgele,,33,856,512,928,704,,tufts_maske
+14,kacirilan,periapikal lezyon,37,1128,536,1232,696,,tufts_maske
+14,saglikli_rastgele,,12,736,328,808,488,,tufts_maske
+14,saglikli_rastgele,,24,1024,408,1088,536,,tufts_maske
+15,saglikli_rastgele,,15,600,296,680,400,,tufts_maske
+15,saglikli_rastgele,,33,928,616,1008,728,,tufts_maske
+16,saglikli_rastgele,,17,416,264,512,480,,tufts_maske
+16,saglikli_rastgele,,23,912,280,984,504,,tufts_maske
+17,kacirilan,periapikal lezyon,27,1000,288,1112,464,,tufts_maske
+17,saglikli_rastgele,,21,792,304,856,456,,tufts_maske
+17,saglikli_rastgele,,42,744,456,792,616,,tufts_maske
+20,kacirilan,periapikal lezyon,37,1016,528,1120,648,,tufts_maske
+20,saglikli_rastgele,,13,680,352,736,536,,tufts_maske
+20,saglikli_rastgele,,44,648,528,712,672,,tufts_maske
+21,saglikli_rastgele,,16,496,328,592,472,,tufts_maske
+21,saglikli_rastgele,,25,976,344,1032,480,,tufts_maske
+22,saglikli_rastgele,,33,936,496,992,632,,tufts_maske
+22,saglikli_rastgele,,34,1008,496,1048,624,,tufts_maske
+23,saglikli_rastgele,,23,848,232,904,424,,tufts_maske
+23,saglikli_rastgele,,43,696,424,744,592,,tufts_maske
+24,yanlis_alarm,periapikal lezyon,45,588.4,458.8,704.4,652.6,0.4094,model
+24,saglikli_rastgele,,12,712,264,760,424,,tufts_maske
+24,saglikli_rastgele,,43,728,448,776,632,,tufts_maske
+25,saglikli_rastgele,,27,1080,328,1176,472,,tufts_maske
+25,saglikli_rastgele,,42,704,512,752,664,,tufts_maske
+26,saglikli_rastgele,,44,640,464,704,640,,tufts_maske
+26,saglikli_rastgele,,46,520,456,624,624,,tufts_maske
+27,saglikli_rastgele,,21,816,344,872,528,,tufts_maske
+27,saglikli_rastgele,,37,1064,472,1160,640,,tufts_maske
+28,saglikli_rastgele,,37,1056,512,1176,656,,tufts_maske
+28,saglikli_rastgele,,43,712,504,784,664,,tufts_maske
+29,saglikli_rastgele,,14,616,288,680,447,,tufts_maske
+29,saglikli_rastgele,,27,1128,272,1224,416,,tufts_maske
+30,kacirilan,periapikal lezyon,36,1096,488,1192,624,,tufts_maske
+30,saglikli_rastgele,,11,728,296,832,456,,tufts_maske
+30,saglikli_rastgele,,26,1080,328,1160,472,,tufts_maske
+31,saglikli_rastgele,,32,856,488,896,616,,tufts_maske
+31,saglikli_rastgele,,37,1056,424,1192,576,,tufts_maske
+33,saglikli_rastgele,,35,952,536,1040,704,,tufts_maske
+33,saglikli_rastgele,,36,1000,520,1152,688,,tufts_maske
+34,saglikli_rastgele,,16,528,272,600,416,,tufts_maske
+34,saglikli_rastgele,,21,800,304,856,464,,tufts_maske
+35,saglikli_rastgele,,22,872,336,928,520,,tufts_maske
+35,saglikli_rastgele,,36,1024,528,1152,712,,tufts_maske
+36,saglikli_rastgele,,11,744,232,808,440,,tufts_maske
+36,saglikli_rastgele,,41,768,440,831,584,,tufts_maske
+37,saglikli_rastgele,,17,416,360,512,528,,tufts_maske
+37,saglikli_rastgele,,43,704,480,768,672,,tufts_maske
+38,saglikli_rastgele,,26,1080,336,1160,488,,tufts_maske
+38,saglikli_rastgele,,43,648,520,712,688,,tufts_maske
+39,saglikli_rastgele,,14,648,280,704,432,,tufts_maske
+39,saglikli_rastgele,,23,896,264,944,456,,tufts_maske
+40,saglikli_rastgele,,33,896,512,952,712,,tufts_maske
+40,saglikli_rastgele,,34,936,504,1000,680,,tufts_maske
+42,dogru,periapikal lezyon,47,464.5,444.6,601.6,626.5,0.7837,model
+42,kacirilan,periapikal lezyon,16,544,288,616,408,,tufts_maske
+42,saglikli_rastgele,,25,960,249,1016,424,,tufts_maske
+42,saglikli_rastgele,,31,816,456,856,592,,tufts_maske
+43,kacirilan,periapikal lezyon,27,1048,336,1128,512,,tufts_maske
+43,saglikli_rastgele,,35,944,520,992,696,,tufts_maske
+43,saglikli_rastgele,,47,440,496,560,656,,tufts_maske
+44,saglikli_rastgele,,18,264,304,376,452,,tufts_maske
+45,kacirilan,periapikal lezyon,45,544,528,616,712,,tufts_maske
+45,saglikli_rastgele,,25,984,352,1048,536,,tufts_maske
+45,saglikli_rastgele,,37,1096,515,1224,680,,tufts_maske
+46,saglikli_rastgele,,23,904,296,960,504,,tufts_maske
+46,saglikli_rastgele,,41,768,520,824,616,,tufts_maske
+47,saglikli_rastgele,,23,864,320,936,520,,tufts_maske
+47,saglikli_rastgele,,44,632,512,696,680,,tufts_maske
+48,saglikli_rastgele,,18,384,168,504,312,,tufts_maske
+48,saglikli_rastgele,,26,1032,216,1112,408,,tufts_maske
+49,saglikli_rastgele,,35,960,480,1048,640,,tufts_maske
+49,saglikli_rastgele,,43,688,512,744,696,,tufts_maske
+50,saglikli_rastgele,,31,784,536,824,696,,tufts_maske
+50,saglikli_rastgele,,45,568,520,640,688,,tufts_maske
+51,saglikli_rastgele,,15,616,328,672,472,,tufts_maske
+51,saglikli_rastgele,,48,392,424,504,536,,tufts_maske
+52,saglikli_rastgele,,14,632,320,704,504,,tufts_maske
+52,saglikli_rastgele,,47,440,488,568,632,,tufts_maske
+53,yanlis_alarm,periapikal lezyon,42,714.7,426.5,790.2,648.8,0.5518,model
+53,saglikli_rastgele,,14,576,232,656,424,,tufts_maske
+53,saglikli_rastgele,,16,472,264,560,424,,tufts_maske
+54,saglikli_rastgele,,27,1080,344,1176,432,,tufts_maske
+54,saglikli_rastgele,,32,864,504,912,664,,tufts_maske
+55,yanlis_alarm,periapikal lezyon,47,497,481.7,613.4,655.5,0.3525,model
+55,saglikli_rastgele,,17,456,256,552,360,,tufts_maske
+55,saglikli_rastgele,,26,1024,312,1120,480,,tufts_maske
+56,yanlis_alarm,periapikal lezyon,36,1007.7,538.4,1134.5,706.8,0.6249,model
+56,saglikli_rastgele,,23,904,336,968,480,,tufts_maske
+56,saglikli_rastgele,,34,912,568,968,720,,tufts_maske
+57,saglikli_rastgele,,14,536,296,608,456,,tufts_maske
+57,saglikli_rastgele,,43,640,440,712,640,,tufts_maske
+58,saglikli_rastgele,,12,688,288,744,472,,tufts_maske
+58,saglikli_rastgele,,26,984,288,1088,472,,tufts_maske
+59,dogru,periapikal lezyon,35,986.1,579.3,1052.6,721.2,0.6735,model
+59,saglikli_rastgele,,32,848,512,912,616,,tufts_maske
+59,saglikli_rastgele,,35,976,512,1056,720,,tufts_maske
+60,yanlis_alarm,periapikal lezyon,47,387.3,447.8,542.4,638.4,0.5836,model
+60,saglikli_rastgele,,18,336,264,440,400,,tufts_maske
+60,saglikli_rastgele,,44,672,456,752,624,,tufts_maske
+61,saglikli_rastgele,,16,488,336,584,504,,tufts_maske
+61,saglikli_rastgele,,42,744,496,792,648,,tufts_maske
+62,saglikli_rastgele,,12,672,304,720,472,,tufts_maske
+62,saglikli_rastgele,,42,680,464,752,608,,tufts_maske
+63,dogru,periapikal lezyon,36,946.7,552.3,1064.1,700.8,0.8925,model
+63,yanlis_alarm,periapikal lezyon,15,602.4,322.2,660.7,509.7,0.5475,model
+63,saglikli_rastgele,,15,600,336,664,504,,tufts_maske
+63,saglikli_rastgele,,17,488,384,536,448,,tufts_maske
+64,saglikli_rastgele,,32,816,488,856,655,,tufts_maske
+64,saglikli_rastgele,,43,696,488,744,672,,tufts_maske
+65,saglikli_rastgele,,31,800,520,840,656,,tufts_maske
+65,saglikli_rastgele,,32,832,528,872,656,,tufts_maske
+66,saglikli_rastgele,,14,600,328,664,480,,tufts_maske
+66,saglikli_rastgele,,17,424,312,512,472,,tufts_maske
+67,dogru,periapikal lezyon,37,1029.1,440.5,1166.6,600.5,0.6514,model
+67,saglikli_rastgele,,42,736,464,768,600,,tufts_maske
+67,saglikli_rastgele,,43,696,464,744,624,,tufts_maske
+68,saglikli_rastgele,,12,712,329,784,496,,tufts_maske
+68,saglikli_rastgele,,28,1136,280,1200,360,,tufts_maske
+69,saglikli_rastgele,,16,416,272,528,464,,tufts_maske
+69,saglikli_rastgele,,34,944,448,1016,648,,tufts_maske
+70,saglikli_rastgele,,26,1024,280,1120,472,,tufts_maske
+70,saglikli_rastgele,,33,864,504,936,696,,tufts_maske
+71,saglikli_rastgele,,23,880,240,960,448,,tufts_maske
+71,saglikli_rastgele,,44,608,448,664,640,,tufts_maske
+72,kacirilan,periapikal lezyon,17,384,408,488,552,,tufts_maske
+72,saglikli_rastgele,,13,600,368,680,552,,tufts_maske
+72,saglikli_rastgele,,25,1032,384,1104,560,,tufts_maske
+74,saglikli_rastgele,,22,880,352,936,496,,tufts_maske
+74,saglikli_rastgele,,38,1176,496,1272,616,,tufts_maske
+75,saglikli_rastgele,,25,952,360,1016,512,,tufts_maske
+75,saglikli_rastgele,,43,712,520,760,688,,tufts_maske
+76,saglikli_rastgele,,12,680,288,736,464,,tufts_maske
+76,saglikli_rastgele,,34,912,464,968,616,,tufts_maske
+77,saglikli_rastgele,,16,496,272,592,456,,tufts_maske
+77,saglikli_rastgele,,21,816,264,872,448,,tufts_maske
+78,kacirilan,periapikal lezyon,34,880,536,928,696,,tufts_maske
+78,saglikli_rastgele,,14,648,344,712,504,,tufts_maske
+78,saglikli_rastgele,,23,872,320,928,512,,tufts_maske
+79,saglikli_rastgele,,31,856,352,896,504,,tufts_maske
+79,saglikli_rastgele,,33,936,432,984,535,,tufts_maske
+80,kacirilan,periapikal lezyon,37,1064,440,1168,616,,tufts_maske
+80,saglikli_rastgele,,35,928,464,1000,640,,tufts_maske
+80,saglikli_rastgele,,48,408,432,496,584,,tufts_maske
+81,saglikli_rastgele,,35,928,512,992,664,,tufts_maske
+81,saglikli_rastgele,,41,792,520,832,624,,tufts_maske
+82,saglikli_rastgele,,22,856,328,912,480,,tufts_maske
+82,saglikli_rastgele,,42,752,472,800,616,,tufts_maske
+83,saglikli_rastgele,,31,792,512,832,640,,tufts_maske
+83,saglikli_rastgele,,32,824,504,856,632,,tufts_maske
+84,kacirilan,periapikal lezyon,46,520,472,656,640,,tufts_maske
+84,saglikli_rastgele,,22,840,312,888,472,,tufts_maske
+84,saglikli_rastgele,,35,912,504,992,664,,tufts_maske
+85,saglikli_rastgele,,11,768,360,832,520,,tufts_maske
+85,saglikli_rastgele,,35,976,632,1048,752,,tufts_maske
+86,saglikli_rastgele,,14,608,336,672,496,,tufts_maske
+86,saglikli_rastgele,,16,480,328,568,512,,tufts_maske
+87,saglikli_rastgele,,45,624,504,680,656,,tufts_maske
+87,saglikli_rastgele,,47,456,488,560,632,,tufts_maske
+88,saglikli_rastgele,,28,1136,216,1216,336,,tufts_maske
+88,saglikli_rastgele,,36,1000,456,1112,632,,tufts_maske
+89,saglikli_rastgele,,14,600,304,672,480,,tufts_maske
+89,saglikli_rastgele,,34,912,504,984,680,,tufts_maske
+90,saglikli_rastgele,,17,448,368,536,512,,tufts_maske
+90,saglikli_rastgele,,41,784,528,824,664,,tufts_maske
+91,saglikli_rastgele,,15,624,312,680,480,,tufts_maske
+91,saglikli_rastgele,,16,560,312,640,472,,tufts_maske
+92,yanlis_alarm,periapikal lezyon,46,459.1,511.3,576.8,664.6,0.5352,model
+92,saglikli_rastgele,,17,448,336,544,488,,tufts_maske
+92,saglikli_rastgele,,36,1016,512,1152,664,,tufts_maske
+93,saglikli_rastgele,,23,848,320,896,504,,tufts_maske
+93,saglikli_rastgele,,47,456,416,592,552,,tufts_maske
+94,saglikli_rastgele,,34,880,472,944,648,,tufts_maske
+94,saglikli_rastgele,,35,928,464,992,640,,tufts_maske
+95,dogru,periapikal lezyon,43,670.8,543.9,762.3,708.6,0.7256,model
+95,dogru,periapikal lezyon,43,670.8,543.9,762.3,708.6,0.6561,model
+95,saglikli_rastgele,,22,856,352,888,440,,tufts_maske
+95,saglikli_rastgele,,23,888,312,936,424,,tufts_maske
+96,saglikli_rastgele,,26,984,328,1048,480,,tufts_maske
+96,saglikli_rastgele,,33,880,552,936,720,,tufts_maske
+97,saglikli_rastgele,,46,536,440,624,592,,tufts_maske
+97,saglikli_rastgele,,47,432,424,552,576,,tufts_maske
+98,saglikli_rastgele,,13,656,336,720,512,,tufts_maske
+98,saglikli_rastgele,,27,1112,360,1200,504,,tufts_maske
+99,saglikli_rastgele,,16,536,280,608,456,,tufts_maske
+99,saglikli_rastgele,,43,656,488,728,640,,tufts_maske
+100,saglikli_rastgele,,11,768,288,816,456,,tufts_maske
+100,saglikli_rastgele,,44,688,424,736,592,,tufts_maske
+101,saglikli_rastgele,,12,696,296,776,480,,tufts_maske
+101,saglikli_rastgele,,15,608,296,664,472,,tufts_maske
+102,saglikli_rastgele,,16,496,280,608,472,,tufts_maske
+102,saglikli_rastgele,,36,976,440,1088,616,,tufts_maske
+103,saglikli_rastgele,,16,488,376,576,512,,tufts_maske
+103,saglikli_rastgele,,17,424,352,520,496,,tufts_maske
+104,saglikli_rastgele,,12,736,384,784,536,,tufts_maske
+104,saglikli_rastgele,,25,976,400,1040,544,,tufts_maske
+105,kacirilan,periapikal lezyon,46,488,488,624,656,,tufts_maske
+105,saglikli_rastgele,,12,688,312,744,504,,tufts_maske
+105,saglikli_rastgele,,23,872,296,936,488,,tufts_maske
+106,kacirilan,periapikal lezyon,38,1104,496,1184,632,,tufts_maske
+106,saglikli_rastgele,,35,952,504,1000,664,,tufts_maske
+106,saglikli_rastgele,,45,672,480,728,664,,tufts_maske
+107,kacirilan,periapikal lezyon,,637,657,658,682,,tufts_maske
+108,saglikli_rastgele,,25,960,352,1016,496,,tufts_maske
+108,saglikli_rastgele,,35,920,496,984,640,,tufts_maske
+109,dogru,periapikal lezyon,46,480.2,512.7,605.5,694.3,0.7747,model
+109,saglikli_rastgele,,11,736,360,792,512,,tufts_maske
+109,saglikli_rastgele,,24,920,352,984,512,,tufts_maske
+110,saglikli_rastgele,,24,928,288,1000,480,,tufts_maske
+110,saglikli_rastgele,,32,792,488,880,648,,tufts_maske
+111,saglikli_rastgele,,26,1008,344,1104,512,,tufts_maske
+111,saglikli_rastgele,,47,440,472,552,583,,tufts_maske
+113,saglikli_rastgele,,12,736,424,784,552,,tufts_maske
+113,saglikli_rastgele,,18,472,336,544,416,,tufts_maske
+114,saglikli_rastgele,,22,848,328,896,512,,tufts_maske
+114,saglikli_rastgele,,44,672,528,728,704,,tufts_maske
+115,kacirilan,periapikal lezyon,26,1000,336,1096,488,,tufts_maske
+115,saglikli_rastgele,,34,896,536,936,696,,tufts_maske
+115,saglikli_rastgele,,46,504,504,624,680,,tufts_maske
+116,saglikli_rastgele,,11,792,360,840,504,,tufts_maske
+116,saglikli_rastgele,,21,832,352,880,512,,tufts_maske
+117,saglikli_rastgele,,21,808,336,856,504,,tufts_maske
+117,saglikli_rastgele,,27,1080,288,1152,424,,tufts_maske
+119,saglikli_rastgele,,26,1000,296,1080,472,,tufts_maske
+119,saglikli_rastgele,,45,616,512,704,680,,tufts_maske
+120,saglikli_rastgele,,13,664,288,728,496,,tufts_maske
+120,saglikli_rastgele,,21,800,323,864,504,,tufts_maske
+121,kacirilan,periapikal lezyon,48,384,440,504,600,,tufts_maske
+121,saglikli_rastgele,,33,856,432,904,648,,tufts_maske
+121,saglikli_rastgele,,42,728,432,768,584,,tufts_maske
+122,saglikli_rastgele,,15,568,400,624,552,,tufts_maske
+122,saglikli_rastgele,,32,824,544,880,704,,tufts_maske
+123,saglikli_rastgele,,22,864,240,912,448,,tufts_maske
+123,saglikli_rastgele,,31,800,472,856,624,,tufts_maske
+124,saglikli_rastgele,,36,1008,520,1088,663,,tufts_maske
+124,saglikli_rastgele,,42,736,504,784,656,,tufts_maske
+125,saglikli_rastgele,,13,672,256,720,448,,tufts_maske
+125,saglikli_rastgele,,35,936,408,1024,568,,tufts_maske
+126,saglikli_rastgele,,38,1168,472,1280,624,,tufts_maske
+126,saglikli_rastgele,,44,600,520,656,696,,tufts_maske
+127,saglikli_rastgele,,23,872,328,936,526,,tufts_maske
+127,saglikli_rastgele,,33,872,544,936,688,,tufts_maske
+128,saglikli_rastgele,,26,984,336,1080,464,,tufts_maske
+128,saglikli_rastgele,,47,488,456,575,552,,tufts_maske
+129,yanlis_alarm,periapikal lezyon,25,1019.8,293.4,1123,502.5,0.577,model
+129,saglikli_rastgele,,36,1040,496,1128,664,,tufts_maske
+129,saglikli_rastgele,,47,384,488,480,664,,tufts_maske
+131,kacirilan,periapikal lezyon,22,864,352,928,512,,tufts_maske
+131,saglikli_rastgele,,33,880,520,936,688,,tufts_maske
+131,saglikli_rastgele,,42,760,512,792,592,,tufts_maske
+132,yanlis_alarm,periapikal lezyon,18,406.8,295.6,497,400.9,0.3816,model
+132,saglikli_rastgele,,36,968,504,1088,655,,tufts_maske
+132,saglikli_rastgele,,45,624,512,672,648,,tufts_maske
+133,saglikli_rastgele,,31,792,488,840,600,,tufts_maske
+133,saglikli_rastgele,,34,904,456,984,632,,tufts_maske
+134,kacirilan,periapikal lezyon,47,376,448,520,624,,tufts_maske
+134,saglikli_rastgele,,27,1112,256,1200,448,,tufts_maske
+134,saglikli_rastgele,,44,640,472,712,648,,tufts_maske
+135,saglikli_rastgele,,13,576,288,656,504,,tufts_maske
+135,saglikli_rastgele,,47,344,472,440,632,,tufts_maske
+136,saglikli_rastgele,,32,840,504,888,664,,tufts_maske
+136,saglikli_rastgele,,36,1024,496,1136,640,,tufts_maske
+137,saglikli_rastgele,,11,744,360,808,504,,tufts_maske
+137,saglikli_rastgele,,22,840,344,896,496,,tufts_maske
+138,saglikli_rastgele,,35,960,616,1016,768,,tufts_maske
+138,saglikli_rastgele,,45,592,600,664,760,,tufts_maske
+139,saglikli_rastgele,,15,576,320,648,496,,tufts_maske
+139,saglikli_rastgele,,17,440,344,520,504,,tufts_maske
+141,saglikli_rastgele,,16,544,312,632,480,,tufts_maske
+141,saglikli_rastgele,,48,392,464,488,568,,tufts_maske
+142,saglikli_rastgele,,11,768,328,816,488,,tufts_maske
+142,saglikli_rastgele,,22,840,336,880,488,,tufts_maske
+143,yanlis_alarm,periapikal lezyon,17,545.7,279.1,612.5,456.5,0.3658,model
+143,saglikli_rastgele,,11,760,328,808,496,,tufts_maske
+143,saglikli_rastgele,,41,776,504,816,656,,tufts_maske
+144,saglikli_rastgele,,12,728,328,784,488,,tufts_maske
+144,saglikli_rastgele,,37,1168,416,1344,544,,tufts_maske
+145,saglikli_rastgele,,11,696,376,816,544,,tufts_maske
+145,saglikli_rastgele,,37,1168,512,1264,672,,tufts_maske
+146,saglikli_rastgele,,26,1016,352,1103,496,,tufts_maske
+146,saglikli_rastgele,,34,928,504,984,656,,tufts_maske
+147,saglikli_rastgele,,28,1120,304,1168,352,,tufts_maske
+147,saglikli_rastgele,,37,1072,512,1168,624,,tufts_maske
+148,saglikli_rastgele,,22,856,240,904,416,,tufts_maske
+148,saglikli_rastgele,,32,816,432,864,584,,tufts_maske
+149,dogru,periapikal lezyon,31,698.6,525.5,757.9,709.7,0.7026,model
+149,dogru,periapikal lezyon,43,650.7,516.6,716.3,698.4,0.3551,model
+149,saglikli_rastgele,,33,824,520,896,696,,tufts_maske
+149,saglikli_rastgele,,36,968,496,1136,672,,tufts_maske
+150,saglikli_rastgele,,14,608,312,672,496,,tufts_maske
+150,saglikli_rastgele,,32,840,512,888,664,,tufts_maske
+151,saglikli_rastgele,,12,720,408,768,552,,tufts_maske
+151,saglikli_rastgele,,46,520,496,640,656,,tufts_maske
+152,saglikli_rastgele,,14,664,312,736,440,,tufts_maske
+152,saglikli_rastgele,,41,776,512,808,655,,tufts_maske
+153,saglikli_rastgele,,21,800,272,856,408,,tufts_maske
+153,saglikli_rastgele,,27,1056,232,1176,360,,tufts_maske
+154,saglikli_rastgele,,12,720,272,768,448,,tufts_maske
+154,saglikli_rastgele,,32,840,456,880,584,,tufts_maske
+155,kacirilan,periapikal lezyon,26,1080,368,1168,512,,tufts_maske
+155,saglikli_rastgele,,43,784,520,826,664,,tufts_maske
+155,saglikli_rastgele,,47,416,488,608,648,,tufts_maske
+156,saglikli_rastgele,,35,1008,480,1072,648,,tufts_maske
+156,saglikli_rastgele,,44,608,480,664,640,,tufts_maske
+157,saglikli_rastgele,,27,1160,280,1240,448,,tufts_maske
+157,saglikli_rastgele,,47,368,456,504,624,,tufts_maske
+158,kacirilan,periapikal lezyon,16,504,321,584,440,,tufts_maske
+158,saglikli_rastgele,,42,728,448,784,616,,tufts_maske
+158,saglikli_rastgele,,45,616,504,672,680,,tufts_maske
+159,dogru,periapikal lezyon,45,642.8,479.9,728.2,674.8,0.6416,model
+159,dogru,periapikal lezyon,45,642.8,479.9,728.2,674.8,0.5927,model
+159,saglikli_rastgele,,23,912,388,952,488,,tufts_maske
+159,saglikli_rastgele,,41,736,480,816,648,,tufts_maske
+160,saglikli_rastgele,,11,744,320,816,480,,tufts_maske
+160,saglikli_rastgele,,16,520,312,608,472,,tufts_maske
+161,saglikli_rastgele,,13,664,288,760,464,,tufts_maske
+161,saglikli_rastgele,,42,736,456,824,632,,tufts_maske
+162,saglikli_rastgele,,16,456,240,576,432,,tufts_maske
+162,saglikli_rastgele,,22,872,264,928,432,,tufts_maske
+163,kacirilan,periapikal lezyon,26,1080,328,1176,480,,tufts_maske
+163,saglikli_rastgele,,22,880,256,944,448,,tufts_maske
+163,saglikli_rastgele,,45,544,496,624,680,,tufts_maske
+164,saglikli_rastgele,,15,608,392,664,472,,tufts_maske
+164,saglikli_rastgele,,42,744,496,792,624,,tufts_maske
+165,saglikli_rastgele,,42,720,488,784,640,,tufts_maske
+165,saglikli_rastgele,,47,424,464,528,600,,tufts_maske
+166,saglikli_rastgele,,22,848,368,896,528,,tufts_maske
+166,saglikli_rastgele,,43,680,528,736,704,,tufts_maske
+167,kacirilan,periapikal lezyon,17,424,336,512,432,,tufts_maske
+167,saglikli_rastgele,,27,1112,320,1192,473,,tufts_maske
+167,saglikli_rastgele,,42,736,512,784,648,,tufts_maske
+168,saglikli_rastgele,,27,984,272,1072,424,,tufts_maske
+168,saglikli_rastgele,,36,888,448,1000,592,,tufts_maske
+169,saglikli_rastgele,,26,1056,328,1144,504,,tufts_maske
+169,saglikli_rastgele,,45,592,504,664,664,,tufts_maske
+170,kacirilan,periapikal lezyon,37,1080,448,1152,592,,tufts_maske
+170,saglikli_rastgele,,16,512,232,608,408,,tufts_maske
+170,saglikli_rastgele,,41,776,432,816,584,,tufts_maske
+171,saglikli_rastgele,,23,888,208,960,400,,tufts_maske
+171,saglikli_rastgele,,32,840,496,888,648,,tufts_maske
+172,saglikli_rastgele,,46,576,384,672,552,,tufts_maske
+172,saglikli_rastgele,,47,504,384,600,536,,tufts_maske
+173,saglikli_rastgele,,11,752,296,832,496,,tufts_maske
+173,saglikli_rastgele,,46,456,496,576,672,,tufts_maske
+174,saglikli_rastgele,,31,792,488,832,616,,tufts_maske
+174,saglikli_rastgele,,41,760,488,800,616,,tufts_maske
+175,saglikli_rastgele,,14,664,344,728,504,,tufts_maske
+175,saglikli_rastgele,,21,808,336,864,504,,tufts_maske
+176,saglikli_rastgele,,41,784,488,832,640,,tufts_maske
+176,saglikli_rastgele,,45,592,480,664,656,,tufts_maske
+177,saglikli_rastgele,,42,760,480,800,616,,tufts_maske
+177,saglikli_rastgele,,45,624,464,696,624,,tufts_maske
+178,saglikli_rastgele,,16,560,224,640,408,,tufts_maske
+178,saglikli_rastgele,,26,984,256,1064,408,,tufts_maske
+179,saglikli_rastgele,,14,616,336,688,504,,tufts_maske
+179,saglikli_rastgele,,35,976,512,1056,672,,tufts_maske
+180,kacirilan,periapikal lezyon,36,1080,504,1184,656,,tufts_maske
+180,saglikli_rastgele,,33,944,504,1000,664,,tufts_maske
+180,saglikli_rastgele,,41,800,528,856,640,,tufts_maske
+181,saglikli_rastgele,,43,688,480,752,624,,tufts_maske
+181,saglikli_rastgele,,44,640,472,712,648,,tufts_maske
+182,dogru,periapikal lezyon,36,1031.9,397.6,1176.1,615.9,0.877,model
+182,saglikli_rastgele,,12,680,192,744,352,,tufts_maske
+182,saglikli_rastgele,,42,696,416,752,584,,tufts_maske
+183,saglikli_rastgele,,28,1112,400,1168,480,,tufts_maske
+183,saglikli_rastgele,,31,776,560,832,696,,tufts_maske
+184,saglikli_rastgele,,24,936,360,992,520,,tufts_maske
+184,saglikli_rastgele,,36,1000,504,1120,664,,tufts_maske
+185,saglikli_rastgele,,38,1152,448,1280,536,,tufts_maske
+185,saglikli_rastgele,,41,752,440,800,568,,tufts_maske
+186,saglikli_rastgele,,31,776,520,816,650,,tufts_maske
+186,saglikli_rastgele,,35,904,512,984,680,,tufts_maske
+187,yanlis_alarm,periapikal lezyon,34,961.9,580.4,1033.2,740.5,0.4906,model
+187,saglikli_rastgele,,13,664,320,744,464,,tufts_maske
+187,saglikli_rastgele,,32,864,568,912,696,,tufts_maske
+188,saglikli_rastgele,,23,832,264,896,464,,tufts_maske
+188,saglikli_rastgele,,42,656,432,696,584,,tufts_maske
+189,kacirilan,periapikal lezyon,46,424,512,536,656,,tufts_maske
+189,saglikli_rastgele,,13,592,344,680,512,,tufts_maske
+189,saglikli_rastgele,,41,744,504,800,632,,tufts_maske
+190,saglikli_rastgele,,27,1080,280,1160,456,,tufts_maske
+190,saglikli_rastgele,,35,936,472,1000,656,,tufts_maske
+191,saglikli_rastgele,,31,784,504,840,576,,tufts_maske
+191,saglikli_rastgele,,44,592,512,648,648,,tufts_maske
+192,kacirilan,periapikal lezyon,45,504,536,592,688,,tufts_maske
+192,saglikli_rastgele,,31,808,512,856,672,,tufts_maske
+192,saglikli_rastgele,,32,832,512,904,680,,tufts_maske
+193,saglikli_rastgele,,13,680,320,752,496,,tufts_maske
+193,saglikli_rastgele,,31,808,496,848,624,,tufts_maske
+194,saglikli_rastgele,,16,488,360,568,504,,tufts_maske
+194,saglikli_rastgele,,34,904,536,968,696,,tufts_maske
+195,saglikli_rastgele,,12,712,328,760,472,,tufts_maske
+195,saglikli_rastgele,,44,672,488,720,632,,tufts_maske
+196,saglikli_rastgele,,15,600,264,656,432,,tufts_maske
+196,saglikli_rastgele,,36,960,464,1056,616,,tufts_maske
+197,saglikli_rastgele,,25,960,352,1024,496,,tufts_maske
+197,saglikli_rastgele,,35,928,520,1000,688,,tufts_maske
+198,saglikli_rastgele,,21,824,320,872,488,,tufts_maske
+198,saglikli_rastgele,,43,688,560,752,704,,tufts_maske
+199,saglikli_rastgele,,25,984,288,1040,480,,tufts_maske
+199,saglikli_rastgele,,36,968,504,1104,664,,tufts_maske
+200,saglikli_rastgele,,24,984,344,1040,512,,tufts_maske
+200,saglikli_rastgele,,25,1016,336,1072,512,,tufts_maske
+201,saglikli_rastgele,,46,584,496,664,664,,tufts_maske
+201,saglikli_rastgele,,47,512,504,600,648,,tufts_maske
+202,kacirilan,periapikal lezyon,47,440,553,536,632,,tufts_maske
+202,saglikli_rastgele,,21,800,320,864,472,,tufts_maske
+202,saglikli_rastgele,,23,896,280,960,488,,tufts_maske
+203,kacirilan,periapikal lezyon,22,976,288,1032,424,,tufts_maske
+203,saglikli_rastgele,,11,760,272,824,400,,tufts_maske
+203,saglikli_rastgele,,27,1080,304,1200,488,,tufts_maske
+204,saglikli_rastgele,,12,704,216,752,384,,tufts_maske
+204,saglikli_rastgele,,21,776,216,816,384,,tufts_maske
+205,dogru,periapikal lezyon,47,444.8,500.9,569.9,673.9,0.5094,model
+205,saglikli_rastgele,,13,688,320,744,520,,tufts_maske
+205,saglikli_rastgele,,14,640,344,704,520,,tufts_maske
+206,yanlis_alarm,periapikal lezyon,41,782.9,476.6,824.6,663.1,0.6724,model
+206,saglikli_rastgele,,14,656,312,712,480,,tufts_maske
+206,saglikli_rastgele,,46,544,488,648,648,,tufts_maske
+207,kacirilan,periapikal lezyon,45,576,512,640,616,,tufts_maske
+207,saglikli_rastgele,,34,952,512,1008,664,,tufts_maske
+207,saglikli_rastgele,,43,688,485,760,688,,tufts_maske
+208,saglikli_rastgele,,21,816,328,872,488,,tufts_maske
+208,saglikli_rastgele,,42,765,480,800,640,,tufts_maske
+209,kacirilan,periapikal lezyon,47,400,536,536,672,,tufts_maske
+209,saglikli_rastgele,,31,792,512,832,640,,tufts_maske
+209,saglikli_rastgele,,35,992,528,1064,688,,tufts_maske
+210,saglikli_rastgele,,11,792,296,848,480,,tufts_maske
+210,saglikli_rastgele,,23,920,296,984,480,,tufts_maske
+211,yanlis_alarm,periapikal lezyon,46,528.1,466.4,653.9,630.7,0.5694,model
+211,saglikli_rastgele,,11,744,248,800,440,,tufts_maske
+211,saglikli_rastgele,,31,792,448,832,576,,tufts_maske
+212,saglikli_rastgele,,11,744,336,808,512,,tufts_maske
+212,saglikli_rastgele,,32,824,512,872,648,,tufts_maske
+213,saglikli_rastgele,,23,920,352,976,504,,tufts_maske
+213,saglikli_rastgele,,27,1072,376,1176,528,,tufts_maske
+214,saglikli_rastgele,,12,736,352,784,504,,tufts_maske
+214,saglikli_rastgele,,45,632,488,696,664,,tufts_maske
+215,saglikli_rastgele,,13,688,312,744,512,,tufts_maske
+215,saglikli_rastgele,,43,704,520,768,695,,tufts_maske
+216,kacirilan,periapikal lezyon,38,1144,464,1240,640,,tufts_maske
+216,saglikli_rastgele,,35,936,496,1008,696,,tufts_maske
+216,saglikli_rastgele,,45,584,480,656,672,,tufts_maske
+217,saglikli_rastgele,,41,792,512,840,664,,tufts_maske
+217,saglikli_rastgele,,42,760,512,808,664,,tufts_maske
+218,saglikli_rastgele,,11,736,320,800,480,,tufts_maske
+218,saglikli_rastgele,,38,1160,464,1304,608,,tufts_maske
+219,saglikli_rastgele,,15,640,352,704,488,,tufts_maske
+219,saglikli_rastgele,,22,880,384,928,544,,tufts_maske
+220,saglikli_rastgele,,11,768,208,832,400,,tufts_maske
+220,saglikli_rastgele,,23,936,224,1016,432,,tufts_maske
+221,dogru,periapikal lezyon,36,909.4,528.8,994.1,693.1,0.6006,model
+221,saglikli_rastgele,,44,680,536,728,691,,tufts_maske
+221,saglikli_rastgele,,45,616,568,688,624,,tufts_maske
+222,saglikli_rastgele,,32,784,520,824,656,,tufts_maske
+222,saglikli_rastgele,,33,808,528,848,680,,tufts_maske
+224,saglikli_rastgele,,35,928,336,992,488,,tufts_maske
+224,saglikli_rastgele,,46,544,328,664,504,,tufts_maske
+225,saglikli_rastgele,,24,944,304,1008,464,,tufts_maske
+225,saglikli_rastgele,,34,920,472,976,640,,tufts_maske
+226,saglikli_rastgele,,24,896,320,968,496,,tufts_maske
+226,saglikli_rastgele,,32,800,480,848,616,,tufts_maske
+227,saglikli_rastgele,,24,928,280,992,440,,tufts_maske
+227,saglikli_rastgele,,42,752,448,784,584,,tufts_maske
+228,saglikli_rastgele,,16,600,304,680,456,,tufts_maske
+228,saglikli_rastgele,,25,952,296,1008,464,,tufts_maske
+229,yanlis_alarm,periapikal lezyon,44,661.1,479.8,726.8,660.5,0.4545,model
+229,kacirilan,periapikal lezyon,16,552,336,648,480,,tufts_maske
+229,saglikli_rastgele,,24,920,328,984,480,,tufts_maske
+229,saglikli_rastgele,,41,776,472,816,592,,tufts_maske
+230,saglikli_rastgele,,37,1008,496,1104,648,,tufts_maske
+230,saglikli_rastgele,,43,736,488,784,672,,tufts_maske
+231,saglikli_rastgele,,22,848,352,896,496,,tufts_maske
+231,saglikli_rastgele,,23,888,344,944,504,,tufts_maske
+232,saglikli_rastgele,,25,976,400,1032,488,,tufts_maske
+232,saglikli_rastgele,,35,1008,640,1072,712,,tufts_maske
+233,saglikli_rastgele,,32,872,496,928,640,,tufts_maske
+233,saglikli_rastgele,,45,528,504,592,672,,tufts_maske
+234,kacirilan,periapikal lezyon,36,1040,464,1128,624,,tufts_maske
+234,saglikli_rastgele,,14,648,273,722,456,,tufts_maske
+234,saglikli_rastgele,,15,600,384,664,448,,tufts_maske
+235,saglikli_rastgele,,12,712,296,760,464,,tufts_maske
+235,saglikli_rastgele,,42,736,472,776,624,,tufts_maske
+236,saglikli_rastgele,,13,640,368,704,528,,tufts_maske
+236,saglikli_rastgele,,44,640,536,696,704,,tufts_maske
+237,saglikli_rastgele,,22,856,344,912,520,,tufts_maske
+237,saglikli_rastgele,,42,712,520,768,664,,tufts_maske
+238,saglikli_rastgele,,15,584,312,656,488,,tufts_maske
+238,saglikli_rastgele,,38,1128,488,1248,624,,tufts_maske
+239,saglikli_rastgele,,25,984,328,1040,504,,tufts_maske
+239,saglikli_rastgele,,41,784,528,824,640,,tufts_maske
+240,saglikli_rastgele,,34,928,520,984,688,,tufts_maske
+240,saglikli_rastgele,,46,512,520,656,688,,tufts_maske
+241,saglikli_rastgele,,31,800,456,848,600,,tufts_maske
+241,saglikli_rastgele,,37,1088,464,1216,616,,tufts_maske
+242,saglikli_rastgele,,44,664,584,720,712,,tufts_maske
+242,saglikli_rastgele,,45,592,584,664,696,,tufts_maske
+243,kacirilan,periapikal lezyon,42,752,464,800,600,,tufts_maske
+243,saglikli_rastgele,,22,856,288,896,440,,tufts_maske
+243,saglikli_rastgele,,26,1024,392,1080,472,,tufts_maske
+244,saglikli_rastgele,,14,608,296,680,488,,tufts_maske
+244,saglikli_rastgele,,15,568,312,632,480,,tufts_maske
+245,saglikli_rastgele,,17,496,320,576,448,,tufts_maske
+245,saglikli_rastgele,,46,568,448,656,600,,tufts_maske
+246,saglikli_rastgele,,27,1040,272,1136,408,,tufts_maske
+246,saglikli_rastgele,,48,424,408,520,528,,tufts_maske
+247,saglikli_rastgele,,24,920,336,976,512,,tufts_maske
+247,saglikli_rastgele,,34,880,552,952,696,,tufts_maske
+248,saglikli_rastgele,,26,976,320,1064,496,,tufts_maske
+248,saglikli_rastgele,,42,712,520,768,656,,tufts_maske
+249,saglikli_rastgele,,44,624,504,688,680,,tufts_maske
+249,saglikli_rastgele,,48,304,528,416,616,,tufts_maske
+250,saglikli_rastgele,,26,1000,336,1080,496,,tufts_maske
+250,saglikli_rastgele,,43,712,528,768,680,,tufts_maske
+251,saglikli_rastgele,,22,808,328,864,480,,tufts_maske
+251,saglikli_rastgele,,37,952,480,1096,632,,tufts_maske
+252,saglikli_rastgele,,27,1096,328,1176,496,,tufts_maske
+252,saglikli_rastgele,,43,720,520,768,688,,tufts_maske
+253,kacirilan,periapikal lezyon,45,568,480,656,624,,tufts_maske
+253,saglikli_rastgele,,34,904,520,968,664,,tufts_maske
+253,saglikli_rastgele,,41,752,528,800,664,,tufts_maske
+254,saglikli_rastgele,,41,723,536,760,672,,tufts_maske
+254,saglikli_rastgele,,43,664,520,704,672,,tufts_maske
+255,kacirilan,periapikal lezyon,,1106,587,1161,650,,tufts_maske
+255,saglikli_rastgele,,23,912,312,976,496,,tufts_maske
+255,saglikli_rastgele,,35,978,496,1056,656,,tufts_maske
+256,kacirilan,periapikal lezyon,26,1080,304,1176,480,,tufts_maske
+256,saglikli_rastgele,,31,832,464,888,600,,tufts_maske
+256,saglikli_rastgele,,34,968,472,1024,624,,tufts_maske
+257,saglikli_rastgele,,37,1024,472,1168,624,,tufts_maske
+257,saglikli_rastgele,,47,416,464,560,624,,tufts_maske
+258,saglikli_rastgele,,17,448,360,544,528,,tufts_maske
+258,saglikli_rastgele,,32,840,560,880,696,,tufts_maske
+259,kacirilan,periapikal lezyon,33,880,536,936,680,,tufts_maske
+259,saglikli_rastgele,,17,432,384,520,536,,tufts_maske
+259,saglikli_rastgele,,47,440,536,560,704,,tufts_maske
+260,saglikli_rastgele,,16,520,240,632,464,,tufts_maske
+260,saglikli_rastgele,,46,464,446,616,648,,tufts_maske
+262,saglikli_rastgele,,33,832,440,912,640,,tufts_maske
+262,saglikli_rastgele,,43,648,464,736,664,,tufts_maske
+263,saglikli_rastgele,,16,488,352,576,512,,tufts_maske
+263,saglikli_rastgele,,32,840,496,888,656,,tufts_maske
+264,saglikli_rastgele,,26,1024,296,1104,472,,tufts_maske
+264,saglikli_rastgele,,34,872,480,936,664,,tufts_maske
+265,saglikli_rastgele,,24,912,320,968,488,,tufts_maske
+265,saglikli_rastgele,,48,440,480,520,560,,tufts_maske
+266,saglikli_rastgele,,36,992,464,1136,632,,tufts_maske
+266,saglikli_rastgele,,46,552,472,656,640,,tufts_maske
+267,saglikli_rastgele,,13,656,312,720,512,,tufts_maske
+267,saglikli_rastgele,,21,800,360,864,512,,tufts_maske
+269,saglikli_rastgele,,11,768,352,832,528,,tufts_maske
+269,saglikli_rastgele,,27,1096,312,1176,464,,tufts_maske
+270,saglikli_rastgele,,12,720,400,776,560,,tufts_maske
+270,saglikli_rastgele,,36,1008,536,1132,696,,tufts_maske
+271,yanlis_alarm,periapikal lezyon,46,579.4,464.9,699.8,667.6,0.413,model
+271,saglikli_rastgele,,15,584,248,656,376,,tufts_maske
+271,saglikli_rastgele,,44,672,568,736,672,,tufts_maske
+272,saglikli_rastgele,,21,816,312,880,504,,tufts_maske
+272,saglikli_rastgele,,22,872,320,928,496,,tufts_maske
+273,kacirilan,periapikal lezyon,24,904,216,968,400,,tufts_maske
+273,saglikli_rastgele,,33,848,456,920,672,,tufts_maske
+273,saglikli_rastgele,,48,240,432,376,568,,tufts_maske
+274,yanlis_alarm,periapikal lezyon,42,737.9,538.4,784.2,675.1,0.4763,model
+274,saglikli_rastgele,,11,752,368,816,536,,tufts_maske
+274,saglikli_rastgele,,47,440,512,536,608,,tufts_maske
+275,saglikli_rastgele,,21,792,328,848,480,,tufts_maske
+275,saglikli_rastgele,,22,840,344,880,480,,tufts_maske
+276,yanlis_alarm,periapikal lezyon,45,554.3,520.5,662.5,707,0.5805,model
+276,dogru,periapikal lezyon,22,855.8,307.8,914.6,538.6,0.4943,model
+276,saglikli_rastgele,,15,568,344,656,520,,tufts_maske
+276,saglikli_rastgele,,16,488,360,592,512,,tufts_maske
+277,kacirilan,periapikal lezyon,35,936,488,1024,656,,tufts_maske
+277,saglikli_rastgele,,24,928,272,984,456,,tufts_maske
+277,saglikli_rastgele,,34,912,480,968,680,,tufts_maske
+278,saglikli_rastgele,,15,584,344,640,512,,tufts_maske
+278,saglikli_rastgele,,26,1016,352,1096,520,,tufts_maske
+279,saglikli_rastgele,,27,1088,272,1176,464,,tufts_maske
+279,saglikli_rastgele,,42,728,504,776,640,,tufts_maske
+280,saglikli_rastgele,,35,995,528,1088,656,,tufts_maske
+280,saglikli_rastgele,,48,352,384,448,504,,tufts_maske
+281,yanlis_alarm,periapikal lezyon,28,1127.8,249.2,1175.1,439.6,0.3902,model
+281,kacirilan,periapikal lezyon,28,1096,272,1176,440,,tufts_maske
+281,saglikli_rastgele,,17,416,256,496,432,,tufts_maske
+281,saglikli_rastgele,,24,936,256,1000,440,,tufts_maske
+282,kacirilan,periapikal lezyon,38,1096,344,1240,456,,tufts_maske
+282,saglikli_rastgele,,14,648,176,704,360,,tufts_maske
+282,saglikli_rastgele,,42,712,352,760,496,,tufts_maske
+284,kacirilan,periapikal lezyon,28,1088,352,1160,488,,tufts_maske
+284,saglikli_rastgele,,14,616,368,680,520,,tufts_maske
+284,saglikli_rastgele,,15,576,360,648,512,,tufts_maske
+285,saglikli_rastgele,,34,912,544,984,680,,tufts_maske
+285,saglikli_rastgele,,42,744,560,800,672,,tufts_maske
+286,saglikli_rastgele,,13,680,288,744,488,,tufts_maske
+286,saglikli_rastgele,,21,816,328,872,488,,tufts_maske
+287,saglikli_rastgele,,22,848,360,896,536,,tufts_maske
+287,saglikli_rastgele,,31,808,544,848,664,,tufts_maske
+288,saglikli_rastgele,,15,552,288,608,472,,tufts_maske
+288,saglikli_rastgele,,24,952,312,1008,488,,tufts_maske
+289,yanlis_alarm,periapikal lezyon,,757.9,588.3,809.3,714.3,0.4178,model
+289,saglikli_rastgele,,32,840,592,864,680,,tufts_maske
+289,saglikli_rastgele,,42,776,592,800,688,,tufts_maske
+290,saglikli_rastgele,,13,736,336,800,512,,tufts_maske
+290,saglikli_rastgele,,33,848,560,888,696,,tufts_maske
+291,saglikli_rastgele,,13,664,328,728,528,,tufts_maske
+291,saglikli_rastgele,,31,816,536,864,680,,tufts_maske
+293,saglikli_rastgele,,23,904,264,968,432,,tufts_maske
+293,saglikli_rastgele,,43,672,456,744,592,,tufts_maske
+294,saglikli_rastgele,,17,512,376,576,520,,tufts_maske
+294,saglikli_rastgele,,45,632,536,688,694,,tufts_maske
+295,saglikli_rastgele,,11,776,352,832,519,,tufts_maske
+295,saglikli_rastgele,,15,600,336,664,488,,tufts_maske
+296,saglikli_rastgele,,15,648,320,704,488,,tufts_maske
+296,saglikli_rastgele,,31,808,536,840,648,,tufts_maske
+297,yanlis_alarm,periapikal lezyon,18,347.9,212.3,431.1,390.8,0.3733,model
+297,saglikli_rastgele,,22,864,280,912,440,,tufts_maske
+297,saglikli_rastgele,,36,1024,464,1120,616,,tufts_maske
+298,saglikli_rastgele,,43,712,504,768,680,,tufts_maske
+298,saglikli_rastgele,,46,504,480,648,632,,tufts_maske
+299,saglikli_rastgele,,25,984,312,1040,488,,tufts_maske
+299,saglikli_rastgele,,27,1097,312,1176,464,,tufts_maske
+300,yanlis_alarm,periapikal lezyon,41,780.6,531.9,844.1,762.9,0.4882,model
+300,yanlis_alarm,periapikal lezyon,32,873.1,542.2,930.8,757.5,0.4513,model
+300,saglikli_rastgele,,11,760,384,824,504,,tufts_maske
+300,saglikli_rastgele,,35,976,640,1032,712,,tufts_maske
+301,saglikli_rastgele,,32,848,528,896,664,,tufts_maske
+301,saglikli_rastgele,,47,472,480,600,616,,tufts_maske
+303,saglikli_rastgele,,15,568,336,632,480,,tufts_maske
+303,saglikli_rastgele,,21,800,296,856,480,,tufts_maske
+304,saglikli_rastgele,,15,528,304,592,472,,tufts_maske
+304,saglikli_rastgele,,16,448,288,536,464,,tufts_maske
+305,saglikli_rastgele,,18,464,320,536,440,,tufts_maske
+305,saglikli_rastgele,,27,1048,352,1128,504,,tufts_maske
+306,saglikli_rastgele,,37,1056,448,1168,576,,tufts_maske
+306,saglikli_rastgele,,43,736,480,776,640,,tufts_maske
+307,kacirilan,periapikal lezyon,47,336,488,456,624,,tufts_maske
+307,saglikli_rastgele,,13,616,288,704,496,,tufts_maske
+307,saglikli_rastgele,,43,672,488,736,680,,tufts_maske
+308,saglikli_rastgele,,16,512,296,600,432,,tufts_maske
+308,saglikli_rastgele,,32,856,440,896,576,,tufts_maske
+309,saglikli_rastgele,,23,896,288,944,472,,tufts_maske
+309,saglikli_rastgele,,42,752,480,784,616,,tufts_maske
+310,saglikli_rastgele,,32,856,520,896,672,,tufts_maske
+310,saglikli_rastgele,,33,896,528,952,696,,tufts_maske
+311,saglikli_rastgele,,12,728,384,784,488,,tufts_maske
+311,saglikli_rastgele,,25,1016,400,1072,488,,tufts_maske
+312,yanlis_alarm,periapikal lezyon,35,885.3,543.5,951.6,780.9,0.6543,model
+312,saglikli_rastgele,,14,624,357,704,464,,tufts_maske
+312,saglikli_rastgele,,22,896,336,960,472,,tufts_maske
+314,saglikli_rastgele,,45,600,488,664,632,,tufts_maske
+314,saglikli_rastgele,,47,432,440,536,584,,tufts_maske
+315,saglikli_rastgele,,21,808,360,864,512,,tufts_maske
+315,saglikli_rastgele,,43,704,520,760,704,,tufts_maske
+316,saglikli_rastgele,,11,752,344,808,496,,tufts_maske
+316,saglikli_rastgele,,27,1104,328,1200,472,,tufts_maske
+318,saglikli_rastgele,,27,1048,248,1144,368,,tufts_maske
+318,saglikli_rastgele,,32,832,520,872,648,,tufts_maske
+319,saglikli_rastgele,,11,760,392,808,544,,tufts_maske
+319,saglikli_rastgele,,15,616,384,672,536,,tufts_maske
+320,saglikli_rastgele,,17,432,368,512,504,,tufts_maske
+320,saglikli_rastgele,,26,1008,360,1088,520,,tufts_maske
+321,saglikli_rastgele,,14,648,320,728,496,,tufts_maske
+321,saglikli_rastgele,,45,584,544,680,728,,tufts_maske
+322,kacirilan,periapikal lezyon,34,856,416,944,568,,tufts_maske
+322,saglikli_rastgele,,23,864,208,928,352,,tufts_maske
+322,saglikli_rastgele,,32,792,432,840,584,,tufts_maske
+323,saglikli_rastgele,,27,1152,392,1248,528,,tufts_maske
+323,saglikli_rastgele,,33,896,512,960,672,,tufts_maske
+324,saglikli_rastgele,,31,808,480,856,632,,tufts_maske
+324,saglikli_rastgele,,36,1008,464,1120,656,,tufts_maske
+325,yanlis_alarm,periapikal lezyon,44,678,528.8,743.3,720.5,0.4186,model
+325,saglikli_rastgele,,25,984,376,1048,480,,tufts_maske
+325,saglikli_rastgele,,31,824,528,856,656,,tufts_maske
+328,saglikli_rastgele,,24,920,352,976,512,,tufts_maske
+328,saglikli_rastgele,,44,672,512,728,680,,tufts_maske
+329,dogru,periapikal lezyon,37,1034.4,423.5,1167,601.7,0.3645,model
+329,saglikli_rastgele,,27,1072,256,1160,416,,tufts_maske
+329,saglikli_rastgele,,31,808,464,840,600,,tufts_maske
+331,dogru,periapikal lezyon,45,560.2,453.3,662.9,661.9,0.8316,model
+331,saglikli_rastgele,,13,688,312,744,480,,tufts_maske
+331,saglikli_rastgele,,14,640,328,696,472,,tufts_maske
+332,saglikli_rastgele,,16,520,248,640,416,,tufts_maske
+332,saglikli_rastgele,,44,648,424,712,592,,tufts_maske
+333,dogru,periapikal lezyon,35,1045.6,546.1,1124.6,681.5,0.7901,model
+333,dogru,periapikal lezyon,38,1137.4,494.7,1267.1,626.4,0.7305,model
+333,saglikli_rastgele,,18,392,360,456,496,,tufts_maske
+333,saglikli_rastgele,,41,784,544,816,672,,tufts_maske
+334,kacirilan,periapikal lezyon,31,864,512,928,616,,tufts_maske
+334,saglikli_rastgele,,34,976,464,1056,640,,tufts_maske
+334,saglikli_rastgele,,42,800,544,840,624,,tufts_maske
+335,saglikli_rastgele,,13,664,264,736,488,,tufts_maske
+335,saglikli_rastgele,,15,560,272,632,472,,tufts_maske
+336,kacirilan,periapikal lezyon,31,808,512,864,600,,tufts_maske
+336,saglikli_rastgele,,33,880,480,936,648,,tufts_maske
+336,saglikli_rastgele,,43,680,480,736,640,,tufts_maske
+337,saglikli_rastgele,,12,712,312,776,488,,tufts_maske
+337,saglikli_rastgele,,27,1088,304,1160,464,,tufts_maske
+338,saglikli_rastgele,,23,880,320,936,496,,tufts_maske
+338,saglikli_rastgele,,43,680,488,736,672,,tufts_maske
+340,saglikli_rastgele,,16,512,304,616,472,,tufts_maske
+340,saglikli_rastgele,,37,1096,464,1200,632,,tufts_maske
+341,dogru,periapikal lezyon,46,475.7,477.6,598,648.7,0.8254,model
+341,saglikli_rastgele,,14,608,328,672,448,,tufts_maske
+341,saglikli_rastgele,,32,840,504,904,648,,tufts_maske
+342,saglikli_rastgele,,17,456,240,544,408,,tufts_maske
+342,saglikli_rastgele,,28,1144,216,1224,408,,tufts_maske
+343,saglikli_rastgele,,43,688,480,744,640,,tufts_maske
+343,saglikli_rastgele,,44,664,560,712,672,,tufts_maske
+344,saglikli_rastgele,,18,400,224,480,392,,tufts_maske
+344,saglikli_rastgele,,36,984,424,1112,616,,tufts_maske
+345,saglikli_rastgele,,42,752,560,784,664,,tufts_maske
+345,saglikli_rastgele,,43,704,544,744,648,,tufts_maske
+346,saglikli_rastgele,,11,768,352,824,520,,tufts_maske
+346,saglikli_rastgele,,43,712,512,760,648,,tufts_maske
+347,kacirilan,periapikal lezyon,28,1136,288,1216,432,,tufts_maske
+347,saglikli_rastgele,,26,1024,312,1096,472,,tufts_maske
+347,saglikli_rastgele,,46,528,464,664,640,,tufts_maske
+348,saglikli_rastgele,,13,664,344,720,512,,tufts_maske
+348,saglikli_rastgele,,35,968,528,1032,680,,tufts_maske
+349,saglikli_rastgele,,31,800,480,832,632,,tufts_maske
+349,saglikli_rastgele,,43,672,480,744,696,,tufts_maske
+350,saglikli_rastgele,,14,688,464,728,576,,tufts_maske
+350,saglikli_rastgele,,17,544,440,624,560,,tufts_maske
+351,saglikli_rastgele,,15,576,360,632,512,,tufts_maske
+351,saglikli_rastgele,,48,400,552,488,640,,tufts_maske
+352,yanlis_alarm,periapikal lezyon,,873,623,929,766.9,0.625,model
+352,saglikli_rastgele,,33,873,632,920,760,,tufts_maske
+352,saglikli_rastgele,,43,736,640,784,768,,tufts_maske
+353,saglikli_rastgele,,22,840,336,896,496,,tufts_maske
+353,saglikli_rastgele,,41,768,512,808,640,,tufts_maske
+354,saglikli_rastgele,,27,1032,336,1104,488,,tufts_maske
+354,saglikli_rastgele,,35,952,528,1064,688,,tufts_maske
+355,dogru,periapikal lezyon,36,990,480.8,1103.8,659,0.795,model
+355,saglikli_rastgele,,17,432,352,520,512,,tufts_maske
+355,saglikli_rastgele,,21,808,296,880,480,,tufts_maske
+356,kacirilan,periapikal lezyon,11,768,376,832,528,,tufts_maske
+356,saglikli_rastgele,,22,896,440,952,520,,tufts_maske
+356,saglikli_rastgele,,31,848,520,896,584,,tufts_maske
+357,saglikli_rastgele,,13,624,264,704,456,,tufts_maske
+357,saglikli_rastgele,,34,920,472,984,632,,tufts_maske
+358,saglikli_rastgele,,15,600,328,664,488,,tufts_maske
+358,saglikli_rastgele,,44,672,496,728,664,,tufts_maske
+359,yanlis_alarm,periapikal lezyon,45,602.9,490.3,708.3,674,0.4895,model
+359,kacirilan,periapikal lezyon,47,456,480,552,632,,tufts_maske
+359,saglikli_rastgele,,11,792,320,848,488,,tufts_maske
+359,saglikli_rastgele,,25,1016,353,1072,504,,tufts_maske
+360,kacirilan,periapikal lezyon,,1030,617,1162,695,,tufts_maske
+360,saglikli_rastgele,,23,904,296,968,472,,tufts_maske
+360,saglikli_rastgele,,32,808,472,856,608,,tufts_maske
+361,kacirilan,periapikal lezyon,47,360,408,512,568,,tufts_maske
+361,saglikli_rastgele,,26,1032,272,1112,448,,tufts_maske
+361,saglikli_rastgele,,31,800,488,840,624,,tufts_maske
+362,saglikli_rastgele,,21,816,320,888,480,,tufts_maske
+362,saglikli_rastgele,,34,928,504,992,680,,tufts_maske
+363,saglikli_rastgele,,11,728,264,808,448,,tufts_maske
+363,saglikli_rastgele,,26,1056,312,1152,480,,tufts_maske
+364,saglikli_rastgele,,22,880,320,944,448,,tufts_maske
+364,saglikli_rastgele,,43,704,464,760,656,,tufts_maske
+365,saglikli_rastgele,,14,648,360,776,552,,tufts_maske
+365,saglikli_rastgele,,15,632,504,696,560,,tufts_maske
+366,kacirilan,periapikal lezyon,13,672,328,736,512,,tufts_maske
+366,saglikli_rastgele,,25,976,328,1048,480,,tufts_maske
+366,saglikli_rastgele,,46,480,504,632,656,,tufts_maske
+367,saglikli_rastgele,,37,1120,496,1224,592,,tufts_maske
+367,saglikli_rastgele,,46,512,464,632,608,,tufts_maske
+368,saglikli_rastgele,,42,720,512,776,624,,tufts_maske
+368,saglikli_rastgele,,43,656,496,744,648,,tufts_maske
+369,kacirilan,periapikal lezyon,11,736,352,800,512,,tufts_maske
+369,kacirilan,periapikal lezyon,46,496,504,616,648,,tufts_maske
+369,saglikli_rastgele,,14,600,360,664,496,,tufts_maske
+369,saglikli_rastgele,,25,976,336,1032,488,,tufts_maske
+370,saglikli_rastgele,,35,952,544,1016,688,,tufts_maske
+370,saglikli_rastgele,,43,688,520,744,696,,tufts_maske
+371,saglikli_rastgele,,27,1096,248,1168,416,,tufts_maske
+371,saglikli_rastgele,,48,392,424,512,512,,tufts_maske
+372,saglikli_rastgele,,12,712,352,768,520,,tufts_maske
+372,saglikli_rastgele,,22,864,360,912,520,,tufts_maske
+373,saglikli_rastgele,,27,1064,296,1144,424,,tufts_maske
+373,saglikli_rastgele,,38,1136,488,1216,592,,tufts_maske
+374,saglikli_rastgele,,35,936,400,1016,568,,tufts_maske
+374,saglikli_rastgele,,44,656,409,720,584,,tufts_maske
+375,saglikli_rastgele,,33,832,472,880,648,,tufts_maske
+375,saglikli_rastgele,,46,528,496,584,648,,tufts_maske
+376,saglikli_rastgele,,15,592,360,672,456,,tufts_maske
+376,saglikli_rastgele,,46,496,512,632,664,,tufts_maske
+377,saglikli_rastgele,,11,752,296,816,480,,tufts_maske
+377,saglikli_rastgele,,22,864,288,920,472,,tufts_maske
+378,saglikli_rastgele,,41,776,488,816,640,,tufts_maske
+378,saglikli_rastgele,,47,392,448,520,616,,tufts_maske
+379,saglikli_rastgele,,15,552,336,616,472,,tufts_maske
+379,saglikli_rastgele,,47,392,456,520,568,,tufts_maske
+380,saglikli_rastgele,,16,512,256,600,440,,tufts_maske
+380,saglikli_rastgele,,47,456,449,568,632,,tufts_maske
+381,saglikli_rastgele,,13,592,264,672,480,,tufts_maske
+381,saglikli_rastgele,,37,1128,496,1240,664,,tufts_maske
+382,kacirilan,periapikal lezyon,46,472,440,576,592,,tufts_maske
+382,saglikli_rastgele,,13,632,240,712,432,,tufts_maske
+382,saglikli_rastgele,,16,440,280,544,432,,tufts_maske
+383,kacirilan,periapikal lezyon,43,696,344,752,520,,tufts_maske
+383,saglikli_rastgele,,13,664,168,728,352,,tufts_maske
+383,saglikli_rastgele,,38,1200,312,1328,456,,tufts_maske
+385,kacirilan,periapikal lezyon,28,1160,264,1240,392,,tufts_maske
+385,saglikli_rastgele,,11,744,280,808,480,,tufts_maske
+385,saglikli_rastgele,,42,728,472,784,608,,tufts_maske
+386,saglikli_rastgele,,24,952,328,1016,480,,tufts_maske
+386,saglikli_rastgele,,31,800,512,848,664,,tufts_maske
+387,saglikli_rastgele,,24,904,336,960,480,,tufts_maske
+387,saglikli_rastgele,,26,968,304,1064,456,,tufts_maske
+388,saglikli_rastgele,,25,984,336,1048,504,,tufts_maske
+388,saglikli_rastgele,,26,1032,328,1112,496,,tufts_maske
+389,saglikli_rastgele,,23,904,312,976,512,,tufts_maske
+389,saglikli_rastgele,,24,952,344,1008,512,,tufts_maske
+390,saglikli_rastgele,,18,376,288,448,472,,tufts_maske
+390,saglikli_rastgele,,42,736,488,776,616,,tufts_maske
+391,saglikli_rastgele,,26,1016,304,1112,456,,tufts_maske
+391,saglikli_rastgele,,41,768,528,800,664,,tufts_maske
+392,saglikli_rastgele,,33,888,472,936,536,,tufts_maske
+392,saglikli_rastgele,,43,696,464,752,536,,tufts_maske
+393,kacirilan,periapikal lezyon,11,768,344,840,512,,tufts_maske
+393,saglikli_rastgele,,25,1008,320,1072,488,,tufts_maske
+393,saglikli_rastgele,,34,960,504,1016,656,,tufts_maske
+394,saglikli_rastgele,,27,1032,280,1120,408,,tufts_maske
+394,saglikli_rastgele,,46,520,480,648,648,,tufts_maske
+395,saglikli_rastgele,,41,760,584,808,720,,tufts_maske
+395,saglikli_rastgele,,44,632,648,688,728,,tufts_maske
+396,yanlis_alarm,periapikal lezyon,41,765.1,500.5,801.9,650.4,0.9,model
+396,yanlis_alarm,periapikal lezyon,45,601.1,477.4,664.4,641.8,0.8105,model
+396,saglikli_rastgele,,13,672,296,728,480,,tufts_maske
+396,saglikli_rastgele,,31,792,496,832,616,,tufts_maske
+397,saglikli_rastgele,,18,408,264,512,384,,tufts_maske
+397,saglikli_rastgele,,42,728,512,792,656,,tufts_maske
+398,saglikli_rastgele,,17,496,360,560,520,,tufts_maske
+398,saglikli_rastgele,,24,920,368,976,528,,tufts_maske
+399,kacirilan,periapikal lezyon,18,400,336,512,496,,tufts_maske
+399,saglikli_rastgele,,24,936,336,1000,520,,tufts_maske
+399,saglikli_rastgele,,41,784,536,824,704,,tufts_maske
+400,kacirilan,periapikal lezyon,46,400,464,544,608,,tufts_maske
+400,saglikli_rastgele,,31,760,536,800,648,,tufts_maske
+400,saglikli_rastgele,,32,792,528,840,656,,tufts_maske
+401,saglikli_rastgele,,34,920,520,992,680,,tufts_maske
+401,saglikli_rastgele,,42,720,512,776,680,,tufts_maske
+402,saglikli_rastgele,,22,880,328,936,496,,tufts_maske
+402,saglikli_rastgele,,36,1048,456,1176,632,,tufts_maske
+403,saglikli_rastgele,,24,912,360,960,512,,tufts_maske
+403,saglikli_rastgele,,44,696,552,736,680,,tufts_maske
+404,saglikli_rastgele,,37,1120,424,1224,576,,tufts_maske
+404,saglikli_rastgele,,46,472,432,624,616,,tufts_maske
+406,kacirilan,periapikal lezyon,36,992,456,1136,616,,tufts_maske
+406,saglikli_rastgele,,16,536,312,624,464,,tufts_maske
+406,saglikli_rastgele,,21,800,312,856,504,,tufts_maske
+407,saglikli_rastgele,,22,848,296,896,472,,tufts_maske
+407,saglikli_rastgele,,48,328,472,456,600,,tufts_maske
+408,kacirilan,periapikal lezyon,11,800,248,856,448,,tufts_maske
+408,saglikli_rastgele,,26,992,256,1056,456,,tufts_maske
+408,saglikli_rastgele,,47,480,432,592,584,,tufts_maske
+409,saglikli_rastgele,,21,808,384,872,528,,tufts_maske
+409,saglikli_rastgele,,45,608,512,680,672,,tufts_maske
+410,saglikli_rastgele,,21,832,328,896,496,,tufts_maske
+410,saglikli_rastgele,,47,408,480,520,648,,tufts_maske
+411,saglikli_rastgele,,33,824,528,864,632,,tufts_maske
+411,saglikli_rastgele,,43,696,528,744,640,,tufts_maske
+412,saglikli_rastgele,,27,1048,352,1136,496,,tufts_maske
+412,saglikli_rastgele,,41,768,536,808,656,,tufts_maske
+413,saglikli_rastgele,,28,1152,288,1200,424,,tufts_maske
+413,saglikli_rastgele,,43,664,504,728,672,,tufts_maske
+415,saglikli_rastgele,,32,848,448,888,600,,tufts_maske
+415,saglikli_rastgele,,34,920,456,968,632,,tufts_maske
+416,saglikli_rastgele,,21,816,280,888,480,,tufts_maske
+416,saglikli_rastgele,,24,960,328,1032,496,,tufts_maske
+418,saglikli_rastgele,,27,1048,320,1144,480,,tufts_maske
+418,saglikli_rastgele,,32,840,512,880,640,,tufts_maske
+419,saglikli_rastgele,,24,968,336,1032,512,,tufts_maske
+419,saglikli_rastgele,,27,1136,320,1224,496,,tufts_maske
+420,saglikli_rastgele,,24,944,336,1016,496,,tufts_maske
+420,saglikli_rastgele,,37,1096,480,1240,632,,tufts_maske
+421,saglikli_rastgele,,24,936,304,1016,488,,tufts_maske
+421,saglikli_rastgele,,33,872,496,928,680,,tufts_maske
+422,saglikli_rastgele,,16,496,288,584,448,,tufts_maske
+422,saglikli_rastgele,,23,904,256,976,480,,tufts_maske
+423,saglikli_rastgele,,27,1056,288,1136,456,,tufts_maske
+423,saglikli_rastgele,,46,521,472,632,624,,tufts_maske
+424,saglikli_rastgele,,23,872,312,928,480,,tufts_maske
+424,saglikli_rastgele,,24,912,328,960,472,,tufts_maske
+425,saglikli_rastgele,,17,480,256,576,368,,tufts_maske
+425,saglikli_rastgele,,21,824,328,896,504,,tufts_maske
+426,saglikli_rastgele,,32,832,488,872,608,,tufts_maske
+426,saglikli_rastgele,,45,600,440,680,608,,tufts_maske
+427,yanlis_alarm,periapikal lezyon,13,633.5,203.5,723.3,483.9,0.4759,model
+427,kacirilan,periapikal lezyon,37,1136,464,1264,616,,tufts_maske
+427,saglikli_rastgele,,24,1000,304,1064,488,,tufts_maske
+427,saglikli_rastgele,,31,832,512,880,656,,tufts_maske
+428,saglikli_rastgele,,12,720,305,760,472,,tufts_maske
+428,saglikli_rastgele,,24,920,304,984,472,,tufts_maske
+429,saglikli_rastgele,,35,952,512,1024,680,,tufts_maske
+429,saglikli_rastgele,,42,752,512,784,648,,tufts_maske
+430,saglikli_rastgele,,11,768,392,816,568,,tufts_maske
+430,saglikli_rastgele,,41,768,568,808,688,,tufts_maske
+431,kacirilan,periapikal lezyon,41,776,504,808,632,,tufts_maske
+431,saglikli_rastgele,,28,1064,272,1144,368,,tufts_maske
+431,saglikli_rastgele,,33,856,504,904,648,,tufts_maske
+432,saglikli_rastgele,,36,1016,456,1152,632,,tufts_maske
+432,saglikli_rastgele,,43,664,440,728,640,,tufts_maske
+433,saglikli_rastgele,,12,704,400,760,552,,tufts_maske
+433,saglikli_rastgele,,43,688,544,736,712,,tufts_maske
+434,saglikli_rastgele,,24,912,328,960,512,,tufts_maske
+434,saglikli_rastgele,,32,816,472,856,600,,tufts_maske
+435,saglikli_rastgele,,36,1000,496,1096,648,,tufts_maske
+435,saglikli_rastgele,,48,360,488,480,600,,tufts_maske
+436,saglikli_rastgele,,14,608,272,672,440,,tufts_maske
+436,saglikli_rastgele,,43,656,488,720,648,,tufts_maske
+437,saglikli_rastgele,,12,720,368,768,536,,tufts_maske
+437,saglikli_rastgele,,37,1088,520,1200,664,,tufts_maske
+438,saglikli_rastgele,,41,776,504,816,624,,tufts_maske
+438,saglikli_rastgele,,47,472,464,552,600,,tufts_maske
+439,kacirilan,periapikal lezyon,26,992,328,1136,496,,tufts_maske
+439,saglikli_rastgele,,34,872,448,936,616,,tufts_maske
+439,saglikli_rastgele,,42,704,440,744,592,,tufts_maske
+440,saglikli_rastgele,,46,544,392,664,560,,tufts_maske
+440,saglikli_rastgele,,48,400,344,512,464,,tufts_maske
+441,yanlis_alarm,periapikal lezyon,24,937.5,375.6,985.8,552.5,0.5992,model
+441,saglikli_rastgele,,12,752,360,800,528,,tufts_maske
+441,saglikli_rastgele,,17,512,392,600,576,,tufts_maske
+442,yanlis_alarm,periapikal lezyon,36,974.9,485.6,1109.6,650.7,0.4117,model
+442,saglikli_rastgele,,25,960,344,1016,496,,tufts_maske
+442,saglikli_rastgele,,35,928,504,1008,656,,tufts_maske
+443,saglikli_rastgele,,38,1176,480,1264,624,,tufts_maske
+443,saglikli_rastgele,,43,688,528,752,753,,tufts_maske
+444,kacirilan,periapikal lezyon,21,800,328,856,456,,tufts_maske
+444,saglikli_rastgele,,13,680,296,728,472,,tufts_maske
+444,saglikli_rastgele,,14,640,336,704,472,,tufts_maske
+445,saglikli_rastgele,,14,600,336,656,504,,tufts_maske
+445,saglikli_rastgele,,17,432,328,504,488,,tufts_maske
+446,saglikli_rastgele,,37,1016,473,1144,624,,tufts_maske
+446,saglikli_rastgele,,45,624,488,680,648,,tufts_maske
+447,saglikli_rastgele,,25,992,376,1064,448,,tufts_maske
+447,saglikli_rastgele,,43,720,472,760,656,,tufts_maske
+448,saglikli_rastgele,,12,728,336,776,496,,tufts_maske
+448,saglikli_rastgele,,16,520,296,616,472,,tufts_maske
+449,saglikli_rastgele,,21,808,369,888,552,,tufts_maske
+449,saglikli_rastgele,,43,648,552,728,688,,tufts_maske
+450,saglikli_rastgele,,38,1112,448,1224,584,,tufts_maske
+450,saglikli_rastgele,,41,792,488,840,600,,tufts_maske
+451,kacirilan,periapikal lezyon,38,1168,440,1264,592,,tufts_maske
+451,saglikli_rastgele,,13,656,328,720,528,,tufts_maske
+451,saglikli_rastgele,,15,552,328,624,496,,tufts_maske
+452,dogru,periapikal lezyon,36,1004.3,495,1109.6,653.1,0.5318,model
+452,saglikli_rastgele,,41,744,472,792,656,,tufts_maske
+452,saglikli_rastgele,,43,656,472,728,703,,tufts_maske
+453,kacirilan,periapikal lezyon,,716,262,796,326,,tufts_maske
+453,saglikli_rastgele,,36,992,512,1112,688,,tufts_maske
+453,saglikli_rastgele,,43,712,480,760,672,,tufts_maske
+454,saglikli_rastgele,,15,568,336,632,504,,tufts_maske
+454,saglikli_rastgele,,21,816,336,880,528,,tufts_maske
+455,saglikli_rastgele,,21,816,360,872,528,,tufts_maske
+455,saglikli_rastgele,,25,1000,344,1048,520,,tufts_maske
+456,kacirilan,periapikal lezyon,36,960,480,1096,616,,tufts_maske
+456,saglikli_rastgele,,25,968,328,1024,472,,tufts_maske
+456,saglikli_rastgele,,38,1128,440,1216,544,,tufts_maske
+457,saglikli_rastgele,,12,696,312,752,480,,tufts_maske
+457,saglikli_rastgele,,27,1104,304,1200,464,,tufts_maske
+458,saglikli_rastgele,,34,920,632,976,720,,tufts_maske
+458,saglikli_rastgele,,43,696,648,760,760,,tufts_maske
+460,saglikli_rastgele,,16,496,272,576,432,,tufts_maske
+460,saglikli_rastgele,,36,1056,440,1184,608,,tufts_maske
+461,saglikli_rastgele,,23,872,272,920,472,,tufts_maske
+461,saglikli_rastgele,,38,1136,488,1216,576,,tufts_maske
+462,kacirilan,periapikal lezyon,47,464,464,600,624,,tufts_maske
+462,saglikli_rastgele,,35,920,488,1000,664,,tufts_maske
+462,saglikli_rastgele,,41,768,504,808,624,,tufts_maske
+463,saglikli_rastgele,,17,472,280,576,456,,tufts_maske
+463,saglikli_rastgele,,44,616,512,712,672,,tufts_maske
+464,saglikli_rastgele,,31,800,496,864,616,,tufts_maske
+464,saglikli_rastgele,,48,264,400,400,536,,tufts_maske
+465,saglikli_rastgele,,34,896,544,952,688,,tufts_maske
+465,saglikli_rastgele,,43,736,560,784,680,,tufts_maske
+466,saglikli_rastgele,,12,720,288,776,448,,tufts_maske
+466,saglikli_rastgele,,25,984,296,1032,472,,tufts_maske
+467,saglikli_rastgele,,12,736,320,784,480,,tufts_maske
+467,saglikli_rastgele,,25,976,296,1040,464,,tufts_maske
+468,saglikli_rastgele,,11,760,320,816,464,,tufts_maske
+468,saglikli_rastgele,,44,664,472,720,608,,tufts_maske
+469,saglikli_rastgele,,13,696,360,744,512,,tufts_maske
+469,saglikli_rastgele,,26,992,360,1080,496,,tufts_maske
+470,saglikli_rastgele,,33,864,472,928,648,,tufts_maske
+470,saglikli_rastgele,,44,640,480,688,632,,tufts_maske
+471,saglikli_rastgele,,22,880,336,928,504,,tufts_maske
+471,saglikli_rastgele,,34,920,520,984,680,,tufts_maske
+472,saglikli_rastgele,,15,624,304,704,472,,tufts_maske
+472,saglikli_rastgele,,42,744,496,784,664,,tufts_maske
+473,saglikli_rastgele,,23,912,200,976,408,,tufts_maske
+473,saglikli_rastgele,,35,1032,448,1120,616,,tufts_maske
+474,saglikli_rastgele,,21,816,264,888,448,,tufts_maske
+474,saglikli_rastgele,,32,856,448,912,624,,tufts_maske
+475,saglikli_rastgele,,14,664,344,728,512,,tufts_maske
+475,saglikli_rastgele,,38,1160,520,1304,616,,tufts_maske
+476,saglikli_rastgele,,43,696,480,760,656,,tufts_maske
+476,saglikli_rastgele,,47,416,424,552,568,,tufts_maske
+477,kacirilan,periapikal lezyon,47,552,488,624,560,,tufts_maske
+477,saglikli_rastgele,,32,832,544,872,672,,tufts_maske
+477,saglikli_rastgele,,44,712,512,776,672,,tufts_maske
+478,yanlis_alarm,periapikal lezyon,36,1114.6,455.7,1214.2,612.8,0.7792,model
+478,saglikli_rastgele,,21,800,368,880,536,,tufts_maske
+478,saglikli_rastgele,,37,1176,408,1304,552,,tufts_maske
+479,saglikli_rastgele,,23,976,320,1024,480,,tufts_maske
+479,saglikli_rastgele,,48,352,432,496,560,,tufts_maske
+480,kacirilan,periapikal lezyon,22,840,296,896,448,,tufts_maske
+480,kacirilan,periapikal lezyon,46,544,520,624,584,,tufts_maske
+480,saglikli_rastgele,,14,648,272,720,400,,tufts_maske
+480,saglikli_rastgele,,24,920,288,984,416,,tufts_maske
+481,saglikli_rastgele,,41,784,504,824,640,,tufts_maske
+481,saglikli_rastgele,,43,712,504,760,664,,tufts_maske
+482,saglikli_rastgele,,24,992,288,1056,496,,tufts_maske
+482,saglikli_rastgele,,32,816,496,864,624,,tufts_maske
+484,saglikli_rastgele,,14,656,304,712,488,,tufts_maske
+484,saglikli_rastgele,,16,536,312,616,472,,tufts_maske
+485,saglikli_rastgele,,14,584,336,664,496,,tufts_maske
+485,saglikli_rastgele,,22,944,338,1000,520,,tufts_maske
+486,saglikli_rastgele,,25,976,280,1040,440,,tufts_maske
+486,saglikli_rastgele,,46,520,400,656,560,,tufts_maske
+487,saglikli_rastgele,,31,800,504,856,672,,tufts_maske
+487,saglikli_rastgele,,43,592,496,672,704,,tufts_maske
+488,kacirilan,periapikal lezyon,37,1016,424,1128,568,,tufts_maske
+488,saglikli_rastgele,,23,832,312,896,472,,tufts_maske
+488,saglikli_rastgele,,33,824,464,880,616,,tufts_maske
+489,saglikli_rastgele,,36,1024,496,1136,656,,tufts_maske
+489,saglikli_rastgele,,47,440,488,520,632,,tufts_maske
+490,saglikli_rastgele,,43,680,512,744,688,,tufts_maske
+490,saglikli_rastgele,,45,568,504,648,672,,tufts_maske
+491,kacirilan,periapikal lezyon,17,488,256,584,416,,tufts_maske
+491,saglikli_rastgele,,13,656,248,728,440,,tufts_maske
+491,saglikli_rastgele,,32,808,456,856,592,,tufts_maske
+492,saglikli_rastgele,,21,808,328,856,520,,tufts_maske
+492,saglikli_rastgele,,34,888,512,952,696,,tufts_maske
+493,saglikli_rastgele,,24,904,432,952,496,,tufts_maske
+493,saglikli_rastgele,,34,904,616,984,712,,tufts_maske
+494,saglikli_rastgele,,12,736,360,784,520,,tufts_maske
+494,saglikli_rastgele,,35,928,504,1016,664,,tufts_maske
+495,saglikli_rastgele,,21,784,248,848,440,,tufts_maske
+495,saglikli_rastgele,,47,376,440,528,632,,tufts_maske
+496,yanlis_alarm,periapikal lezyon,33,908.3,526.5,971.6,675.7,0.3564,model
+496,saglikli_rastgele,,31,848,432,896,608,,tufts_maske
+496,saglikli_rastgele,,42,768,472,832,632,,tufts_maske
+497,saglikli_rastgele,,16,528,344,624,488,,tufts_maske
+497,saglikli_rastgele,,48,376,472,504,600,,tufts_maske
+498,saglikli_rastgele,,22,880,296,944,472,,tufts_maske
+498,saglikli_rastgele,,47,352,448,520,616,,tufts_maske
+499,saglikli_rastgele,,33,888,472,944,616,,tufts_maske
+499,saglikli_rastgele,,35,984,456,1048,624,,tufts_maske
+500,saglikli_rastgele,,31,816,504,864,640,,tufts_maske
+500,saglikli_rastgele,,47,400,480,536,632,,tufts_maske
+502,saglikli_rastgele,,14,632,360,688,512,,tufts_maske
+502,saglikli_rastgele,,31,824,552,872,672,,tufts_maske
+504,saglikli_rastgele,,41,784,496,816,632,,tufts_maske
+504,saglikli_rastgele,,44,624,496,704,664,,tufts_maske
+505,saglikli_rastgele,,25,960,328,1016,496,,tufts_maske
+505,saglikli_rastgele,,45,616,504,672,664,,tufts_maske
+506,saglikli_rastgele,,13,640,272,704,488,,tufts_maske
+506,saglikli_rastgele,,26,1040,296,1128,456,,tufts_maske
+507,saglikli_rastgele,,11,776,304,824,472,,tufts_maske
+507,saglikli_rastgele,,25,952,328,1000,496,,tufts_maske
+508,saglikli_rastgele,,17,480,352,568,496,,tufts_maske
+508,saglikli_rastgele,,22,880,392,912,496,,tufts_maske
+509,saglikli_rastgele,,25,960,368,1032,456,,tufts_maske
+509,saglikli_rastgele,,46,544,512,640,664,,tufts_maske
+510,saglikli_rastgele,,37,1104,456,1216,592,,tufts_maske
+510,saglikli_rastgele,,47,432,440,544,576,,tufts_maske
+511,saglikli_rastgele,,15,600,336,664,512,,tufts_maske
+511,saglikli_rastgele,,22,840,352,896,520,,tufts_maske
+512,saglikli_rastgele,,37,1096,432,1240,606,,tufts_maske
+512,saglikli_rastgele,,46,480,424,624,592,,tufts_maske
+513,kacirilan,periapikal lezyon,25,952,272,1048,440,,tufts_maske
+513,saglikli_rastgele,,11,752,248,824,448,,tufts_maske
+513,saglikli_rastgele,,33,872,408,944,632,,tufts_maske
+514,saglikli_rastgele,,22,840,336,888,496,,tufts_maske
+514,saglikli_rastgele,,35,976,528,1056,680,,tufts_maske
+516,saglikli_rastgele,,43,728,504,792,688,,tufts_maske
+516,saglikli_rastgele,,48,328,480,472,608,,tufts_maske
+518,saglikli_rastgele,,16,488,344,584,496,,tufts_maske
+518,saglikli_rastgele,,27,1120,312,1208,472,,tufts_maske
+519,saglikli_rastgele,,15,600,328,680,400,,tufts_maske
+519,saglikli_rastgele,,43,688,608,768,704,,tufts_maske
+521,saglikli_rastgele,,13,656,312,712,504,,tufts_maske
+521,saglikli_rastgele,,46,560,512,672,680,,tufts_maske
+522,saglikli_rastgele,,36,1048,456,1160,624,,tufts_maske
+522,saglikli_rastgele,,42,744,472,784,616,,tufts_maske
+523,saglikli_rastgele,,21,776,344,840,512,,tufts_maske
+523,saglikli_rastgele,,48,392,464,480,592,,tufts_maske
+524,saglikli_rastgele,,28,1088,320,1168,480,,tufts_maske
+524,saglikli_rastgele,,42,744,496,792,648,,tufts_maske
+525,saglikli_rastgele,,15,568,336,632,504,,tufts_maske
+525,saglikli_rastgele,,17,440,320,520,464,,tufts_maske
+527,kacirilan,periapikal lezyon,47,392,480,512,624,,tufts_maske
+527,saglikli_rastgele,,21,736,312,800,488,,tufts_maske
+527,saglikli_rastgele,,43,664,504,728,664,,tufts_maske
+529,saglikli_rastgele,,17,464,296,560,472,,tufts_maske
+529,saglikli_rastgele,,43,680,488,752,656,,tufts_maske
+530,kacirilan,periapikal lezyon,46,496,504,608,600,,tufts_maske
+530,saglikli_rastgele,,36,968,496,1096,672,,tufts_maske
+530,saglikli_rastgele,,42,760,488,808,688,,tufts_maske
+531,dogru,periapikal lezyon,48,353.8,493.5,501.9,671.3,0.5383,model
+531,saglikli_rastgele,,14,576,312,640,480,,tufts_maske
+531,saglikli_rastgele,,26,1032,312,1136,512,,tufts_maske
+532,kacirilan,periapikal lezyon,42,712,456,776,640,,tufts_maske
+532,saglikli_rastgele,,15,560,248,616,464,,tufts_maske
+532,saglikli_rastgele,,36,992,472,1096,688,,tufts_maske
+533,saglikli_rastgele,,21,808,352,856,520,,tufts_maske
+533,saglikli_rastgele,,42,752,512,792,640,,tufts_maske
+534,saglikli_rastgele,,22,856,352,912,512,,tufts_maske
+534,saglikli_rastgele,,43,680,504,744,664,,tufts_maske
+535,kacirilan,periapikal lezyon,22,872,328,912,456,,tufts_maske
+535,saglikli_rastgele,,32,864,528,904,664,,tufts_maske
+535,saglikli_rastgele,,34,936,528,992,667,,tufts_maske
+536,kacirilan,periapikal lezyon,37,1080,488,1216,656,,tufts_maske
+536,saglikli_rastgele,,13,624,288,696,504,,tufts_maske
+536,saglikli_rastgele,,41,728,496,800,680,,tufts_maske
+537,saglikli_rastgele,,28,1032,336,1096,456,,tufts_maske
+537,saglikli_rastgele,,34,872,512,928,664,,tufts_maske
+538,saglikli_rastgele,,23,904,312,968,504,,tufts_maske
+538,saglikli_rastgele,,45,608,496,672,664,,tufts_maske
+539,saglikli_rastgele,,23,880,296,936,432,,tufts_maske
+539,saglikli_rastgele,,43,712,504,760,656,,tufts_maske
+540,saglikli_rastgele,,22,864,440,928,560,,tufts_maske
+540,saglikli_rastgele,,26,1080,320,1168,560,,tufts_maske
+541,yanlis_alarm,periapikal lezyon,43,744.8,561,796.3,778.6,0.5789,model
+541,saglikli_rastgele,,23,928,312,992,440,,tufts_maske
+541,saglikli_rastgele,,25,1008,376,1056,456,,tufts_maske
+542,kacirilan,periapikal lezyon,15,600,344,656,456,,tufts_maske
+542,saglikli_rastgele,,27,1080,336,1152,488,,tufts_maske
+542,saglikli_rastgele,,36,1000,496,1112,664,,tufts_maske
+543,saglikli_rastgele,,35,928,488,1000,648,,tufts_maske
+543,saglikli_rastgele,,43,704,488,752,672,,tufts_maske
+544,saglikli_rastgele,,33,856,512,928,704,,tufts_maske
+544,saglikli_rastgele,,44,624,514,680,688,,tufts_maske
+545,dogru,periapikal lezyon,46,489.7,499.9,612.3,680.2,0.3858,model
+545,saglikli_rastgele,,11,760,304,824,496,,tufts_maske
+545,saglikli_rastgele,,23,912,288,968,496,,tufts_maske
+546,saglikli_rastgele,,36,1072,488,1200,680,,tufts_maske
+546,saglikli_rastgele,,41,752,448,808,608,,tufts_maske
+547,saglikli_rastgele,,41,792,480,832,600,,tufts_maske
+547,saglikli_rastgele,,42,752,480,808,616,,tufts_maske
+548,saglikli_rastgele,,41,768,520,808,640,,tufts_maske
+548,saglikli_rastgele,,43,696,512,744,672,,tufts_maske
+549,saglikli_rastgele,,33,904,600,976,744,,tufts_maske
+549,saglikli_rastgele,,36,1032,448,1144,616,,tufts_maske
+550,saglikli_rastgele,,14,632,288,712,424,,tufts_maske
+550,saglikli_rastgele,,23,984,304,1064,495,,tufts_maske
+551,kacirilan,periapikal lezyon,24,912,360,976,520,,tufts_maske
+551,saglikli_rastgele,,17,440,320,520,472,,tufts_maske
+551,saglikli_rastgele,,38,1144,536,1304,632,,tufts_maske
+552,saglikli_rastgele,,22,848,384,912,520,,tufts_maske
+552,saglikli_rastgele,,27,1104,360,1184,520,,tufts_maske
+553,saglikli_rastgele,,34,912,512,968,672,,tufts_maske
+553,saglikli_rastgele,,47,288,464,456,576,,tufts_maske
+554,kacirilan,periapikal lezyon,13,696,280,752,472,,tufts_maske
+554,saglikli_rastgele,,24,928,296,1000,464,,tufts_maske
+554,saglikli_rastgele,,33,880,424,928,616,,tufts_maske
+555,saglikli_rastgele,,17,448,312,528,464,,tufts_maske
+555,saglikli_rastgele,,22,864,344,912,504,,tufts_maske
+556,saglikli_rastgele,,32,848,448,896,616,,tufts_maske
+556,saglikli_rastgele,,43,712,440,768,632,,tufts_maske
+557,saglikli_rastgele,,35,960,528,1016,680,,tufts_maske
+557,saglikli_rastgele,,46,544,512,648,672,,tufts_maske
+558,saglikli_rastgele,,28,1112,344,1200,464,,tufts_maske
+558,saglikli_rastgele,,37,1048,496,1192,616,,tufts_maske
+559,saglikli_rastgele,,31,784,496,832,624,,tufts_maske
+559,saglikli_rastgele,,32,808,496,856,632,,tufts_maske
+560,saglikli_rastgele,,32,856,440,904,584,,tufts_maske
+560,saglikli_rastgele,,48,416,416,536,560,,tufts_maske
+561,kacirilan,periapikal lezyon,34,944,472,1008,656,,tufts_maske
+561,saglikli_rastgele,,22,848,328,904,440,,tufts_maske
+561,saglikli_rastgele,,23,888,224,952,448,,tufts_maske
+562,saglikli_rastgele,,24,920,192,1032,408,,tufts_maske
+562,saglikli_rastgele,,33,856,408,928,608,,tufts_maske
+563,saglikli_rastgele,,22,856,328,904,496,,tufts_maske
+563,saglikli_rastgele,,26,992,328,1072,488,,tufts_maske
+564,saglikli_rastgele,,24,944,304,992,456,,tufts_maske
+564,saglikli_rastgele,,35,992,488,1056,624,,tufts_maske
+565,dogru,periapikal lezyon,35,1002.1,482.4,1064,670.9,0.6162,model
+565,saglikli_rastgele,,46,456,480,576,664,,tufts_maske
+565,saglikli_rastgele,,47,376,464,504,632,,tufts_maske
+566,saglikli_rastgele,,12,680,320,728,464,,tufts_maske
+566,saglikli_rastgele,,22,808,312,864,456,,tufts_maske
+567,saglikli_rastgele,,27,1040,336,1120,480,,tufts_maske
+567,saglikli_rastgele,,37,1072,456,1200,576,,tufts_maske
+568,kacirilan,periapikal lezyon,44,640,496,696,624,,tufts_maske
+568,saglikli_rastgele,,24,968,368,1032,520,,tufts_maske
+568,saglikli_rastgele,,33,880,480,960,664,,tufts_maske
+569,kacirilan,periapikal lezyon,36,976,480,1080,632,,tufts_maske
+569,saglikli_rastgele,,25,968,328,1000,376,,tufts_maske
+569,saglikli_rastgele,,46,568,536,624,600,,tufts_maske
+570,saglikli_rastgele,,13,712,272,759,480,,tufts_maske
+570,saglikli_rastgele,,14,665,288,728,472,,tufts_maske
+571,yanlis_alarm,periapikal lezyon,35,927.1,509.2,1017.8,707.2,0.3764,model
+571,kacirilan,periapikal lezyon,46,536,496,680,664,,tufts_maske
+571,saglikli_rastgele,,17,448,320,552,472,,tufts_maske
+571,saglikli_rastgele,,35,928,512,1008,680,,tufts_maske
+572,saglikli_rastgele,,13,696,312,760,504,,tufts_maske
+572,saglikli_rastgele,,42,744,584,800,696,,tufts_maske
+573,kacirilan,periapikal lezyon,17,456,232,560,392,,tufts_maske
+573,saglikli_rastgele,,14,640,256,712,432,,tufts_maske
+573,saglikli_rastgele,,15,584,280,664,432,,tufts_maske
+574,saglikli_rastgele,,14,616,320,688,488,,tufts_maske
+574,saglikli_rastgele,,37,1104,464,1224,624,,tufts_maske
+575,kacirilan,periapikal lezyon,27,1200,376,1280,512,,tufts_maske
+575,saglikli_rastgele,,14,504,352,600,536,,tufts_maske
+575,saglikli_rastgele,,33,960,488,1032,672,,tufts_maske
+576,saglikli_rastgele,,25,1016,304,1064,440,,tufts_maske
+576,saglikli_rastgele,,26,1064,336,1112,464,,tufts_maske
+577,saglikli_rastgele,,24,928,328,984,496,,tufts_maske
+577,saglikli_rastgele,,44,648,512,704,679,,tufts_maske
+579,saglikli_rastgele,,18,320,296,424,456,,tufts_maske
+579,saglikli_rastgele,,42,752,488,808,648,,tufts_maske
+580,saglikli_rastgele,,23,880,232,976,352,,tufts_maske
+580,saglikli_rastgele,,46,496,488,608,656,,tufts_maske
+581,kacirilan,periapikal lezyon,37,1080,432,1184,584,,tufts_maske
+581,saglikli_rastgele,,27,1096,264,1192,432,,tufts_maske
+581,saglikli_rastgele,,31,824,416,864,584,,tufts_maske
+582,saglikli_rastgele,,44,640,440,704,568,,tufts_maske
+582,saglikli_rastgele,,48,360,368,472,496,,tufts_maske
+583,saglikli_rastgele,,21,792,384,848,544,,tufts_maske
+583,saglikli_rastgele,,26,984,400,1056,552,,tufts_maske
+584,saglikli_rastgele,,36,1016,528,1136,680,,tufts_maske
+584,saglikli_rastgele,,42,752,560,800,704,,tufts_maske
+585,saglikli_rastgele,,16,632,400,704,520,,tufts_maske
+585,saglikli_rastgele,,43,736,568,776,656,,tufts_maske
+586,kacirilan,periapikal lezyon,47,392,520,536,680,,tufts_maske
+586,saglikli_rastgele,,42,752,552,816,680,,tufts_maske
+586,saglikli_rastgele,,46,488,544,616,704,,tufts_maske
+587,dogru,periapikal lezyon,37,1143.1,469.2,1247,646.9,0.6758,model
+587,saglikli_rastgele,,23,920,272,1000,464,,tufts_maske
+587,saglikli_rastgele,,32,856,456,920,600,,tufts_maske
+588,kacirilan,periapikal lezyon,33,848,512,904,648,,tufts_maske
+588,saglikli_rastgele,,26,1008,352,1088,496,,tufts_maske
+588,saglikli_rastgele,,42,760,504,800,648,,tufts_maske
+589,kacirilan,periapikal lezyon,47,368,440,480,608,,tufts_maske
+589,saglikli_rastgele,,22,848,248,920,432,,tufts_maske
+589,saglikli_rastgele,,45,544,464,608,640,,tufts_maske
+590,yanlis_alarm,periapikal lezyon,13,692.1,300.3,760.6,488.6,0.4863,model
+590,saglikli_rastgele,,13,696,328,752,480,,tufts_maske
+590,saglikli_rastgele,,25,984,360,1032,504,,tufts_maske
+591,yanlis_alarm,periapikal lezyon,13,692.1,300.3,760.6,488.6,0.4863,model
+591,saglikli_rastgele,,15,624,368,688,512,,tufts_maske
+591,saglikli_rastgele,,27,1080,320,1160,464,,tufts_maske
+592,saglikli_rastgele,,21,808,328,864,496,,tufts_maske
+592,saglikli_rastgele,,36,992,512,1112,672,,tufts_maske
+593,kacirilan,periapikal lezyon,35,984,464,1056,608,,tufts_maske
+593,saglikli_rastgele,,21,824,296,888,448,,tufts_maske
+593,saglikli_rastgele,,27,1080,280,1144,432,,tufts_maske
+594,kacirilan,periapikal lezyon,16,528,368,608,520,,tufts_maske
+594,saglikli_rastgele,,23,888,280,960,424,,tufts_maske
+594,saglikli_rastgele,,25,976,344,1040,464,,tufts_maske
+595,saglikli_rastgele,,11,768,360,832,528,,tufts_maske
+595,saglikli_rastgele,,23,920,344,976,520,,tufts_maske
+596,saglikli_rastgele,,18,336,264,432,424,,tufts_maske
+596,saglikli_rastgele,,37,1088,504,1232,672,,tufts_maske
+597,saglikli_rastgele,,26,1032,288,1104,440,,tufts_maske
+597,saglikli_rastgele,,34,952,480,1016,656,,tufts_maske
+598,saglikli_rastgele,,14,640,320,728,440,,tufts_maske
+598,saglikli_rastgele,,23,904,288,968,440,,tufts_maske
+599,saglikli_rastgele,,17,440,312,520,456,,tufts_maske
+599,saglikli_rastgele,,27,1088,320,1176,456,,tufts_maske
+600,saglikli_rastgele,,24,960,304,1024,480,,tufts_maske
+600,saglikli_rastgele,,44,664,464,720,624,,tufts_maske
+602,saglikli_rastgele,,13,672,320,752,488,,tufts_maske
+602,saglikli_rastgele,,43,704,512,752,688,,tufts_maske
+603,saglikli_rastgele,,23,888,296,952,472,,tufts_maske
+603,saglikli_rastgele,,41,776,488,816,632,,tufts_maske
+604,kacirilan,periapikal lezyon,48,320,480,456,600,,tufts_maske
+604,saglikli_rastgele,,21,816,312,888,464,,tufts_maske
+604,saglikli_rastgele,,23,928,288,1008,456,,tufts_maske
+605,saglikli_rastgele,,31,800,528,840,664,,tufts_maske
+605,saglikli_rastgele,,37,1088,520,1176,608,,tufts_maske
+606,saglikli_rastgele,,16,568,272,648,416,,tufts_maske
+606,saglikli_rastgele,,32,824,480,864,616,,tufts_maske
+607,saglikli_rastgele,,43,704,408,768,584,,tufts_maske
+607,saglikli_rastgele,,47,432,368,552,544,,tufts_maske
+608,saglikli_rastgele,,26,1064,304,1136,464,,tufts_maske
+608,saglikli_rastgele,,31,824,488,872,608,,tufts_maske
+609,saglikli_rastgele,,46,528,464,648,616,,tufts_maske
+609,saglikli_rastgele,,47,464,440,584,568,,tufts_maske
+610,saglikli_rastgele,,43,688,568,744,744,,tufts_maske
+610,saglikli_rastgele,,45,600,521,664,672,,tufts_maske
+611,saglikli_rastgele,,23,848,320,904,496,,tufts_maske
+611,saglikli_rastgele,,24,888,320,952,456,,tufts_maske
+613,saglikli_rastgele,,17,416,320,504,472,,tufts_maske
+613,saglikli_rastgele,,26,1048,320,1136,488,,tufts_maske
+614,yanlis_alarm,periapikal lezyon,31,843.7,444.4,890.8,636.1,0.8849,model
+614,saglikli_rastgele,,31,808,440,848,576,,tufts_maske
+614,saglikli_rastgele,,43,664,432,744,624,,tufts_maske
+615,saglikli_rastgele,,14,712,360,752,512,,tufts_maske
+615,saglikli_rastgele,,36,888,520,984,672,,tufts_maske
+616,saglikli_rastgele,,11,760,328,832,512,,tufts_maske
+616,saglikli_rastgele,,44,640,488,712,656,,tufts_maske
+617,kacirilan,periapikal lezyon,27,1112,312,1200,456,,tufts_maske
+617,saglikli_rastgele,,43,656,472,712,640,,tufts_maske
+617,saglikli_rastgele,,44,600,464,672,600,,tufts_maske
+618,kacirilan,periapikal lezyon,17,424,360,512,528,,tufts_maske
+618,saglikli_rastgele,,23,840,296,912,488,,tufts_maske
+618,saglikli_rastgele,,31,752,456,792,608,,tufts_maske
+619,saglikli_rastgele,,11,776,280,832,440,,tufts_maske
+619,saglikli_rastgele,,14,640,288,712,448,,tufts_maske
+620,kacirilan,periapikal lezyon,,405,543,431,583,,tufts_maske
+620,saglikli_rastgele,,22,808,336,856,480,,tufts_maske
+620,saglikli_rastgele,,31,768,504,808,608,,tufts_maske
+621,saglikli_rastgele,,24,936,344,1030,504,,tufts_maske
+621,saglikli_rastgele,,44,672,496,736,656,,tufts_maske
+622,saglikli_rastgele,,21,808,328,872,472,,tufts_maske
+622,saglikli_rastgele,,32,840,496,888,608,,tufts_maske
+623,saglikli_rastgele,,31,800,520,840,640,,tufts_maske
+623,saglikli_rastgele,,34,912,512,984,680,,tufts_maske
+624,saglikli_rastgele,,18,392,312,488,464,,tufts_maske
+624,saglikli_rastgele,,35,960,528,1016,673,,tufts_maske
+625,saglikli_rastgele,,23,912,272,968,480,,tufts_maske
+625,saglikli_rastgele,,36,1000,464,1120,632,,tufts_maske
+626,kacirilan,periapikal lezyon,16,520,304,576,416,,tufts_maske
+626,saglikli_rastgele,,26,960,296,1056,440,,tufts_maske
+626,saglikli_rastgele,,33,816,456,880,616,,tufts_maske
+627,saglikli_rastgele,,13,664,328,720,520,,tufts_maske
+627,saglikli_rastgele,,31,816,536,864,664,,tufts_maske
+628,saglikli_rastgele,,27,1080,288,1176,456,,tufts_maske
+628,saglikli_rastgele,,47,424,464,560,624,,tufts_maske
+629,saglikli_rastgele,,14,632,400,696,552,,tufts_maske
+629,saglikli_rastgele,,23,880,376,944,544,,tufts_maske
+630,saglikli_rastgele,,33,896,504,952,688,,tufts_maske
+630,saglikli_rastgele,,34,936,504,1024,656,,tufts_maske
+631,saglikli_rastgele,,17,472,338,560,504,,tufts_maske
+631,saglikli_rastgele,,35,952,512,1008,664,,tufts_maske
+632,saglikli_rastgele,,27,1080,224,1183,408,,tufts_maske
+632,saglikli_rastgele,,43,696,448,752,672,,tufts_maske
+633,saglikli_rastgele,,27,1080,320,1168,496,,tufts_maske
+633,saglikli_rastgele,,37,1072,496,1208,656,,tufts_maske
+634,saglikli_rastgele,,23,873,280,936,480,,tufts_maske
+634,saglikli_rastgele,,25,960,400,992,472,,tufts_maske
+635,dogru,periapikal lezyon,37,1014,394.8,1199.5,557.6,0.5893,model
+635,saglikli_rastgele,,43,688,416,736,584,,tufts_maske
+635,saglikli_rastgele,,46,504,408,608,576,,tufts_maske
+636,saglikli_rastgele,,13,680,288,752,432,,tufts_maske
+636,saglikli_rastgele,,33,864,664,952,784,,tufts_maske
+637,kacirilan,periapikal lezyon,32,848,528,896,696,,tufts_maske
+637,saglikli_rastgele,,17,496,296,600,456,,tufts_maske
+637,saglikli_rastgele,,35,952,512,1048,680,,tufts_maske
+638,saglikli_rastgele,,34,928,448,984,624,,tufts_maske
+638,saglikli_rastgele,,44,648,440,712,616,,tufts_maske
+639,saglikli_rastgele,,22,840,336,888,512,,tufts_maske
+639,saglikli_rastgele,,33,848,520,936,688,,tufts_maske
+640,saglikli_rastgele,,23,984,328,1080,488,,tufts_maske
+640,saglikli_rastgele,,27,1208,392,1288,552,,tufts_maske
+641,saglikli_rastgele,,23,896,312,968,496,,tufts_maske
+641,saglikli_rastgele,,41,792,496,824,600,,tufts_maske
+642,saglikli_rastgele,,17,440,240,528,408,,tufts_maske
+642,saglikli_rastgele,,42,744,480,792,656,,tufts_maske
+643,dogru,periapikal lezyon,46,526.3,527.7,643,673.8,0.6505,model
+643,dogru,periapikal lezyon,45,601.3,528.7,708.3,676.8,0.3925,model
+643,saglikli_rastgele,,23,904,313,976,520,,tufts_maske
+643,saglikli_rastgele,,32,864,512,912,632,,tufts_maske
+644,saglikli_rastgele,,45,616,432,704,616,,tufts_maske
+644,saglikli_rastgele,,46,512,424,640,600,,tufts_maske
+645,kacirilan,periapikal lezyon,47,432,496,552,656,,tufts_maske
+645,saglikli_rastgele,,25,1008,304,1072,480,,tufts_maske
+645,saglikli_rastgele,,44,672,488,744,688,,tufts_maske
+646,saglikli_rastgele,,11,728,272,792,440,,tufts_maske
+646,saglikli_rastgele,,13,600,264,696,456,,tufts_maske
+647,saglikli_rastgele,,11,768,360,824,520,,tufts_maske
+647,saglikli_rastgele,,25,968,320,1024,432,,tufts_maske
+648,kacirilan,periapikal lezyon,27,1056,328,1136,472,,tufts_maske
+648,saglikli_rastgele,,33,872,504,928,664,,tufts_maske
+648,saglikli_rastgele,,42,744,512,792,648,,tufts_maske
+649,saglikli_rastgele,,17,400,288,488,448,,tufts_maske
+649,saglikli_rastgele,,23,904,296,960,496,,tufts_maske
+650,kacirilan,periapikal lezyon,23,848,264,976,432,,tufts_maske
+650,saglikli_rastgele,,41,768,520,816,688,,tufts_maske
+650,saglikli_rastgele,,45,592,560,648,680,,tufts_maske
+651,yanlis_alarm,periapikal lezyon,31,774.1,401.5,830.1,591.8,0.8151,model
+651,kacirilan,periapikal lezyon,43,672,456,736,568,,tufts_maske
+651,saglikli_rastgele,,12,744,240,776,296,,tufts_maske
+651,saglikli_rastgele,,23,880,160,944,384,,tufts_maske
+652,saglikli_rastgele,,36,992,480,1112,656,,tufts_maske
+652,saglikli_rastgele,,42,728,520,776,664,,tufts_maske
+653,dogru,periapikal lezyon,36,1011.4,540.3,1144,726.3,0.7752,model
+653,kacirilan,periapikal lezyon,28,1144,352,1200,432,,tufts_maske
+653,saglikli_rastgele,,42,720,544,776,672,,tufts_maske
+653,saglikli_rastgele,,43,680,536,736,728,,tufts_maske
+654,saglikli_rastgele,,14,608,352,664,512,,tufts_maske
+654,saglikli_rastgele,,26,968,376,1064,520,,tufts_maske
+655,saglikli_rastgele,,31,800,496,840,656,,tufts_maske
+655,saglikli_rastgele,,46,536,496,632,664,,tufts_maske
+656,saglikli_rastgele,,21,808,272,872,456,,tufts_maske
+656,saglikli_rastgele,,35,968,464,1040,632,,tufts_maske
+657,saglikli_rastgele,,11,736,376,800,520,,tufts_maske
+657,saglikli_rastgele,,45,592,536,656,672,,tufts_maske
+658,saglikli_rastgele,,21,808,344,880,480,,tufts_maske
+658,saglikli_rastgele,,42,680,480,776,616,,tufts_maske
+659,saglikli_rastgele,,23,880,296,944,488,,tufts_maske
+659,saglikli_rastgele,,36,968,496,1104,672,,tufts_maske
+660,saglikli_rastgele,,32,824,456,864,576,,tufts_maske
+660,saglikli_rastgele,,44,640,432,704,584,,tufts_maske
+661,saglikli_rastgele,,11,736,272,816,448,,tufts_maske
+661,saglikli_rastgele,,17,336,312,424,448,,tufts_maske
+662,saglikli_rastgele,,13,679,320,728,488,,tufts_maske
+662,saglikli_rastgele,,48,416,464,472,536,,tufts_maske
+663,yanlis_alarm,periapikal lezyon,42,746.8,494,799,656,0.4657,model
+663,saglikli_rastgele,,26,1024,356,1096,496,,tufts_maske
+663,saglikli_rastgele,,44,672,484,728,616,,tufts_maske
+664,saglikli_rastgele,,18,408,360,488,512,,tufts_maske
+664,saglikli_rastgele,,35,960,496,1008,664,,tufts_maske
+665,saglikli_rastgele,,14,632,368,696,520,,tufts_maske
+665,saglikli_rastgele,,17,472,296,552,424,,tufts_maske
+667,saglikli_rastgele,,24,936,320,1000,456,,tufts_maske
+667,saglikli_rastgele,,25,984,352,1056,448,,tufts_maske
+670,saglikli_rastgele,,25,1000,328,1064,488,,tufts_maske
+670,saglikli_rastgele,,46,544,496,640,656,,tufts_maske
+672,yanlis_alarm,periapikal lezyon,44,669.8,512.1,719.1,690.4,0.4639,model
+672,saglikli_rastgele,,16,544,352,624,504,,tufts_maske
+672,saglikli_rastgele,,21,800,320,856,472,,tufts_maske
+673,saglikli_rastgele,,13,672,328,720,480,,tufts_maske
+673,saglikli_rastgele,,16,520,312,600,472,,tufts_maske
+674,saglikli_rastgele,,14,512,360,576,512,,tufts_maske
+674,saglikli_rastgele,,35,1056,512,1128,672,,tufts_maske
+675,saglikli_rastgele,,15,552,336,600,472,,tufts_maske
+675,saglikli_rastgele,,36,1016,480,1160,648,,tufts_maske
+676,saglikli_rastgele,,18,400,320,472,456,,tufts_maske
+676,saglikli_rastgele,,36,1024,440,1120,584,,tufts_maske
+677,saglikli_rastgele,,22,856,328,920,504,,tufts_maske
+677,saglikli_rastgele,,32,840,512,888,648,,tufts_maske
+678,yanlis_alarm,periapikal lezyon,45,519.3,505.6,567.7,659.7,0.35,model
+678,saglikli_rastgele,,43,673,496,744,672,,tufts_maske
+678,saglikli_rastgele,,46,520,504,560,648,,tufts_maske
+679,saglikli_rastgele,,13,648,296,720,488,,tufts_maske
+679,saglikli_rastgele,,41,784,480,824,624,,tufts_maske
+680,dogru,periapikal lezyon,36,1022.1,507.4,1151.1,678.5,0.8236,model
+680,dogru,periapikal lezyon,46,506.6,504.1,623.8,676.4,0.731,model
+680,saglikli_rastgele,,17,464,288,544,448,,tufts_maske
+680,saglikli_rastgele,,42,736,512,784,672,,tufts_maske
+681,saglikli_rastgele,,22,856,248,904,416,,tufts_maske
+681,saglikli_rastgele,,41,784,424,824,576,,tufts_maske
+682,saglikli_rastgele,,15,624,328,680,448,,tufts_maske
+682,saglikli_rastgele,,17,520,336,600,456,,tufts_maske
+683,saglikli_rastgele,,11,784,384,840,536,,tufts_maske
+683,saglikli_rastgele,,47,472,448,560,584,,tufts_maske
+684,kacirilan,periapikal lezyon,,487,591,525,662,,tufts_maske
+684,saglikli_rastgele,,37,1152,440,1264,608,,tufts_maske
+684,saglikli_rastgele,,41,744,448,800,592,,tufts_maske
+685,saglikli_rastgele,,21,800,272,936,440,,tufts_maske
+685,saglikli_rastgele,,44,568,480,640,648,,tufts_maske
+687,dogru,periapikal lezyon,43,701.1,399,757.3,611.5,0.5612,model
+687,saglikli_rastgele,,21,832,240,896,400,,tufts_maske
+687,saglikli_rastgele,,23,928,232,984,416,,tufts_maske
+688,saglikli_rastgele,,11,744,320,824,504,,tufts_maske
+688,saglikli_rastgele,,41,776,496,832,640,,tufts_maske
+690,kacirilan,periapikal lezyon,46,520,496,640,663,,tufts_maske
+690,saglikli_rastgele,,13,688,329,736,504,,tufts_maske
+690,saglikli_rastgele,,38,1176,464,1256,552,,tufts_maske
+691,saglikli_rastgele,,15,480,184,552,352,,tufts_maske
+691,saglikli_rastgele,,28,1240,160,1344,320,,tufts_maske
+693,kacirilan,periapikal lezyon,44,664,552,736,704,,tufts_maske
+693,saglikli_rastgele,,13,672,216,736,424,,tufts_maske
+693,saglikli_rastgele,,42,768,464,808,640,,tufts_maske
+694,saglikli_rastgele,,41,760,568,848,720,,tufts_maske
+694,saglikli_rastgele,,42,712,568,776,736,,tufts_maske
+695,saglikli_rastgele,,14,672,376,736,496,,tufts_maske
+695,saglikli_rastgele,,17,504,336,576,496,,tufts_maske
+696,saglikli_rastgele,,15,584,296,648,448,,tufts_maske
+696,saglikli_rastgele,,38,1168,440,1280,552,,tufts_maske
+697,kacirilan,periapikal lezyon,26,960,336,1016,486,,tufts_maske
+697,saglikli_rastgele,,34,896,472,936,608,,tufts_maske
+697,saglikli_rastgele,,41,784,472,816,592,,tufts_maske
+698,yanlis_alarm,periapikal lezyon,15,561,240.7,650,464.3,0.5415,model
+698,kacirilan,periapikal lezyon,36,984,464,1096,648,,tufts_maske
+698,saglikli_rastgele,,23,896,280,960,472,,tufts_maske
+698,saglikli_rastgele,,44,640,456,712,656,,tufts_maske
+699,saglikli_rastgele,,34,952,568,1016,688,,tufts_maske
+699,saglikli_rastgele,,36,1040,488,1144,632,,tufts_maske
+700,saglikli_rastgele,,17,488,256,576,408,,tufts_maske
+700,saglikli_rastgele,,18,456,240,528,312,,tufts_maske
+701,saglikli_rastgele,,14,632,352,688,456,,tufts_maske
+701,saglikli_rastgele,,44,656,592,712,696,,tufts_maske
+702,saglikli_rastgele,,26,1040,320,1144,480,,tufts_maske
+702,saglikli_rastgele,,35,1024,624,1088,712,,tufts_maske
+703,saglikli_rastgele,,24,945,368,1016,512,,tufts_maske
+703,saglikli_rastgele,,43,680,536,736,672,,tufts_maske
+704,kacirilan,periapikal lezyon,36,984,480,1104,656,,tufts_maske
+704,saglikli_rastgele,,21,792,328,848,480,,tufts_maske
+704,saglikli_rastgele,,47,448,472,560,640,,tufts_maske
+705,saglikli_rastgele,,33,904,472,960,696,,tufts_maske
+705,saglikli_rastgele,,35,1000,496,1056,672,,tufts_maske
+707,saglikli_rastgele,,17,408,352,504,576,,tufts_maske
+707,saglikli_rastgele,,43,672,520,744,680,,tufts_maske
+708,saglikli_rastgele,,22,840,368,904,472,,tufts_maske
+708,saglikli_rastgele,,31,800,536,840,624,,tufts_maske
+709,dogru,periapikal lezyon,46,460.8,492.3,593.3,663.1,0.6073,model
+709,saglikli_rastgele,,21,800,360,864,528,,tufts_maske
+709,saglikli_rastgele,,22,856,352,904,520,,tufts_maske
+710,yanlis_alarm,periapikal lezyon,31,839.6,489.5,877.1,641,0.8281,model
+710,saglikli_rastgele,,22,840,320,880,376,,tufts_maske
+710,saglikli_rastgele,,31,808,496,848,576,,tufts_maske
+711,saglikli_rastgele,,13,672,368,727,528,,tufts_maske
+711,saglikli_rastgele,,21,800,384,856,520,,tufts_maske
+712,kacirilan,periapikal lezyon,36,984,480,1096,560,,tufts_maske
+712,saglikli_rastgele,,32,824,424,880,592,,tufts_maske
+712,saglikli_rastgele,,41,768,424,808,568,,tufts_maske
+713,saglikli_rastgele,,12,712,376,760,528,,tufts_maske
+713,saglikli_rastgele,,15,600,360,656,536,,tufts_maske
+714,saglikli_rastgele,,15,544,296,608,472,,tufts_maske
+714,saglikli_rastgele,,37,1112,424,1240,568,,tufts_maske
+715,saglikli_rastgele,,14,616,329,672,504,,tufts_maske
+715,saglikli_rastgele,,26,1016,320,1112,488,,tufts_maske
+716,saglikli_rastgele,,32,808,504,864,656,,tufts_maske
+716,saglikli_rastgele,,41,752,512,800,648,,tufts_maske
+717,saglikli_rastgele,,12,720,384,760,528,,tufts_maske
+717,saglikli_rastgele,,15,624,376,688,528,,tufts_maske
+718,yanlis_alarm,periapikal lezyon,35,975.2,524,1073,702.2,0.5452,model
+718,yanlis_alarm,periapikal lezyon,36,1037.8,493.3,1159.8,675.7,0.3528,model
+718,saglikli_rastgele,,21,864,330,944,512,,tufts_maske
+718,saglikli_rastgele,,25,1048,328,1104,448,,tufts_maske
+719,saglikli_rastgele,,27,1048,400,1136,472,,tufts_maske
+719,saglikli_rastgele,,41,784,576,824,720,,tufts_maske
+720,saglikli_rastgele,,21,800,384,848,552,,tufts_maske
+720,saglikli_rastgele,,36,944,504,1080,648,,tufts_maske
+721,dogru,periapikal lezyon,44,652.7,481.9,717.6,665.5,0.6742,model
+721,dogru,periapikal lezyon,33,872.2,512.2,954.8,684.6,0.5703,model
+721,yanlis_alarm,periapikal lezyon,44,652.7,481.9,717.6,665.5,0.5336,model
+721,dogru,periapikal lezyon,41,750.9,500.7,785.6,643.8,0.5069,model
+721,saglikli_rastgele,,23,896,288,952,464,,tufts_maske
+721,saglikli_rastgele,,24,928,328,992,480,,tufts_maske
+722,kacirilan,periapikal lezyon,13,712,448,768,592,,tufts_maske
+722,saglikli_rastgele,,21,832,440,880,576,,tufts_maske
+723,saglikli_rastgele,,16,528,328,616,504,,tufts_maske
+723,saglikli_rastgele,,43,712,536,768,728,,tufts_maske
+724,saglikli_rastgele,,13,696,296,744,480,,tufts_maske
+724,saglikli_rastgele,,34,896,488,960,656,,tufts_maske
+725,kacirilan,periapikal lezyon,26,992,344,1080,512,,tufts_maske
+725,saglikli_rastgele,,13,632,288,688,512,,tufts_maske
+725,saglikli_rastgele,,43,608,520,696,704,,tufts_maske
+726,saglikli_rastgele,,18,352,296,456,424,,tufts_maske
+726,saglikli_rastgele,,35,960,512,1048,672,,tufts_maske
+727,yanlis_alarm,periapikal lezyon,35,967.3,444.2,1036.2,668.4,0.3577,model
+727,saglikli_rastgele,,16,464,336,560,504,,tufts_maske
+727,saglikli_rastgele,,47,352,472,464,592,,tufts_maske
+728,saglikli_rastgele,,22,832,368,896,504,,tufts_maske
+728,saglikli_rastgele,,44,608,512,672,688,,tufts_maske
+729,saglikli_rastgele,,15,560,344,624,528,,tufts_maske
+729,saglikli_rastgele,,27,1136,336,1240,480,,tufts_maske
+730,saglikli_rastgele,,25,976,336,1056,512,,tufts_maske
+730,saglikli_rastgele,,31,800,528,840,664,,tufts_maske
+731,kacirilan,periapikal lezyon,45,568,480,656,656,,tufts_maske
+731,saglikli_rastgele,,32,864,480,920,640,,tufts_maske
+731,saglikli_rastgele,,44,640,472,704,664,,tufts_maske
+732,saglikli_rastgele,,17,448,328,544,480,,tufts_maske
+732,saglikli_rastgele,,36,1008,488,1112,632,,tufts_maske
+733,saglikli_rastgele,,36,992,456,1120,624,,tufts_maske
+733,saglikli_rastgele,,45,608,464,672,616,,tufts_maske
+734,kacirilan,periapikal lezyon,27,1112,320,1192,480,,tufts_maske
+734,saglikli_rastgele,,37,1104,472,1224,624,,tufts_maske
+734,saglikli_rastgele,,47,360,480,504,632,,tufts_maske
+735,saglikli_rastgele,,14,576,264,640,448,,tufts_maske
+735,saglikli_rastgele,,15,520,256,592,448,,tufts_maske
+736,saglikli_rastgele,,45,592,480,664,632,,tufts_maske
+736,saglikli_rastgele,,47,440,424,568,568,,tufts_maske
+737,yanlis_alarm,periapikal lezyon,32,841.1,550.1,891,745.9,0.3712,model
+737,saglikli_rastgele,,21,816,344,872,536,,tufts_maske
+737,saglikli_rastgele,,43,713,544,776,728,,tufts_maske
+738,saglikli_rastgele,,28,1144,272,1224,424,,tufts_maske
+738,saglikli_rastgele,,47,400,448,535,608,,tufts_maske
+739,saglikli_rastgele,,37,984,560,1112,712,,tufts_maske
+739,saglikli_rastgele,,41,760,480,800,664,,tufts_maske
+740,saglikli_rastgele,,31,784,496,824,632,,tufts_maske
+740,saglikli_rastgele,,46,448,520,560,704,,tufts_maske
+741,saglikli_rastgele,,31,792,440,864,592,,tufts_maske
+741,saglikli_rastgele,,33,896,449,984,648,,tufts_maske
+742,saglikli_rastgele,,31,808,520,848,656,,tufts_maske
+742,saglikli_rastgele,,32,832,520,872,680,,tufts_maske
+743,saglikli_rastgele,,21,800,256,848,432,,tufts_maske
+743,saglikli_rastgele,,45,616,456,680,640,,tufts_maske
+744,saglikli_rastgele,,14,656,288,712,488,,tufts_maske
+744,saglikli_rastgele,,41,784,512,816,632,,tufts_maske
+745,saglikli_rastgele,,14,608,392,680,552,,tufts_maske
+745,saglikli_rastgele,,25,1008,400,1080,541,,tufts_maske
+746,saglikli_rastgele,,31,768,488,808,632,,tufts_maske
+746,saglikli_rastgele,,44,616,496,672,656,,tufts_maske
+747,kacirilan,periapikal lezyon,47,408,448,576,584,,tufts_maske
+747,saglikli_rastgele,,35,960,504,1040,672,,tufts_maske
+747,saglikli_rastgele,,46,544,488,640,568,,tufts_maske
+748,kacirilan,periapikal lezyon,,445,556,470,583,,tufts_maske
+749,kacirilan,periapikal lezyon,15,624,392,672,464,,tufts_maske
+749,kacirilan,periapikal lezyon,34,856,536,904,671,,tufts_maske
+749,saglikli_rastgele,,11,744,360,792,520,,tufts_maske
+749,saglikli_rastgele,,31,784,528,808,640,,tufts_maske
+750,saglikli_rastgele,,41,776,528,808,648,,tufts_maske
+750,saglikli_rastgele,,47,448,520,552,664,,tufts_maske
+751,saglikli_rastgele,,17,408,376,504,512,,tufts_maske
+751,saglikli_rastgele,,34,936,544,992,704,,tufts_maske
+752,saglikli_rastgele,,12,744,344,800,416,,tufts_maske
+752,saglikli_rastgele,,37,1104,440,1216,584,,tufts_maske
+753,kacirilan,periapikal lezyon,43,672,456,720,640,,tufts_maske
+753,saglikli_rastgele,,33,840,464,896,640,,tufts_maske
+753,saglikli_rastgele,,44,616,456,680,624,,tufts_maske
+754,saglikli_rastgele,,31,840,544,880,680,,tufts_maske
+754,saglikli_rastgele,,32,856,608,904,728,,tufts_maske
+755,saglikli_rastgele,,37,1080,456,1208,616,,tufts_maske
+755,saglikli_rastgele,,47,440,448,568,600,,tufts_maske
+756,saglikli_rastgele,,34,920,480,984,640,,tufts_maske
+756,saglikli_rastgele,,44,672,480,736,656,,tufts_maske
+758,saglikli_rastgele,,23,920,280,984,400,,tufts_maske
+758,saglikli_rastgele,,33,888,656,952,760,,tufts_maske
+759,dogru,periapikal lezyon,43,616.3,452.1,685.2,664.9,0.8201,model
+759,saglikli_rastgele,,21,768,264,840,440,,tufts_maske
+759,saglikli_rastgele,,22,816,264,872,440,,tufts_maske
+760,saglikli_rastgele,,32,840,488,888,624,,tufts_maske
+760,saglikli_rastgele,,41,776,488,816,624,,tufts_maske
+761,yanlis_alarm,periapikal lezyon,36,986.9,466.8,1133.8,623.4,0.8568,model
+761,saglikli_rastgele,,27,1016,384,1080,448,,tufts_maske
+761,saglikli_rastgele,,43,720,480,768,632,,tufts_maske
+762,saglikli_rastgele,,17,416,312,504,464,,tufts_maske
+762,saglikli_rastgele,,34,904,480,968,664,,tufts_maske
+763,saglikli_rastgele,,31,808,472,864,608,,tufts_maske
+763,saglikli_rastgele,,35,984,456,1064,632,,tufts_maske
+764,saglikli_rastgele,,11,768,288,816,432,,tufts_maske
+764,saglikli_rastgele,,21,808,272,864,424,,tufts_maske
+765,saglikli_rastgele,,17,488,296,584,440,,tufts_maske
+765,saglikli_rastgele,,36,960,464,1096,624,,tufts_maske
+766,saglikli_rastgele,,25,1000,272,1064,480,,tufts_maske
+766,saglikli_rastgele,,32,816,488,864,640,,tufts_maske
+767,saglikli_rastgele,,32,840,424,896,616,,tufts_maske
+767,saglikli_rastgele,,43,712,424,768,608,,tufts_maske
+768,kacirilan,periapikal lezyon,34,936,496,1008,688,,tufts_maske
+768,saglikli_rastgele,,31,824,464,880,632,,tufts_maske
+768,saglikli_rastgele,,42,760,464,808,632,,tufts_maske
+769,saglikli_rastgele,,22,872,328,928,496,,tufts_maske
+769,saglikli_rastgele,,46,488,496,656,640,,tufts_maske
+770,dogru,periapikal lezyon,36,991.7,581.2,1109.9,732.8,0.5816,model
+770,saglikli_rastgele,,21,800,440,856,568,,tufts_maske
+770,saglikli_rastgele,,41,768,576,808,672,,tufts_maske
+772,saglikli_rastgele,,43,704,416,776,600,,tufts_maske
+772,saglikli_rastgele,,46,528,400,624,576,,tufts_maske
+773,saglikli_rastgele,,23,888,312,944,512,,tufts_maske
+773,saglikli_rastgele,,33,872,512,952,672,,tufts_maske
+774,yanlis_alarm,periapikal lezyon,31,805.3,529.8,845.9,677.1,0.6478,model
+774,saglikli_rastgele,,38,1144,432,1256,584,,tufts_maske
+774,saglikli_rastgele,,47,432,448,544,600,,tufts_maske
+775,saglikli_rastgele,,16,552,256,608,368,,tufts_maske
+775,saglikli_rastgele,,34,928,456,984,616,,tufts_maske
+776,kacirilan,periapikal lezyon,45,496,368,624,640,,tufts_maske
+776,saglikli_rastgele,,16,256,120,400,352,,tufts_maske
+776,saglikli_rastgele,,24,936,24,1056,320,,tufts_maske
+777,saglikli_rastgele,,35,952,512,1032,648,,tufts_maske
+777,saglikli_rastgele,,41,784,528,824,640,,tufts_maske
+778,saglikli_rastgele,,41,776,544,816,656,,tufts_maske
+778,saglikli_rastgele,,44,624,536,688,680,,tufts_maske
+779,saglikli_rastgele,,22,864,368,920,528,,tufts_maske
+779,saglikli_rastgele,,24,936,384,992,536,,tufts_maske
+780,dogru,periapikal lezyon,45,548.8,516.9,673.9,693.9,0.4268,model
+780,saglikli_rastgele,,33,872,512,952,664,,tufts_maske
+780,saglikli_rastgele,,38,1144,448,1250,560,,tufts_maske
+781,saglikli_rastgele,,33,872,488,928,672,,tufts_maske
+781,saglikli_rastgele,,42,736,496,776,632,,tufts_maske
+782,saglikli_rastgele,,25,944,304,1000,480,,tufts_maske
+782,saglikli_rastgele,,45,608,528,672,704,,tufts_maske
+783,saglikli_rastgele,,14,600,272,664,448,,tufts_maske
+783,saglikli_rastgele,,34,952,472,1040,663,,tufts_maske
+784,dogru,periapikal lezyon,36,979.7,513.9,1097.1,703.9,0.6231,model
+784,dogru,periapikal lezyon,36,979.7,513.9,1097.1,703.9,0.5715,model
+784,dogru,periapikal lezyon,36,979.7,513.9,1097.1,703.9,0.3905,model
+784,saglikli_rastgele,,22,840,337,888,504,,tufts_maske
+784,saglikli_rastgele,,43,680,512,728,704,,tufts_maske
+785,saglikli_rastgele,,41,784,536,824,656,,tufts_maske
+785,saglikli_rastgele,,45,592,504,680,656,,tufts_maske
+786,saglikli_rastgele,,14,680,344,736,464,,tufts_maske
+786,saglikli_rastgele,,21,824,416,888,536,,tufts_maske
+787,saglikli_rastgele,,41,784,472,824,616,,tufts_maske
+787,saglikli_rastgele,,45,608,456,680,624,,tufts_maske
+788,saglikli_rastgele,,34,904,472,1008,640,,tufts_maske
+788,saglikli_rastgele,,35,976,504,1120,664,,tufts_maske
+789,yanlis_alarm,periapikal lezyon,43,695.3,521.7,746.1,720.9,0.5859,model
+789,saglikli_rastgele,,31,792,536,832,648,,tufts_maske
+789,saglikli_rastgele,,33,824,640,880,736,,tufts_maske
+790,dogru,periapikal lezyon,44,678.3,482.8,729.8,646.9,0.6567,model
+790,saglikli_rastgele,,23,888,296,944,448,,tufts_maske
+790,saglikli_rastgele,,38,1080,424,1174,552,,tufts_maske
+791,saglikli_rastgele,,11,768,296,832,488,,tufts_maske
+791,saglikli_rastgele,,12,720,280,784,480,,tufts_maske
+792,kacirilan,periapikal lezyon,46,584,488,680,632,,tufts_maske
+792,saglikli_rastgele,,27,1056,304,1144,472,,tufts_maske
+792,saglikli_rastgele,,38,1080,464,1216,568,,tufts_maske
+793,saglikli_rastgele,,24,976,296,1040,472,,tufts_maske
+793,saglikli_rastgele,,46,424,464,544,640,,tufts_maske
+794,saglikli_rastgele,,37,1016,504,1136,640,,tufts_maske
+794,saglikli_rastgele,,46,544,528,648,672,,tufts_maske
+795,saglikli_rastgele,,24,952,280,1024,488,,tufts_maske
+795,saglikli_rastgele,,32,840,488,896,656,,tufts_maske
+797,saglikli_rastgele,,13,688,336,744,512,,tufts_maske
+797,saglikli_rastgele,,25,960,352,1032,480,,tufts_maske
+798,saglikli_rastgele,,25,952,176,1016,360,,tufts_maske
+798,saglikli_rastgele,,28,1136,176,1232,312,,tufts_maske
+799,saglikli_rastgele,,23,912,368,976,536,,tufts_maske
+799,saglikli_rastgele,,33,872,520,928,680,,tufts_maske
+800,kacirilan,periapikal lezyon,36,1008,480,1136,624,,tufts_maske
+800,saglikli_rastgele,,12,632,352,688,520,,tufts_maske
+800,saglikli_rastgele,,31,736,456,784,592,,tufts_maske
+802,saglikli_rastgele,,26,1008,360,1120,512,,tufts_maske
+802,saglikli_rastgele,,31,784,480,840,632,,tufts_maske
+803,yanlis_alarm,periapikal lezyon,25,1031.6,226.2,1128.9,415.5,0.4421,model
+803,saglikli_rastgele,,16,392,296,528,472,,tufts_maske
+803,saglikli_rastgele,,27,1168,304,1256,456,,tufts_maske
+804,kacirilan,periapikal lezyon,34,920,488,1008,640,,tufts_maske
+804,saglikli_rastgele,,22,848,288,936,464,,tufts_maske
+804,saglikli_rastgele,,24,904,280,992,472,,tufts_maske
+805,saglikli_rastgele,,33,824,432,872,590,,tufts_maske
+805,saglikli_rastgele,,42,728,440,776,592,,tufts_maske
+806,yanlis_alarm,periapikal lezyon,35,929.1,504,1015.3,726.7,0.4863,model
+806,yanlis_alarm,periapikal lezyon,35,929.1,504,1015.3,726.7,0.3781,model
+806,saglikli_rastgele,,25,1024,320,1080,408,,tufts_maske
+806,saglikli_rastgele,,32,848,512,920,672,,tufts_maske
+807,kacirilan,periapikal lezyon,37,1048,464,1176,624,,tufts_maske
+807,saglikli_rastgele,,13,672,312,728,496,,tufts_maske
+807,saglikli_rastgele,,31,808,504,856,632,,tufts_maske
+808,saglikli_rastgele,,23,904,248,968,448,,tufts_maske
+808,saglikli_rastgele,,42,720,448,776,592,,tufts_maske
+809,kacirilan,periapikal lezyon,37,1056,504,1136,600,,tufts_maske
+809,saglikli_rastgele,,22,864,264,928,432,,tufts_maske
+809,saglikli_rastgele,,27,1088,280,1160,432,,tufts_maske
+810,saglikli_rastgele,,32,848,520,888,656,,tufts_maske
+810,saglikli_rastgele,,35,952,480,1032,624,,tufts_maske
+811,kacirilan,periapikal lezyon,38,1120,392,1240,488,,tufts_maske
+811,saglikli_rastgele,,14,640,288,688,448,,tufts_maske
+811,saglikli_rastgele,,21,808,312,864,472,,tufts_maske
+812,saglikli_rastgele,,47,352,472,488,600,,tufts_maske
+812,saglikli_rastgele,,48,296,464,392,560,,tufts_maske
+813,saglikli_rastgele,,33,880,496,928,648,,tufts_maske
+813,saglikli_rastgele,,37,1016,488,1104,624,,tufts_maske
+814,saglikli_rastgele,,13,664,336,728,536,,tufts_maske
+814,saglikli_rastgele,,36,1040,528,1160,696,,tufts_maske
+815,yanlis_alarm,periapikal lezyon,46,508.1,487.7,641.6,657.2,0.6258,model
+815,saglikli_rastgele,,15,576,312,632,480,,tufts_maske
+815,saglikli_rastgele,,46,512,480,632,648,,tufts_maske
+816,kacirilan,periapikal lezyon,41,768,504,816,648,,tufts_maske
+816,saglikli_rastgele,,31,800,520,840,640,,tufts_maske
+816,saglikli_rastgele,,44,656,512,702,648,,tufts_maske
+817,saglikli_rastgele,,41,776,544,816,688,,tufts_maske
+817,saglikli_rastgele,,47,456,560,576,680,,tufts_maske
+818,saglikli_rastgele,,35,952,536,1016,696,,tufts_maske
+818,saglikli_rastgele,,45,632,528,688,672,,tufts_maske
+819,saglikli_rastgele,,42,736,448,784,608,,tufts_maske
+819,saglikli_rastgele,,47,424,440,544,600,,tufts_maske
+820,saglikli_rastgele,,15,632,296,688,480,,tufts_maske
+820,saglikli_rastgele,,32,848,504,896,648,,tufts_maske
+821,kacirilan,periapikal lezyon,23,912,264,992,456,,tufts_maske
+821,kacirilan,periapikal lezyon,,424,363,453,397,,tufts_maske
+821,saglikli_rastgele,,21,808,256,880,432,,tufts_maske
+821,saglikli_rastgele,,44,632,440,696,600,,tufts_maske
+822,saglikli_rastgele,,14,584,320,656,480,,tufts_maske
+822,saglikli_rastgele,,26,1072,344,1152,488,,tufts_maske
+823,saglikli_rastgele,,13,616,336,696,552,,tufts_maske
+823,saglikli_rastgele,,43,608,520,696,704,,tufts_maske
+824,saglikli_rastgele,,27,1096,312,1176,496,,tufts_maske
+824,saglikli_rastgele,,34,928,512,1000,680,,tufts_maske
+825,saglikli_rastgele,,35,960,448,1024,624,,tufts_maske
+825,saglikli_rastgele,,46,488,424,608,608,,tufts_maske
+826,saglikli_rastgele,,34,928,592,1000,744,,tufts_maske
+826,saglikli_rastgele,,44,568,584,624,752,,tufts_maske
+827,saglikli_rastgele,,31,824,504,880,656,,tufts_maske
+827,saglikli_rastgele,,41,800,504,840,648,,tufts_maske
+828,saglikli_rastgele,,26,976,344,1072,504,,tufts_maske
+828,saglikli_rastgele,,36,936,512,1048,680,,tufts_maske
+829,saglikli_rastgele,,12,664,336,720,504,,tufts_maske
+829,saglikli_rastgele,,45,536,488,608,656,,tufts_maske
+830,kacirilan,periapikal lezyon,21,792,312,848,496,,tufts_maske
+830,saglikli_rastgele,,12,720,320,760,496,,tufts_maske
+830,saglikli_rastgele,,25,960,296,1040,472,,tufts_maske
+832,saglikli_rastgele,,33,904,504,1024,680,,tufts_maske
+832,saglikli_rastgele,,35,992,472,1104,640,,tufts_maske
+833,saglikli_rastgele,,37,1072,472,1208,616,,tufts_maske
+833,saglikli_rastgele,,41,776,544,816,672,,tufts_maske
+834,saglikli_rastgele,,13,664,328,720,519,,tufts_maske
+834,saglikli_rastgele,,27,1040,360,1120,504,,tufts_maske
+835,saglikli_rastgele,,36,960,480,1112,664,,tufts_maske
+835,saglikli_rastgele,,41,712,520,776,648,,tufts_maske
+836,kacirilan,periapikal lezyon,27,1112,432,1224,576,,tufts_maske
+836,saglikli_rastgele,,11,736,368,808,520,,tufts_maske
+836,saglikli_rastgele,,44,544,488,608,632,,tufts_maske
+837,saglikli_rastgele,,33,880,496,952,664,,tufts_maske
+837,saglikli_rastgele,,43,688,496,752,664,,tufts_maske
+838,saglikli_rastgele,,25,944,368,1008,520,,tufts_maske
+838,saglikli_rastgele,,46,584,536,672,672,,tufts_maske
+839,saglikli_rastgele,,11,720,352,784,520,,tufts_maske
+839,saglikli_rastgele,,34,832,536,888,704,,tufts_maske
+840,yanlis_alarm,periapikal lezyon,47,480.1,405.3,609.2,611.2,0.675,model
+840,saglikli_rastgele,,22,928,272,1000,464,,tufts_maske
+840,saglikli_rastgele,,43,712,424,784,632,,tufts_maske
+841,kacirilan,periapikal lezyon,17,408,376,488,528,,tufts_maske
+841,saglikli_rastgele,,27,1104,352,1184,504,,tufts_maske
+841,saglikli_rastgele,,34,896,512,992,712,,tufts_maske
+842,saglikli_rastgele,,12,688,408,752,448,,tufts_maske
+842,saglikli_rastgele,,23,880,304,944,456,,tufts_maske
+843,saglikli_rastgele,,24,912,352,968,512,,tufts_maske
+843,saglikli_rastgele,,47,488,488,624,616,,tufts_maske
+844,kacirilan,periapikal lezyon,16,456,312,552,480,,tufts_maske
+844,saglikli_rastgele,,22,904,376,960,512,,tufts_maske
+844,saglikli_rastgele,,44,592,504,672,640,,tufts_maske
+846,saglikli_rastgele,,26,1000,368,1072,496,,tufts_maske
+846,saglikli_rastgele,,42,752,568,800,704,,tufts_maske
+847,saglikli_rastgele,,26,1024,256,1104,408,,tufts_maske
+847,saglikli_rastgele,,34,912,432,968,592,,tufts_maske
+848,saglikli_rastgele,,25,984,304,1040,472,,tufts_maske
+848,saglikli_rastgele,,44,656,480,718,648,,tufts_maske
+849,saglikli_rastgele,,34,944,520,1000,680,,tufts_maske
+849,saglikli_rastgele,,35,992,528,1048,688,,tufts_maske
+850,kacirilan,periapikal lezyon,46,512,480,600,552,,tufts_maske
+850,saglikli_rastgele,,26,1040,232,1128,416,,tufts_maske
+850,saglikli_rastgele,,37,1128,392,1264,552,,tufts_maske
+851,saglikli_rastgele,,24,888,304,944,480,,tufts_maske
+851,saglikli_rastgele,,26,952,296,1032,452,,tufts_maske
+852,saglikli_rastgele,,13,680,280,736,488,,tufts_maske
+852,saglikli_rastgele,,34,928,488,992,656,,tufts_maske
+853,saglikli_rastgele,,26,1008,408,1088,544,,tufts_maske
+853,saglikli_rastgele,,46,504,512,640,656,,tufts_maske
+854,kacirilan,periapikal lezyon,35,984,440,1056,648,,tufts_maske
+854,saglikli_rastgele,,31,824,416,872,560,,tufts_maske
+854,saglikli_rastgele,,46,472,408,616,608,,tufts_maske
+855,saglikli_rastgele,,24,960,384,1016,512,,tufts_maske
+855,saglikli_rastgele,,37,1072,528,1192,656,,tufts_maske
+857,saglikli_rastgele,,32,848,512,888,656,,tufts_maske
+857,saglikli_rastgele,,34,920,512,976,680,,tufts_maske
+859,saglikli_rastgele,,17,528,320,608,488,,tufts_maske
+859,saglikli_rastgele,,26,960,344,1040,504,,tufts_maske
+860,dogru,periapikal lezyon,47,364.5,524.4,522.5,710.4,0.5732,model
+860,saglikli_rastgele,,11,728,296,792,480,,tufts_maske
+860,saglikli_rastgele,,38,1200,520,1328,672,,tufts_maske
+861,saglikli_rastgele,,27,1088,280,1176,448,,tufts_maske
+861,saglikli_rastgele,,32,832,512,872,640,,tufts_maske
+862,saglikli_rastgele,,11,744,272,800,480,,tufts_maske
+862,saglikli_rastgele,,32,832,488,880,648,,tufts_maske
+864,saglikli_rastgele,,31,800,480,848,624,,tufts_maske
+864,saglikli_rastgele,,37,1080,464,1200,632,,tufts_maske
+865,saglikli_rastgele,,32,864,448,920,624,,tufts_maske
+865,saglikli_rastgele,,33,896,456,960,672,,tufts_maske
+866,saglikli_rastgele,,16,480,360,568,496,,tufts_maske
+866,saglikli_rastgele,,36,961,528,1104,688,,tufts_maske
+867,saglikli_rastgele,,27,1104,352,1184,480,,tufts_maske
+867,saglikli_rastgele,,31,816,576,872,680,,tufts_maske
+868,saglikli_rastgele,,16,480,320,576,496,,tufts_maske
+868,saglikli_rastgele,,18,376,304,464,368,,tufts_maske
+869,saglikli_rastgele,,15,600,320,656,400,,tufts_maske
+869,saglikli_rastgele,,45,576,424,672,544,,tufts_maske
+870,saglikli_rastgele,,41,776,536,808,688,,tufts_maske
+870,saglikli_rastgele,,47,432,464,568,624,,tufts_maske
+871,saglikli_rastgele,,11,744,152,840,384,,tufts_maske
+871,saglikli_rastgele,,37,1152,440,1264,608,,tufts_maske
+872,saglikli_rastgele,,28,1072,280,1144,448,,tufts_maske
+872,saglikli_rastgele,,34,864,504,920,672,,tufts_maske
+873,saglikli_rastgele,,22,832,352,904,504,,tufts_maske
+873,saglikli_rastgele,,43,600,520,672,680,,tufts_maske
+875,saglikli_rastgele,,37,1040,424,1160,544,,tufts_maske
+875,saglikli_rastgele,,38,1096,408,1224,520,,tufts_maske
+876,saglikli_rastgele,,25,968,360,1024,520,,tufts_maske
+876,saglikli_rastgele,,41,760,512,800,632,,tufts_maske
+877,saglikli_rastgele,,13,672,280,728,488,,tufts_maske
+877,saglikli_rastgele,,35,984,472,1040,640,,tufts_maske
+878,saglikli_rastgele,,15,632,288,696,472,,tufts_maske
+878,saglikli_rastgele,,22,888,320,944,496,,tufts_maske
+879,saglikli_rastgele,,15,650,304,712,424,,tufts_maske
+879,saglikli_rastgele,,27,1008,296,1096,408,,tufts_maske
+880,kacirilan,periapikal lezyon,31,856,464,912,600,,tufts_maske
+880,saglikli_rastgele,,33,928,496,968,640,,tufts_maske
+880,saglikli_rastgele,,43,768,488,832,664,,tufts_maske
+881,saglikli_rastgele,,23,896,280,960,488,,tufts_maske
+881,saglikli_rastgele,,41,768,472,808,624,,tufts_maske
+882,yanlis_alarm,periapikal lezyon,45,685,477.8,741,636.2,0.6127,model
+882,dogru,periapikal lezyon,37,1033.8,441.6,1178.2,608.1,0.4766,model
+882,saglikli_rastgele,,12,704,304,760,456,,tufts_maske
+882,saglikli_rastgele,,27,1040,280,1144,440,,tufts_maske
+883,saglikli_rastgele,,22,856,248,896,440,,tufts_maske
+883,saglikli_rastgele,,47,448,416,568,592,,tufts_maske
+884,saglikli_rastgele,,22,848,272,896,440,,tufts_maske
+884,saglikli_rastgele,,38,1137,368,1256,520,,tufts_maske
+885,saglikli_rastgele,,25,976,368,1032,528,,tufts_maske
+885,saglikli_rastgele,,42,728,528,776,656,,tufts_maske
+886,saglikli_rastgele,,12,720,328,768,512,,tufts_maske
+886,saglikli_rastgele,,35,968,536,1040,672,,tufts_maske
+887,saglikli_rastgele,,13,688,296,744,488,,tufts_maske
+887,saglikli_rastgele,,44,648,480,720,624,,tufts_maske
+888,saglikli_rastgele,,35,984,488,1056,656,,tufts_maske
+888,saglikli_rastgele,,41,752,488,792,600,,tufts_maske
+889,saglikli_rastgele,,33,864,488,928,664,,tufts_maske
+889,saglikli_rastgele,,44,656,504,712,672,,tufts_maske
+890,saglikli_rastgele,,24,936,312,1000,488,,tufts_maske
+890,saglikli_rastgele,,32,848,488,896,648,,tufts_maske
+891,saglikli_rastgele,,33,890,496,952,680,,tufts_maske
+891,saglikli_rastgele,,35,976,504,1048,664,,tufts_maske
+892,saglikli_rastgele,,42,736,472,776,584,,tufts_maske
+892,saglikli_rastgele,,43,704,504,744,632,,tufts_maske
+893,saglikli_rastgele,,12,720,392,768,552,,tufts_maske
+893,saglikli_rastgele,,23,880,368,960,568,,tufts_maske
+894,kacirilan,periapikal lezyon,26,1016,312,1104,456,,tufts_maske
+894,saglikli_rastgele,,31,800,472,840,584,,tufts_maske
+894,saglikli_rastgele,,36,992,480,1112,624,,tufts_maske
+895,saglikli_rastgele,,17,512,280,592,456,,tufts_maske
+895,saglikli_rastgele,,24,920,296,992,464,,tufts_maske
+896,saglikli_rastgele,,12,728,288,768,440,,tufts_maske
+896,saglikli_rastgele,,45,616,456,680,635,,tufts_maske
+897,saglikli_rastgele,,12,728,304,784,480,,tufts_maske
+897,saglikli_rastgele,,21,824,304,880,488,,tufts_maske
+898,saglikli_rastgele,,31,824,520,872,680,,tufts_maske
+898,saglikli_rastgele,,47,424,504,544,640,,tufts_maske
+899,dogru,periapikal lezyon,45,514.8,469.1,613.2,715.1,0.4384,model
+899,saglikli_rastgele,,24,960,288,1016,480,,tufts_maske
+899,saglikli_rastgele,,48,272,408,408,584,,tufts_maske
+900,saglikli_rastgele,,32,832,528,875,664,,tufts_maske
+900,saglikli_rastgele,,44,640,512,696,672,,tufts_maske
+901,saglikli_rastgele,,26,1008,328,1096,463,,tufts_maske
+901,saglikli_rastgele,,36,968,488,1096,648,,tufts_maske
+902,saglikli_rastgele,,41,776,544,808,680,,tufts_maske
+902,saglikli_rastgele,,44,680,544,728,696,,tufts_maske
+903,saglikli_rastgele,,25,992,392,1048,512,,tufts_maske
+903,saglikli_rastgele,,26,1032,296,1120,512,,tufts_maske
+904,kacirilan,periapikal lezyon,37,1112,452,1264,608,,tufts_maske
+904,saglikli_rastgele,,36,1064,480,1128,560,,tufts_maske
+904,saglikli_rastgele,,41,776,464,832,552,,tufts_maske
+905,saglikli_rastgele,,11,720,304,808,480,,tufts_maske
+905,saglikli_rastgele,,44,552,488,624,648,,tufts_maske
+906,yanlis_alarm,periapikal lezyon,41,762.8,518.1,810.5,683.9,0.4195,model
+906,saglikli_rastgele,,13,680,304,736,504,,tufts_maske
+906,saglikli_rastgele,,25,944,330,1000,480,,tufts_maske
+907,kacirilan,periapikal lezyon,36,960,520,1080,656,,tufts_maske
+907,saglikli_rastgele,,13,656,304,736,472,,tufts_maske
+907,saglikli_rastgele,,22,856,320,904,464,,tufts_maske
+908,saglikli_rastgele,,16,544,320,624,488,,tufts_maske
+908,saglikli_rastgele,,23,872,320,920,504,,tufts_maske
+909,saglikli_rastgele,,25,1000,320,1056,496,,tufts_maske
+909,saglikli_rastgele,,34,920,480,984,664,,tufts_maske
+910,dogru,periapikal lezyon,33,848.4,495.4,898.6,713.2,0.8259,model
+910,saglikli_rastgele,,31,792,480,826,632,,tufts_maske
+910,saglikli_rastgele,,43,696,504,776,720,,tufts_maske
+911,saglikli_rastgele,,15,520,304,584,480,,tufts_maske
+911,saglikli_rastgele,,31,760,496,808,632,,tufts_maske
+912,saglikli_rastgele,,12,728,328,784,496,,tufts_maske
+912,saglikli_rastgele,,21,816,336,872,504,,tufts_maske
+913,kacirilan,periapikal lezyon,24,936,352,1008,520,,tufts_maske
+913,saglikli_rastgele,,13,656,320,720,520,,tufts_maske
+913,saglikli_rastgele,,47,392,464,536,608,,tufts_maske
+914,saglikli_rastgele,,41,768,480,816,624,,tufts_maske
+914,saglikli_rastgele,,42,736,480,792,656,,tufts_maske
+915,saglikli_rastgele,,18,440,224,536,312,,tufts_maske
+915,saglikli_rastgele,,23,872,328,936,504,,tufts_maske
+916,saglikli_rastgele,,41,784,544,832,672,,tufts_maske
+916,saglikli_rastgele,,42,752,544,816,680,,tufts_maske
+917,saglikli_rastgele,,15,440,289,544,464,,tufts_maske
+917,saglikli_rastgele,,34,920,584,1024,688,,tufts_maske
+918,saglikli_rastgele,,18,312,336,400,496,,tufts_maske
+918,saglikli_rastgele,,25,1040,344,1104,512,,tufts_maske
+919,saglikli_rastgele,,21,808,312,864,464,,tufts_maske
+919,saglikli_rastgele,,26,1008,280,1088,448,,tufts_maske
+920,saglikli_rastgele,,14,576,280,648,480,,tufts_maske
+920,saglikli_rastgele,,27,1152,280,1240,440,,tufts_maske
+921,kacirilan,periapikal lezyon,15,544,240,616,368,,tufts_maske
+921,saglikli_rastgele,,18,344,264,456,352,,tufts_maske
+921,saglikli_rastgele,,47,392,424,512,584,,tufts_maske
+922,kacirilan,periapikal lezyon,16,424,224,536,400,,tufts_maske
+922,saglikli_rastgele,,13,648,256,720,456,,tufts_maske
+922,saglikli_rastgele,,42,696,512,768,584,,tufts_maske
+923,saglikli_rastgele,,22,849,416,912,536,,tufts_maske
+923,saglikli_rastgele,,47,464,552,600,680,,tufts_maske
+924,saglikli_rastgele,,27,1096,336,1176,488,,tufts_maske
+924,saglikli_rastgele,,41,792,552,824,664,,tufts_maske
+925,kacirilan,periapikal lezyon,34,936,432,1008,608,,tufts_maske
+925,saglikli_rastgele,,15,536,264,600,448,,tufts_maske
+925,saglikli_rastgele,,41,760,464,808,584,,tufts_maske
+926,saglikli_rastgele,,21,856,328,920,488,,tufts_maske
+926,saglikli_rastgele,,34,952,496,1000,680,,tufts_maske
+927,dogru,periapikal lezyon,47,434.4,473.3,553.1,656.2,0.7288,model
+927,saglikli_rastgele,,35,896,472,999,640,,tufts_maske
+927,saglikli_rastgele,,45,600,488,656,664,,tufts_maske
+928,saglikli_rastgele,,35,984,512,1040,672,,tufts_maske
+928,saglikli_rastgele,,37,1104,504,1184,656,,tufts_maske
+929,saglikli_rastgele,,32,840,448,888,592,,tufts_maske
+929,saglikli_rastgele,,33,872,448,928,608,,tufts_maske
+930,saglikli_rastgele,,33,872,504,912,672,,tufts_maske
+930,saglikli_rastgele,,46,544,488,659,640,,tufts_maske
+931,saglikli_rastgele,,13,672,256,736,464,,tufts_maske
+931,saglikli_rastgele,,32,840,480,896,624,,tufts_maske
+932,saglikli_rastgele,,42,736,504,792,664,,tufts_maske
+932,saglikli_rastgele,,46,536,504,624,680,,tufts_maske
+933,saglikli_rastgele,,32,832,552,880,656,,tufts_maske
+933,saglikli_rastgele,,37,1072,456,1200,608,,tufts_maske
+934,saglikli_rastgele,,12,712,352,752,504,,tufts_maske
+934,saglikli_rastgele,,33,808,520,880,696,,tufts_maske
+935,saglikli_rastgele,,16,464,280,560,456,,tufts_maske
+935,saglikli_rastgele,,21,816,280,880,472,,tufts_maske
+936,saglikli_rastgele,,11,760,328,816,512,,tufts_maske
+936,saglikli_rastgele,,26,1040,304,1112,464,,tufts_maske
+937,saglikli_rastgele,,24,960,288,1024,440,,tufts_maske
+937,saglikli_rastgele,,26,1040,224,1136,408,,tufts_maske
+938,saglikli_rastgele,,26,1040,296,1120,472,,tufts_maske
+938,saglikli_rastgele,,38,1200,424,1320,568,,tufts_maske
+940,saglikli_rastgele,,23,888,360,952,512,,tufts_maske
+940,saglikli_rastgele,,42,744,552,784,672,,tufts_maske
+941,saglikli_rastgele,,41,760,536,824,672,,tufts_maske
+941,saglikli_rastgele,,43,704,536,760,688,,tufts_maske
+942,saglikli_rastgele,,22,856,344,936,488,,tufts_maske
+942,saglikli_rastgele,,31,784,464,832,608,,tufts_maske
+943,kacirilan,periapikal lezyon,27,1096,304,1192,464,,tufts_maske
+943,saglikli_rastgele,,26,1032,304,1128,488,,tufts_maske
+943,saglikli_rastgele,,35,952,504,1040,664,,tufts_maske
+944,kacirilan,periapikal lezyon,27,1088,304,1168,464,,tufts_maske
+944,saglikli_rastgele,,41,776,488,808,640,,tufts_maske
+944,saglikli_rastgele,,47,416,464,544,624,,tufts_maske
+946,yanlis_alarm,periapikal lezyon,35,953.8,556.7,1043.4,737.3,0.409,model
+946,saglikli_rastgele,,16,520,376,608,528,,tufts_maske
+946,saglikli_rastgele,,43,752,624,832,768,,tufts_maske
+947,saglikli_rastgele,,31,784,496,824,640,,tufts_maske
+947,saglikli_rastgele,,42,728,512,768,640,,tufts_maske
+948,yanlis_alarm,periapikal lezyon,46,459.3,441.8,592.1,631.5,0.3907,model
+948,saglikli_rastgele,,15,560,256,624,424,,tufts_maske
+948,saglikli_rastgele,,35,984,448,1048,608,,tufts_maske
+949,kacirilan,periapikal lezyon,13,656,280,728,496,,tufts_maske
+949,saglikli_rastgele,,42,736,480,792,656,,tufts_maske
+949,saglikli_rastgele,,44,632,480,696,664,,tufts_maske
+950,kacirilan,periapikal lezyon,43,664,504,736,632,,tufts_maske
+950,saglikli_rastgele,,34,952,488,1024,640,,tufts_maske
+950,saglikli_rastgele,,41,776,512,848,624,,tufts_maske
+951,saglikli_rastgele,,25,992,280,1048,448,,tufts_maske
+951,saglikli_rastgele,,32,824,496,864,632,,tufts_maske
+952,kacirilan,periapikal lezyon,46,456,488,576,648,,tufts_maske
+952,saglikli_rastgele,,38,1168,424,1328,568,,tufts_maske
+952,saglikli_rastgele,,45,568,480,632,648,,tufts_maske
+953,saglikli_rastgele,,33,896,400,960,616,,tufts_maske
+953,saglikli_rastgele,,42,744,392,808,544,,tufts_maske
+954,saglikli_rastgele,,36,1008,480,1136,664,,tufts_maske
+954,saglikli_rastgele,,42,736,504,816,640,,tufts_maske
+955,saglikli_rastgele,,23,904,352,960,520,,tufts_maske
+955,saglikli_rastgele,,38,1152,504,1208,584,,tufts_maske
+956,saglikli_rastgele,,14,648,288,712,456,,tufts_maske
+956,saglikli_rastgele,,21,808,312,864,504,,tufts_maske
+957,yanlis_alarm,periapikal lezyon,35,1001.2,408.6,1062.6,620.9,0.448,model
+957,saglikli_rastgele,,13,600,184,736,408,,tufts_maske
+957,saglikli_rastgele,,23,928,216,1024,408,,tufts_maske
+958,saglikli_rastgele,,32,840,528,880,662,,tufts_maske
+958,saglikli_rastgele,,45,632,520,688,664,,tufts_maske
+959,saglikli_rastgele,,21,800,336,848,520,,tufts_maske
+959,saglikli_rastgele,,23,872,288,928,504,,tufts_maske
+960,saglikli_rastgele,,33,896,544,936,712,,tufts_maske
+960,saglikli_rastgele,,46,520,496,672,664,,tufts_maske
+961,saglikli_rastgele,,26,1024,296,1120,472,,tufts_maske
+961,saglikli_rastgele,,46,520,488,632,640,,tufts_maske
+962,saglikli_rastgele,,33,816,584,864,696,,tufts_maske
+962,saglikli_rastgele,,43,720,576,768,696,,tufts_maske
+963,yanlis_alarm,periapikal lezyon,36,994.1,495.8,1120,677.5,0.3688,model
+963,saglikli_rastgele,,15,592,320,648,480,,tufts_maske
+963,saglikli_rastgele,,32,848,496,888,656,,tufts_maske
+964,yanlis_alarm,periapikal lezyon,46,522.3,492.4,629.7,682.9,0.4397,model
+964,saglikli_rastgele,,13,672,296,744,488,,tufts_maske
+964,saglikli_rastgele,,46,536,496,624,656,,tufts_maske
+965,saglikli_rastgele,,12,664,384,704,544,,tufts_maske
+965,saglikli_rastgele,,24,928,368,1000,550,,tufts_maske
+966,kacirilan,periapikal lezyon,27,1096,384,1168,520,,tufts_maske
+966,saglikli_rastgele,,22,880,416,920,550,,tufts_maske
+966,saglikli_rastgele,,45,608,512,680,648,,tufts_maske
+967,saglikli_rastgele,,22,856,376,904,520,,tufts_maske
+967,saglikli_rastgele,,37,1072,520,1208,672,,tufts_maske
+968,kacirilan,periapikal lezyon,27,1096,392,1184,568,,tufts_maske
+968,saglikli_rastgele,,33,864,496,928,712,,tufts_maske
+968,saglikli_rastgele,,34,920,520,984,680,,tufts_maske
+969,saglikli_rastgele,,14,648,337,712,512,,tufts_maske
+969,saglikli_rastgele,,23,960,352,1024,520,,tufts_maske
+970,saglikli_rastgele,,34,904,512,984,656,,tufts_maske
+970,saglikli_rastgele,,37,1056,456,1176,608,,tufts_maske
+971,saglikli_rastgele,,24,928,352,984,512,,tufts_maske
+971,saglikli_rastgele,,42,728,552,808,664,,tufts_maske
+972,saglikli_rastgele,,11,776,257,840,448,,tufts_maske
+972,saglikli_rastgele,,32,808,456,848,616,,tufts_maske
+975,dogru,periapikal lezyon,35,955,542.2,1076.5,702.3,0.8365,model
+975,saglikli_rastgele,,31,808,553,856,672,,tufts_maske
+975,saglikli_rastgele,,47,427,488,560,608,,tufts_maske
+976,saglikli_rastgele,,12,728,368,776,512,,tufts_maske
+976,saglikli_rastgele,,22,864,384,912,520,,tufts_maske
+979,saglikli_rastgele,,32,888,504,952,664,,tufts_maske
+979,saglikli_rastgele,,37,1168,488,1288,640,,tufts_maske
+980,saglikli_rastgele,,24,936,336,992,488,,tufts_maske
+980,saglikli_rastgele,,27,1080,336,1152,488,,tufts_maske
+981,dogru,periapikal lezyon,33,863.5,457.1,923.5,677.6,0.8566,model
+981,saglikli_rastgele,,15,576,280,656,456,,tufts_maske
+981,saglikli_rastgele,,47,368,424,520,552,,tufts_maske
+982,kacirilan,periapikal lezyon,46,480,464,576,624,,tufts_maske
+982,saglikli_rastgele,,21,824,272,920,448,,tufts_maske
+982,saglikli_rastgele,,37,1184,488,1304,632,,tufts_maske
+983,saglikli_rastgele,,12,712,264,784,464,,tufts_maske
+983,saglikli_rastgele,,42,768,480,832,616,,tufts_maske
+985,saglikli_rastgele,,25,968,360,1040,520,,tufts_maske
+985,saglikli_rastgele,,27,1048,336,1160,472,,tufts_maske
+986,saglikli_rastgele,,17,465,368,560,512,,tufts_maske
+986,saglikli_rastgele,,35,930,504,1000,672,,tufts_maske
+987,saglikli_rastgele,,15,576,360,640,511,,tufts_maske
+987,saglikli_rastgele,,43,680,504,736,696,,tufts_maske
+988,saglikli_rastgele,,14,672,288,728,456,,tufts_maske
+988,saglikli_rastgele,,17,496,256,584,400,,tufts_maske
+989,dogru,periapikal lezyon,33,891.3,391.6,936.2,609.4,0.6555,model
+989,saglikli_rastgele,,32,856,401,896,552,,tufts_maske
+989,saglikli_rastgele,,41,792,400,832,560,,tufts_maske
+990,saglikli_rastgele,,22,896,384,944,504,,tufts_maske
+990,saglikli_rastgele,,41,840,464,872,568,,tufts_maske
+991,saglikli_rastgele,,37,1056,496,1152,656,,tufts_maske
+991,saglikli_rastgele,,46,536,488,632,648,,tufts_maske
+992,kacirilan,periapikal lezyon,11,808,264,864,424,,tufts_maske
+992,saglikli_rastgele,,22,904,280,976,440,,tufts_maske
+992,saglikli_rastgele,,46,480,448,632,600,,tufts_maske
+993,saglikli_rastgele,,16,512,224,632,416,,tufts_maske
+993,saglikli_rastgele,,46,496,400,640,584,,tufts_maske
+994,saglikli_rastgele,,12,632,224,720,408,,tufts_maske
+994,saglikli_rastgele,,15,472,240,536,392,,tufts_maske
+995,kacirilan,periapikal lezyon,17,440,288,520,464,,tufts_maske
+995,saglikli_rastgele,,32,816,488,856,640,,tufts_maske
+995,saglikli_rastgele,,43,696,488,736,648,,tufts_maske
+997,saglikli_rastgele,,38,1104,416,1208,560,,tufts_maske
+997,saglikli_rastgele,,44,664,464,720,632,,tufts_maske
+998,saglikli_rastgele,,26,1008,312,1072,480,,tufts_maske
+998,saglikli_rastgele,,37,1056,456,1200,608,,tufts_maske
+999,saglikli_rastgele,,32,896,480,944,616,,tufts_maske
+999,saglikli_rastgele,,35,1008,472,1072,608,,tufts_maske
+1000,saglikli_rastgele,,25,1016,200,1080,368,,tufts_maske
+1000,saglikli_rastgele,,44,648,408,712,568,,tufts_maske
+1001,kacirilan,periapikal lezyon,,236,496,403,646,,tufts_maske
+1001,saglikli_rastgele,,34,944,456,1008,664,,tufts_maske
+1001,saglikli_rastgele,,36,1047,456,1160,648,,tufts_maske
+1002,kacirilan,periapikal lezyon,37,1096,416,1216,584,,tufts_maske
+1002,saglikli_rastgele,,13,632,264,720,480,,tufts_maske
+1002,saglikli_rastgele,,22,872,304,920,464,,tufts_maske
+1004,kacirilan,periapikal lezyon,35,944,512,1000,656,,tufts_maske
+1004,saglikli_rastgele,,26,1008,320,1080,472,,tufts_maske
+1004,saglikli_rastgele,,33,880,520,928,704,,tufts_maske
+1007,saglikli_rastgele,,22,872,360,928,520,,tufts_maske
+1007,saglikli_rastgele,,35,960,536,1016,680,,tufts_maske
+1008,saglikli_rastgele,,34,920,528,976,688,,tufts_maske
+1008,saglikli_rastgele,,37,1080,528,1168,664,,tufts_maske
+1009,kacirilan,periapikal lezyon,46,384,456,520,603,,tufts_maske
+1009,kacirilan,periapikal lezyon,15,528,248,600,432,,tufts_maske
+1009,saglikli_rastgele,,34,888,488,952,656,,tufts_maske
+1009,saglikli_rastgele,,35,936,480,1008,664,,tufts_maske
+1010,kacirilan,periapikal lezyon,32,824,472,864,616,,tufts_maske
+1010,saglikli_rastgele,,31,808,472,840,560,,tufts_maske
+1010,saglikli_rastgele,,43,712,488,760,680,,tufts_maske
+1011,kacirilan,periapikal lezyon,43,632,480,712,664,,tufts_maske
+1011,saglikli_rastgele,,23,904,208,984,464,,tufts_maske
+1011,saglikli_rastgele,,32,824,480,880,640,,tufts_maske
+1012,saglikli_rastgele,,12,704,376,760,520,,tufts_maske
+1012,saglikli_rastgele,,32,832,536,880,664,,tufts_maske
+1013,saglikli_rastgele,,26,1016,328,1096,496,,tufts_maske
+1013,saglikli_rastgele,,35,960,520,1032,672,,tufts_maske
+1014,saglikli_rastgele,,12,720,360,784,520,,tufts_maske
+1014,saglikli_rastgele,,24,960,336,1024,520,,tufts_maske
+1015,dogru,periapikal lezyon,46,463.2,489.1,600.1,655.2,0.8445,model
+1015,saglikli_rastgele,,15,544,336,640,488,,tufts_maske
+1015,saglikli_rastgele,,43,648,504,728,672,,tufts_maske
+1016,kacirilan,periapikal lezyon,36,1032,400,1160,592,,tufts_maske
+1016,saglikli_rastgele,,35,976,424,1056,592,,tufts_maske
+1016,saglikli_rastgele,,43,672,432,736,624,,tufts_maske
+1017,saglikli_rastgele,,33,864,512,936,712,,tufts_maske
+1017,saglikli_rastgele,,43,664,512,728,688,,tufts_maske
+1018,saglikli_rastgele,,17,440,296,520,464,,tufts_maske
+1018,saglikli_rastgele,,47,432,472,544,624,,tufts_maske
+1020,saglikli_rastgele,,36,968,488,1096,656,,tufts_maske
+1020,saglikli_rastgele,,41,768,528,808,664,,tufts_maske
+1021,yanlis_alarm,periapikal lezyon,46,521.6,524,667.4,719.3,0.3735,model
+1021,saglikli_rastgele,,27,1040,304,1120,456,,tufts_maske
+1021,saglikli_rastgele,,33,856,496,904,680,,tufts_maske
+1024,saglikli_rastgele,,22,840,304,904,472,,tufts_maske
+1024,saglikli_rastgele,,35,936,488,1000,640,,tufts_maske
+1025,saglikli_rastgele,,11,752,336,816,512,,tufts_maske
+1025,saglikli_rastgele,,17,456,320,536,480,,tufts_maske
+1027,saglikli_rastgele,,31,808,472,848,608,,tufts_maske
+1027,saglikli_rastgele,,33,864,464,920,648,,tufts_maske
+1028,saglikli_rastgele,,13,664,336,720,528,,tufts_maske
+1028,saglikli_rastgele,,36,1008,520,1112,680,,tufts_maske
+1030,saglikli_rastgele,,43,736,512,784,688,,tufts_maske
+1030,saglikli_rastgele,,45,624,512,688,672,,tufts_maske
+1031,saglikli_rastgele,,15,552,328,600,472,,tufts_maske
+1031,saglikli_rastgele,,35,968,480,1032,640,,tufts_maske
+1034,dogru,periapikal lezyon,47,417.5,465.1,552.6,653.3,0.6319,model
+1034,saglikli_rastgele,,13,664,256,720,480,,tufts_maske
+1034,saglikli_rastgele,,33,872,504,944,696,,tufts_maske
+1035,saglikli_rastgele,,15,552,328,616,488,,tufts_maske
+1035,saglikli_rastgele,,34,928,496,992,680,,tufts_maske
+1036,kacirilan,periapikal lezyon,47,384,392,536,536,,tufts_maske
+1036,saglikli_rastgele,,27,1088,240,1168,400,,tufts_maske
+1036,saglikli_rastgele,,33,888,456,944,656,,tufts_maske
+1037,kacirilan,periapikal lezyon,36,1040,512,1176,672,,tufts_maske
+1037,saglikli_rastgele,,24,960,320,1040,528,,tufts_maske
+1037,saglikli_rastgele,,43,680,536,744,696,,tufts_maske
+1038,saglikli_rastgele,,34,896,528,952,672,,tufts_maske
+1038,saglikli_rastgele,,36,984,512,1080,648,,tufts_maske
+1039,saglikli_rastgele,,35,944,512,1025,672,,tufts_maske
+1039,saglikli_rastgele,,38,1152,448,1240,600,,tufts_maske
+1040,saglikli_rastgele,,27,1072,304,1152,464,,tufts_maske
+1040,saglikli_rastgele,,35,912,520,976,688,,tufts_maske
+1041,saglikli_rastgele,,16,464,296,560,488,,tufts_maske
+1041,saglikli_rastgele,,37,1104,496,1200,656,,tufts_maske
+1042,saglikli_rastgele,,16,504,296,584,472,,tufts_maske
+1042,saglikli_rastgele,,17,432,288,520,456,,tufts_maske
+1043,saglikli_rastgele,,28,1120,256,1192,376,,tufts_maske
+1043,saglikli_rastgele,,44,688,472,744,648,,tufts_maske
+1044,saglikli_rastgele,,21,808,288,872,480,,tufts_maske
+1044,saglikli_rastgele,,26,1032,272,1104,448,,tufts_maske
+1046,yanlis_alarm,periapikal lezyon,41,779.6,493.1,819,639.6,0.6132,model
+1046,yanlis_alarm,periapikal lezyon,42,750.1,481.9,789.1,646.6,0.5272,model
+1046,saglikli_rastgele,,11,760,304,816,480,,tufts_maske
+1046,saglikli_rastgele,,27,1088,304,1160,456,,tufts_maske
+1047,saglikli_rastgele,,24,960,248,1024,448,,tufts_maske
+1047,saglikli_rastgele,,42,728,464,768,600,,tufts_maske
+1051,saglikli_rastgele,,46,488,408,600,560,,tufts_maske
+1051,saglikli_rastgele,,47,416,416,512,568,,tufts_maske

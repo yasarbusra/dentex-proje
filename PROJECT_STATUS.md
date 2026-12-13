@@ -36,7 +36,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %74 | H1 + K1-J + K1-E + K1-F1 + H1/I1 taslakları tamam; K1-F2/F3 (K4/K2) ve K1-G (K6) bekleniyor |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %81 | ✅ `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu (12 Ara); ✅ S10: 1000 Tufts EigenCAM haritası (`<KOK>/outputs/dikkat_eigencam_tufts.zip`); ✅ rapor bölümü; sıradaki sunum |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
-| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %70 | Model gerektirmeyen işler bitti (E1 iskeleti, F1 kodu, G1 taslağı). Colab defteri (`notebooks/04_tufts.ipynb`) hazır. K4-E1 provası Colab'da yapıldı (6 Ara, hafta 1 ağırlıklarıyla 20/20 geçerli rapor); gerçek koşu: dondurulmuş ağırlık ve eşikler (15 Ara) |
+| K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Sırada: K4-G1 sonuç bölümü, K4-H1 sunum; K4-E3 K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %58 | K5-F3 ve K5-G1 Colab koşusu (`notebooks/05_analiz.ipynb` hücre 5–6); F1, F2, F4, F5 S9'u bekliyor; K5-E3 K6'nın ⏭️ kararını bekliyor; H1 ve I1 taslakları K5-F sonuçlarını bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %58 | K6-D3 gerçek ağırlıklarla 5 val görüntüsü (`tani_tahmin` geldi); sonra K6-J2 teslim şablonu |
 
@@ -79,8 +79,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ✅ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ✅ |
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
-| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1 iskeleti (`src/tufts/calistir.py`, 16 test) ve Colab defteri (`notebooks/04_tufts.ipynb`) hazır; K6-D akışı (#20) ve K3 `tani_tahmin` (#24) `main`'de; prova Colab'da yapıldı (6 Ara: 20/20 geçerli rapor, E2–F1 hücreleri hatasız); gerçek koşu dondurulmuş ağırlık ve eşikleri (K2-E, K3-D, 15 Ara) bekliyor |
-| K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | 🟦 kod ve testler hazır (`src/tufts/numara_dogrulugu.py`; gerçek etiketle kendi kendini test %100); ölçüm model diş tahminlerini bekliyor |
+| K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1, E2, E4 bitti (13 Ara): 1000/1000 geçerli rapor (Drive `<KOK>/outputs/tufts_rapor/`), `results/tufts/` S9 CSV'leri; periapikal duyarlılık 46/217 = 0,212 (katı 0,138). E3 (DENTEX → Tufts düşüşü) K6-F3'ü bekliyor |
+| K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | ✅ `results/tufts/numara_dogrulugu.csv` (13 Ara): bulunma %88,7, numara doğruluğu %91,5, kadran %99,7 |
 | K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 modelden bağımsız kısımlar yazıldı (`rapor/bolumler/K4_tufts.md`); sonuç başlıkları K4-E'yi bekliyor |
 | K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | ⬜ |
 | K5-A | Göz oranı fonksiyonu + testler (sentetik) | K5 | H1 · 3 Ara | — | K5-C | ✅ |
@@ -186,7 +186,7 @@ flowchart LR
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ✅ kod `main`'de (#4); örnek `results/tani_bulucu/ornek_rapor.json` | — |
 | S7 pipeline | K6 → K4, K1, K3 | 13 Ara | 🟨 | — |
 | S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |
-| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | 🟦 kod hazır (`src/tufts/eslestir.py`, sütunlar S9 ile aynı; sahte veriyle prova); gerçek CSV'ler K4-E'de model çıktısıyla | — |
+| S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | ✅ `results/tufts/eslesme.csv` ve `duyarlilik.csv` dondurulmuş modelle (13 Ara, K4-E2); isteğe bağlı `en_cok_ortusen` sütunu K6 onayını bekliyor | — |
 | S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ✅ 1000 harita, `<KOK>/outputs/dikkat_eigencam_tufts.zip` (tek arşiv: paylaşılan klasöre dosya dosya yazmak Colab'da her dosyada ayrı klasör açıyordu). Not: 5 örneğin 3'ünde tepe noktası kenarda (EigenCAM kenar etkisi) | — |
 | S11 deney kaydı | herkes → K6 | sürekli | ⬜ | — |
 | S12 analiz sonuçları | K5 → K6 | 20 Ara | ⬜ | — |
