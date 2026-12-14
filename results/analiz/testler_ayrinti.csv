@@ -1,0 +1,6 @@
+hipotez,veri,etki_turu,medyan_fark,bootstrap_buyukluk,bootstrap_tahmin,ci95_alt,ci95_ust,gecersiz_tekrar,n_goruntu,n_dis,n_sifir_fark,h0_reddedildi_holm,celiski,dogru_tanimi,plan_sapmasi
+H3,oran_uzman; dogru (n1) vs yanlis_alarm (n2); birim diş,rank-biserial r (pozitif: dogru büyük),4.872848368667482,medyan(dogru) − medyan(yanlis_alarm),4.872848368667482,3.065633975947838,6.781253741351985,0.0,87,94.0,,True,False,en_cok_ortusen (V6),
+H4-CC,"cc: model↔uzman vs ortalama↔uzman; birim görüntü (h4_benzerlik_testleri.csv, K5-F3)",eşleşmiş rank-biserial r (pozitif: model değeri büyük),-0.4875193685727984,,,,,,1000,,0.0,True,False,,
+H4-SIM,"sim: model↔uzman vs ortalama↔uzman; birim görüntü (h4_benzerlik_testleri.csv, K5-F3)",eşleşmiş rank-biserial r (pozitif: model değeri büyük),-0.2436377331745587,,,,,,1000,,0.0,True,False,,
+H4-KL,"kl: model↔uzman vs ortalama↔uzman; birim görüntü (h4_benzerlik_testleri.csv, K5-F3)",eşleşmiş rank-biserial r (pozitif: model değeri büyük),6.210293084511527,,,,,,1000,,0.0,True,False,,
+H4-dis,"kaynak=model, dogru + yanlis_alarm; görüntü medyanı(oran_uzman − oran_ortalama); birim görüntü (n1 = n2 = görüntü)",eşleşmiş rank-biserial r (pozitif: uzman oranı büyük),2.2831309781043947,"medyan(oran_uzman − oran_ortalama), diş",2.441774595058588,0.7631436803653109,2.9386377180422256,0.0,87,94.0,0.0,True,False,en_cok_ortusen (V6),

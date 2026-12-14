@@ -1,0 +1,6 @@
+grup,dislanma_nedeni,n,dogru_tanimi
+dogru,ayni_kutu_tekrari,2,en_cok_ortusen (V6)
+dogru,en_cok_ortusen_degil_V6,24,en_cok_ortusen (V6)
+yanlis_alarm,ayni_kutu_tekrari,1,en_cok_ortusen (V6)
+yanlis_alarm,dis_kutusu_yok_D20,2,en_cok_ortusen (V6)
+kacirilan,dise_degmeyen_lezyon_V7c,10,en_cok_ortusen (V6)

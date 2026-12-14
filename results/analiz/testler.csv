@@ -1,0 +1,6 @@
+hipotez,test,istatistik,p_ham,p_holm,etki_buyuklugu,n1,n2,plan_sapmasi
+H3,mann_whitney_u_cift_yonlu,1727.0,5.063110245385873e-10,1.0126220490771746e-09,0.7989583333333334,30,64,
+H4-CC,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,231.0,6.652435744632755e-165,1.9957307233898264e-164,-0.9990769230769232,1000,1000,
+H4-SIM,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,14.0,3.468636773502924e-165,1.6629295594672565e-164,-0.999944055944056,1000,1000,
+H4-KL,wilcoxon_isaretli_sira_eslesmis_cift_yonlu,0.0,3.325859118934513e-165,1.6629295594672565e-164,1.0,1000,1000,
+H4-dis,wilcoxon_isaretli_sira_tek_orneklem_cift_yonlu_goruntu_medyani,551.0,7.986311095477171e-09,7.986311095477171e-09,0.7121212121212122,87,87,

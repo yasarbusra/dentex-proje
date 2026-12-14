@@ -1,0 +1,4 @@
+dosya,harita,oran_sutunu,dogru_tanimi,plan_sapmasi,n_bootstrap,seed
+goz_orani_gruplar.csv,uzman,oran_uzman,en_cok_ortusen (V6),,1000,42
+goz_orani_gruplar.csv,ortalama,oran_ortalama,en_cok_ortusen (V6),,1000,42
+goz_orani_gruplar.csv,merkez,oran_merkez,en_cok_ortusen (V6),,1000,42
