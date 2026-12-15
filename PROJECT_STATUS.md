@@ -35,7 +35,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %83 | ✅ K1-F (18 Tufts paneli + özet tablo Drive'da) ve ✅ K1-H (`K1_veri.md`); sırada K1-G (K6 bekleniyor) ve K1-I2/I3 prova |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %84 | ✅ zorunlu işlerin hepsi (dondurma, S10, rapor, sunum teslimi); kalan: K2-H3 prova; K2-C1/C2, F1, J1 için K6 ⏭️ kararı |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %68 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). S9 sürüm 2 hazır (13 Ara): `eslesme.csv`'de `en_cok_ortusen` sütunu (doğru 56 satırın 32'si True). Düşüş için ölçüt testten önce belirlendi: iki veri setinde de "değiyor" kuralı. Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %69 | S9 sürüm 2 geldi (13 Ara, `en_cok_ortusen` var); F1, F2, F4, F5 kodu hazır (`src/analysis/s9_analiz.py`, branch `k5/s9-analiz`), ana tanımla (V6) Colab koşusu bekleniyor; H4 ek analizi (D-25, keşif): ayarlar `test_plani.md` §7'ye yazıldı, analiz ana analizden sonra, 20 Ara'ya yetişmezse bırakılır; H1 §4.4 ve §4.8 dolduruldu, kalan sonuçlar F1–F5'i bekliyor |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %65 | K6-D3: çıktı kontrolünde K3 bekleniyor; K6-F test (16 Ara), küretaj için 15 Ara itiraz süresi |
@@ -67,11 +67,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K2-I | Tufts dikkat haritaları (S10) — K6-G'den devredildi | K2 | H3 · 18 Ara | K1-J, K4-B | K5-F, K1-F | ✅ 1000/1000 harita (`tani_bulucu_final.pt`, `model.15`), S10 denetimi geçti; `<KOK>/outputs/dikkat_eigencam_tufts.zip` (açınca `eigencam/<kimlik>.npy`) |
 | K2-J | (ops.) Kutuya özgü Grad-CAM (30–50 tespit) — K6-H'den devredildi | K2 | H3–H4 | K1-J | — | ⏭️ K6 kararı, 2026-12-13: isteğe bağlı, GPU kotası doldu |
 | K3-A | Birleştirme + rapor JSON/görsel + şema doğrulayıcı (sentetik) | K3 | H1 · 4 Ara | S4, S6 tanımı | K6-D, K4-E | ✅ |
-| K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | 🟦 B1, B3, B4, B5 bitti; B2 için K6'nın ⏭️ kararı bekleniyor |
+| K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | ✅ B1, B3, B4, B5 bitti; B2 ⏭️ (K6 kararı 13 Ara) |
 | K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |
 | K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 ✅ `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 pipeline 5/5 rapor geçti |
 | K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | 🟦 E2 kâhin bitti (val); E1/E3 kodu `hata_dentex.py` + val provası (20 örnek görsel) hazır, test K6-F'yi bekliyor |
-| K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ⬜ |
+| K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ✅ `demo/app.py` (15 Ara) |
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | 🟦 G1 val sonuçlarıyla yazıldı (`rapor/bolumler/K3_tani_rapor.md`); test sonuçları K6-F'den sonra |
 | K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | 🟦 H1 taslağı (`K3_sunum.md`, val sayılarıyla); test skoru K6-F'den sonra |
 | K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
