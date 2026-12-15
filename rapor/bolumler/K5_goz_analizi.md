@@ -1,6 +1,6 @@
 # Model doğru sebeple mi biliyor? Göz analizi
 
-> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-13).** Yöntem, önceden kayıtlı kararlar ve sınırlılıklar yazıldı. Dolu sonuçlar: §4.4 (H4 harita benzerliği, K5-F3), §4.7 (akıl sağlığı kontrolü, K5-C2) ve §4.8'deki öğrenci kıyası (K5-G1). S9'a bağlı sonuçlar (§4.1–4.3, §4.5) ve Holm düzeltmesi (§4.6) K5-F tamamlanınca doldurulacak.
+> Sahibi: K5 · Rapor bölümü (K5-H1) · **Sürüm: TASLAK (2026-12-14).** Yöntem, önceden kayıtlı kararlar, sınırlılıklar ve bütün sonuçlar (§4.1–4.8; K5-F1–F5, K5-C2, K5-G1) yazıldı. Kalan: §5 Tartışma ve D-25 keşif analizi (test planı §7, henüz yapılmadı).
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar ve grafikler yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -21,7 +21,7 @@ Göz haritasının bir zaman boyutu yoktur ve dikkat haritası göz haritasıyla
 | Tufts eşleşme tablosu (K4) | Her satır bir diş ya da bulgu: grup (`dogru`, `yanlis_alarm`, `kacirilan`, `saglikli_rastgele`), diş numarası, kutu, kaynak | S9 `results/tufts/eslesme.csv` |
 | Model dikkat haritaları (K2, K1'in fonksiyonuyla) | EigenCAM, tanı bulucunun `model.15` katmanı; orijinal röntgen boyutunda, toplamı 1. Katman DENTEX doğrulama setinde seçildi ve sonuca bakılarak değiştirilmez | S10, `results/dikkat/katman_secimi.md` |
 
-Model Tufts'ta yeniden eğitilmedi; eşikler DENTEX doğrulama setinde donduruldu (K4 bölümü). Tufts'ta çürük ve derin çürük etiketi bulunmadığından dış testin kapsamı ekip kararına bağlıdır (`PROJECT_STATUS.md` §8 madde 10). Grupların hangi tanıları içerdiği K5-F'de bu karara göre yazılacak.
+Model Tufts'ta yeniden eğitilmedi; eşikler DENTEX doğrulama setinde donduruldu (K4 bölümü). Tufts'ta çürük ve derin çürük etiketi bulunmadığından dış testin kapsamı ekip kararına bağlıdır (`PROJECT_STATUS.md` §8 madde 10). S9'daki `dogru`, `yanlis_alarm` ve `kacirilan` satırlarının hepsi periapikal lezyondur (§4.1, §6).
 
 ## 3. Yöntem
 
@@ -49,7 +49,7 @@ Her satırın grubu K4'ün eşleşme kuralından gelir (S9; "değiyor" kuralı, 
 | `kacirilan` | Maske var, model tanı koymamış | Diş kutusu varsa o, yoksa maskenin sınırlayıcı kutusu |
 | `saglikli_rastgele` | Bulgusu olmayan dişlerden görüntü başına en çok 2 diş (seed = 42) | Diş kutusu |
 
-Grup tanımları ve dışlamalar sonuçlar görülmeden kaydedildi (§3.6, V6 ve V7). Bir lezyon çoğu zaman 2–3 dişe değdiği için `dogru` grubuna lezyon başına yalnızca **en çok örtüştüğü diş** girer. Dışlanan satırlar silinmez, nedeniyle işaretlenir ve grup başına sayılır. Kod: `src/analysis/gruplar.py`.
+Grup tanımları ve dışlamalar sonuçlar görülmeden kaydedildi (§3.6, V6 ve V7). Bir lezyon çoğu zaman 2–3 dişe değdiği için `dogru` grubuna lezyon başına yalnızca **en çok örtüştüğü diş** girer. Her grupta aynı röntgende aynı kutuya düşen satırlar bir kez sayılır (test planı §6.1). Dışlanan satırlar silinmez, nedeniyle işaretlenir ve grup başına sayılır. Kod: `src/analysis/gruplar.py`, `src/analysis/s9_analiz.py`.
 
 ### 3.3 Taban haritalar
 
@@ -112,34 +112,82 @@ Test planı (`results/analiz/test_plani.md`) model çıktıları ve dikkat harit
 
 **Veri görülmeden yapılan değişiklik (test planı §6, 12 Aralık):** KL'deki ε, ilk kayıttaki 10⁻⁷ değerinden makine epsilonuna (2,2 × 10⁻¹⁶; Bylinskii ve ark.'nın özgün kodundaki değer) çekildi. Tufts haritası 1615 × 840 piksel ve toplamı 1 olduğu için ortalama piksel değeri ≈ 7,4 × 10⁻⁷'dir. ε = 10⁻⁷ bununla aynı büyüklükte olduğundan, sentetik haritalarla yapılan ölçümde bir haritanın kendisiyle KL'si sıfır yerine −0,10 ile −0,13 arasında çıktı. KL değerleri de haritanın ne kadar odaklı olduğuna bağlı olarak sıkıştı. Bu, H4-KL'de model ile ortalama haritayı farklı etkileyebilirdi. Değişiklik S9 ve S10 üretilmeden yapıldı; plan sapması değildir.
 
-**Plan sapmaları:** <K5-F'den sonra doldurulacak. Yoksa "Plandan sapma olmadı" yazılacak. Özellikle: S9'da `en_cok_ortusen` sütunu gelmezse H3 gevşek tanımla koşulur ve bu, sapma olarak `results/analiz/testler.csv`'de işaretlenir (V6 yedek kuralı).>
+**Plan sapmaları:** Plandan sapma olmadı. S9 sürüm 2'de `en_cok_ortusen` sütunu geldi (K4, 13 Aralık; D-22); H3 ve H4-dis ana tanımla (V6) koşuldu. `results/analiz/testler.csv`'deki `plan_sapmasi` sütunu bütün satırlarda boştur.
+
+**Sonuç görülmeden yazılan uygulama ayrıntısı (test planı §6.1, 13 Aralık):** Her grupta aynı röntgende aynı kutuya düşen satırlar bir kez sayıldı; en yüksek güvenli satır kaldı. Gerekçe V6'nınkiyle aynı: aynı dişin bir gruba birden çok kez girmesi grubu şişirir. Bu kural doğru grubundan 2, yanlış alarmdan 1 satır çıkardı (§4.1). Kural S9 sürüm 2 görüldükten sonra, ama hiçbir göz oranı hesaplanmadan yazıldı.
+
+**Sonuç görüldükten sonra eklenen keşif analizi (test planı §7, D-25):** H4 sonucu görüldükten sonra K6'nın kararıyla bir kenar maskesi ve yumuşatma analizi eklendi. Ayarları analiz yapılmadan sabitlendi. Bu analiz önceden kayıtlı değildir ve H4'ün sonucunu değiştirmez.
 
 ### 3.7 Yazılım ve doğrulama
 
-Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim testlerinden geçer (`tests/test_analiz_goz_orani.py`, `test_analiz_istatistik.py`, `test_analiz_gruplar.py`, `test_analiz_benzerlik.py`). Bütün rastgelelik seed = 42'ye bağlıdır; aynı girdiyle iki koşu birebir aynı sonucu verir.
+Bütün analiz kodu `src/analysis/` altındadır ve sentetik verilerle birim testlerinden geçer (`tests/test_analiz_goz_orani.py`, `test_analiz_istatistik.py`, `test_analiz_gruplar.py`, `test_analiz_benzerlik.py`, `test_analiz_harita_benzerlik.py`, `test_analiz_s9_analiz.py`). Colab çıktılarındaki bütün grup özetleri ve test değerleri, diş bazındaki tablodan yerelde yeniden hesaplanarak doğrulandı. Bütün rastgelelik seed = 42'ye bağlıdır; aynı girdiyle iki koşu birebir aynı sonucu verir.
 
 ## 4. Sonuçlar
 
-> **§4.1–4.3, §4.5 ve §4.6 K5-F'den sonra doldurulacak** (S9 ve Holm). Her sayı `results/analiz/` altındaki bir CSV satırından gelir (S12). Bu taslakta §4.4, §4.7 ve §4.8'deki öğrenci kıyası doludur. §4.4'teki p değerleri **ham**dır; Holm düzeltmesi bütün doğrulayıcı aile (H3, H4-CC/SIM/KL, H4-dis) hazır olunca §4.6'da uygulanır.
+> Her sayı `results/analiz/` altındaki bir CSV satırından gelir (S12 ve yan dosyaları). §4.3, §4.4 ve §4.5'teki tablolarda p değerleri **ham**dır; Holm düzeltmesi bütün doğrulayıcı aileye (H3, H4-CC/SIM/KL, H4-dis) §4.6'da uygulanır. Colab koşusu: `notebooks/05_analiz.ipynb` hücre 1, 2, 7, 8 (2026-12-14); CSV'lerdeki bütün değerler diş bazındaki tablodan (`goz_orani_dis.csv`) yerelde yeniden hesaplandı ve birebir tuttu.
 
 ### 4.1 Analize giren ve dışlanan satırlar
 
-<K5-F'den sonra doldurulacak: grup başına dahil diş sayısı ve dışlama nedenleri (D-20, V7b, V7c, V6), `gruplar.dislanma_ozeti` çıktısından. V3 nedeniyle dışlanan görüntü sayısı.>
+S9 sürüm 2'de (`results/tufts/eslesme.csv`, `en_cok_ortusen` sütunuyla) 970 röntgenden 2228 satır vardır. Bütün `dogru`, `yanlis_alarm` ve `kacirilan` satırları periapikal lezyondur. Dışlamalar önceden kayıtlı kurallarla (V6, V7) ve sonuç görülmeden yazılan uygulama ayrıntısıyla (test planı §6.1) yapıldı; satırlar silinmedi, nedeniyle işaretlendi.
+
+| Grup | S9 satırı | Dışlanan | Neden | Analize giren | Röntgen |
+|---|---|---|---|---|---|
+| Doğru | 56 | 26 | 24 en çok örtüşen diş değil (V6); 2 aynı kutu tekrarı (§6.1) | 30 | 30 |
+| Yanlış alarm | 67 | 3 | 2 diş kutusu yok (D-20, V7a); 1 aynı kutu tekrarı (§6.1) | 64 | 60 |
+| Kaçırılan | 171 | 10 | 10 lezyon hiçbir dişe değmiyor (V7c) | 161 | 157 |
+| Rastgele sağlıklı | 1934 | 0 | — | 1934 | 968 |
+| **Toplam** | **2228** | **39** | | **2189** | **968** |
+
+- Görüntü dışında kalan kutu (V7b) çıkmadı. Uzman göz haritası boş olan görüntü yok (V3 uygulanmadı; 1000 haritanın hepsi K5-B3'te doğrulandı).
+- `dogru` grubundaki 30 satır, katı ölçütte yakalanan 30 periapikal lezyonla aynı sayıdadır (`results/tufts/duyarlilik_kati.csv`: 30 / 217). Aynı kutu tekrarlarından ikisi görüntü 784'tedir: modelin üç bulgusu aynı 36 numaralı dişte.
+- Görüntü 449 (V4) için numaraya göre dışlama yapılmadı. Lezyonları periapikal olmadığı için S9'da lezyon satırı yok; görüntü yalnızca 2 rastgele sağlıklı dişle analize girer.
+
+Kaynak: `results/analiz/goz_orani_dislanma.csv`, `results/analiz/goz_orani_dis.csv` (diş bazında oranlar ve dışlama nedeni).
 
 ### 4.2 Dört grupta göz oranı
 
-<K5-F'den sonra doldurulacak: `results/analiz/goz_orani_gruplar.csv` (S12 sürüm 2: `grup, n, medyan, ortalama, ci95_alt, ci95_ust, harita`; uzman, ortalama ve merkez haritası tek dosyada 12 satır, D-24). Dışlama sayıları `goz_orani_dislanma.csv`, `dogru` tanımı `goz_orani_gruplar_kunye.csv`. Kutu grafiği: `results/analiz/goz_orani_gruplar.png`.>
+Uzman göz haritasıyla diş bazında göz oranı (1 = rastgele bakış). %95 GA medyan içindir: görüntü düzeyinde küme bootstrap, 1000 tekrar, seed = 42. Ortalama, sağa çarpık dağılım yüzünden medyandan büyüktür ve GA'nın dışında kalabilir.
 
-| Grup | n | Medyan | Ortalama | %95 GA |
+| Grup | n (diş) | Medyan | Ortalama | Medyan için %95 GA |
 |---|---|---|---|---|
-| Doğru | — | — | — | — |
-| Yanlış alarm | — | — | — | — |
-| Kaçırılan | — | — | — | — |
-| Rastgele sağlıklı | — | — | — | — |
+| Doğru | 30 | 6,94 | 8,47 | [6,01; 8,22] |
+| Yanlış alarm | 64 | 2,06 | 2,74 | [1,14; 3,55] |
+| Kaçırılan | 161 | 10,10 | 11,22 | [9,03; 11,11] |
+| Rastgele sağlıklı | 1934 | 1,14 | 1,75 | [1,08; 1,22] |
+
+Aynı kutularda taban haritaların oranı (medyan [%95 GA]):
+
+| Grup | Bir-dışarıda ortalama harita | Merkez haritası |
+|---|---|---|
+| Doğru | 1,64 [1,51; 1,73] | 1,66 [1,59; 1,79] |
+| Yanlış alarm | 1,56 [1,49; 1,63] | 1,88 [1,77; 2,00] |
+| Kaçırılan | 1,81 [1,75; 1,86] | 1,93 [1,87; 1,99] |
+| Rastgele sağlıklı | 1,65 [1,64; 1,67] | 2,14 [2,11; 2,16] |
+
+- Uzman oranı lezyonlu gruplarda (kaçırılan 10,10; doğru 6,94) yüksek, yanlış alarmda (2,06) ve rastgele sağlıklı dişlerde (1,14) düşük.
+- Taban haritalarda dört grubun medyanı 1,56 ile 2,14 arasında ve birbirine yakın. Gruplar arasındaki uzman farkı, dişlerin görüntüdeki konumundan ya da uzmanın genel bakış alışkanlığından kaynaklanmıyor.
+- Uzmanın en çok baktığı grup, modelin **kaçırdığı** lezyonlardır. Bu betimseldir; kaçırılan ile doğru arasında test yapılmadı (önceden kayıtlı değil).
+
+Kaynak: `results/analiz/goz_orani_gruplar.csv` (S12 sürüm 2: 4 grup × 3 harita, 12 satır), `goz_orani_gruplar_kunye.csv` (`dogru` tanımı: `en_cok_ortusen (V6)`; plan sapması yok). Kutu grafiği: `results/analiz/goz_orani_gruplar.png` (yalnızca sayılar, D-17).
 
 ### 4.3 H3: doğru ve yanlış alarm
 
-<K5-F'den sonra doldurulacak: Mann–Whitney U, ham ve Holm p, rank-biserial r, medyan fark ve küme bootstrap %95 GA; ikisi çelişiyorsa açık not.>
+**Sonuç (önceden kayıtlı H3, çift yönlü):** Uzman, modelin **doğru** tanı koyduğu dişlere **yanlış alarm** verdiği dişlerden belirgin biçimde daha fazla bakıyor. Beklenen yön tuttu.
+
+| | Değer |
+|---|---|
+| Birim | Diş: doğru n₁ = 30, yanlış alarm n₂ = 64 (87 röntgen) |
+| Medyan göz oranı | doğru 6,94 · yanlış alarm 2,06 |
+| Mann–Whitney U | U = 1727; p (ham) = 5,1 × 10⁻¹⁰; p (Holm) = 1,0 × 10⁻⁹ |
+| Etki büyüklüğü | rank-biserial r = +0,80. Rastgele seçilen bir doğru dişin oranı, rastgele bir yanlış alarm dişininkinden yaklaşık %90 olasılıkla büyük (U / (n₁n₂) = 0,90) |
+| Medyan farkı ve küme bootstrap %95 GA | 4,87 [3,07; 6,78] (görüntü düzeyinde, 1000 tekrar, geçersiz tekrar 0) |
+| Çelişki | Yok: Holm p < 0,05 ve GA 0'ı içermiyor |
+
+**Yorum:** Mann–Whitney dişleri bağımsız sayar. Görüntü düzeyindeki küme bootstrap da aynı yönü verdiği için sonuç bu varsayıma bağlı değil. Dikkat edilecek iki nokta:
+- **`dogru` dişlerde tanım gereği lezyon var, yanlış alarm dişlerinde yok.** Uzmanın lezyonlu dişe daha çok baktığı model olmadan da görülüyor (§4.7; kaçırılan lezyonlarda oran daha da yüksek, §4.2). Bu yüzden H3, uzmanın dikkatinin modelin doğru bulgularında yoğunlaştığını gösterir. Modelin bu bulgulara uzmanla aynı gerekçeyle ulaştığını tek başına göstermez.
+- Doğru grubu küçüktür (30 diş, 30 röntgen) ve tek uzmana dayanır.
+
+Kaynak: `results/analiz/testler.csv` (H3 satırı), `results/analiz/testler_ayrinti.csv`.
 
 ### 4.4 H4: harita benzerliği
 
@@ -164,7 +212,7 @@ Eşleşmiş Wilcoxon işaretli sıra testi, çift yönlü, n = 1000 röntgen, **
 | H4-SIM-merkez | keşif | model − merkez haritası | 99 | 4,5 × 10⁻¹⁶⁵ | −0,185 | −1,000 |
 | H4-KL-merkez | keşif | model − merkez haritası | 0 | 3,3 × 10⁻¹⁶⁵ | +6,03 | +1,000 |
 
-p değerleri normal yaklaşımla hesaplanır. Bu büyüklükteki değerler yalnızca "son derece küçük" diye okunmalıdır; yorum etki büyüklüğüne ve yöne dayanır. Holm düzeltmesi §4.6'da bütün aileye uygulanacak; bu kadar küçük ham p değerlerinde düzeltme sonucun yönünü değiştirmez.
+p değerleri normal yaklaşımla hesaplanır. Bu büyüklükteki değerler yalnızca "son derece küçük" diye okunmalıdır; yorum etki büyüklüğüne ve yöne dayanır. Holm düzeltmesi §4.6'da bütün aileye uygulandı; sonucu değiştirmedi (Holm p ≤ 2,0 × 10⁻¹⁶⁴).
 
 Kaynaklar: `results/analiz/harita_benzerlik.csv` (S12; röntgen × ölçüt satırları) ve `results/analiz/h4_benzerlik_testleri.csv`; kod `src/analysis/harita_benzerlik.py`, Colab `notebooks/05_analiz.ipynb` hücre 5 (2026-12-13).
 
@@ -173,25 +221,46 @@ Kaynaklar: `results/analiz/harita_benzerlik.csv` (S12; röntgen × ölçüt sat�
 - **Haritaların biçimi farklı:** EigenCAM haritası görüntüye yayılmış bir kenar ve doku haritası. Uzman haritası ise birkaç yumuşak lekeden oluşuyor. CC ve SIM piksel bazında örtüşmeyi ölçtüğü için bu biçim farkı benzerliği doğrudan düşürür.
 - **Kenar şeridi:** Model haritalarında görüntü kenarları boyunca parlak bir şerit var. Bu, K2'nin S10 teslim notundaki kenar etkisiyle uyumlu: 5 örneğin 3'ünde haritanın en yüksek değeri kenarda (`PROJECT_STATUS.md` §4 S10; `rapor/bolumler/K2_dis_bulucu.md`). Uzman haritasında karşılığı olmayan bu kütle benzerliği düşürür.
 
-**Yorum:** Bu sonuç bir uygulama hatası değil, kullanılan yöntemin sonucudur. EigenCAM, seçilen katmandaki etkinliğin ilk temel bileşenini gösterir; **sınıfa ve tanıya özgü değildir**. Yani modelin belirli bir tanı için "neye dayandığını" değil, katmanın genel olarak neye tepki verdiğini özetler. Bu nedenle H4'ün sonucu "model, tanı koyarken uzmanın baktığı yerlere bakmıyor" diye okunmamalıdır. Doğru okuma şudur: "EigenCAM'in gösterdiği genel etkinlik deseni, uzmanın bakış dağılımına taban haritalardan daha az benziyor." Göz analizinin ana ölçütü olan diş bazında göz oranı (H3, H4-dis; D-10) bu haritaya dayanmaz ve S9 gelince ayrıca sınanacaktır.
+**Yorum:** Bu sonuç bir uygulama hatası değil, kullanılan yöntemin sonucudur. EigenCAM, seçilen katmandaki etkinliğin ilk temel bileşenini gösterir; **sınıfa ve tanıya özgü değildir**. Yani modelin belirli bir tanı için "neye dayandığını" değil, katmanın genel olarak neye tepki verdiğini özetler. Bu nedenle H4'ün sonucu "model, tanı koyarken uzmanın baktığı yerlere bakmıyor" diye okunmamalıdır. Doğru okuma şudur: "EigenCAM'in gösterdiği genel etkinlik deseni, uzmanın bakış dağılımına taban haritalardan daha az benziyor." Göz analizinin ana ölçütü olan diş bazında göz oranı (H3, H4-dis; D-10) bu haritaya dayanmaz; sonuçları §4.3 ve §4.5'tedir.
 
-**Henüz yapılmayanlar:** Kenar şeridini maskeleme ve model haritasını uzman lekeleri genişliğinde yumuşatma gibi bir duyarlılık analizi önceden kayıtlı planda yoktur. Sonuçlar görüldükten sonra eklenecekse yalnızca keşif olarak eklenir. Karar K6'da (`docs/BULGULAR.md` 2026-12-13).
+**Henüz yapılmayanlar:** Kenar şeridini maskeleme ve model haritasını yumuşatma analizi önceden kayıtlı planda yoktur. K6, sonuçlar görüldükten sonra yalnızca keşif olarak yapılmasına karar verdi (D-25). Ayarlar analizden önce test planı §7'ye yazıldı: kenarlardan %5 maske, model haritasına σ = genişliğin %2'si Gauss. Analiz henüz yapılmadı; 20 Aralık'a yetişmezse yapılmayacak.
 
 ### 4.5 H4-dis: tanı konan dişte uzman ve ortalama harita
 
-<K5-F'den sonra doldurulacak: görüntü düzeyinde Wilcoxon ve diş düzeyi küme bootstrap %95 GA.>
+**Ne sınanıyor:** Modelin tanı koyduğu dişlerde (`kaynak=model`; doğru ve yanlış alarm, 94 diş, 87 röntgen) uzman göz oranı, bir-dışarıda ortalama haritanın aynı kutudaki oranından farklı mı? Her röntgende `oran_uzman − oran_ortalama` farklarının medyanı alınır; bu 87 görüntü medyanı 0'a karşı tek örneklem Wilcoxon ile, çift yönlü sınanır.
+
+**Sonuç (önceden kayıtlı H4-dis):** Uzman, modelin tanı koyduğu dişlere genel bakış alışkanlığının öngördüğünden **daha fazla** bakıyor.
+
+| | Değer |
+|---|---|
+| Birim | Görüntü: n = 87 (94 diş; sıfır fark yok) |
+| Görüntü medyanlarının medyanı (uzman − ortalama) | +2,28; 87 röntgenin 61'inde pozitif |
+| Wilcoxon | W = 551; p (ham) = 8,0 × 10⁻⁹; p (Holm) = 8,0 × 10⁻⁹ |
+| Etki büyüklüğü | eşleşmiş rank-biserial r = +0,71 |
+| Diş düzeyi medyan fark ve küme bootstrap %95 GA | 2,44 [0,76; 2,94] (94 diş, görüntü düzeyinde, 1000 tekrar) |
+| Çelişki | Yok: Holm p < 0,05 ve GA 0'ı içermiyor |
+
+**Yorum:** Bu sonuç §4.4'teki H4 ile birlikte okunmalıdır. Diş düzeyinde uzmanın bakışı modelin işaret ettiği dişlerde yoğunlaşıyor. Piksel düzeyinde ise EigenCAM haritası uzman haritasına benzemiyor. İki sonuç çelişmez: H4-dis modelin **kutusuna**, H4 ise modelin tanıya özgü olmayan **etkinlik haritasına** dayanır (§4.4, §6). H3'teki gibi, tanı konan dişlerin bir kısmında lezyon vardır. Gruplar ayrı sınanmadı; betimsel olarak yanlış alarm dişlerinde de uzman medyanı (2,06) ortalama haritanınkinden (1,56) yüksektir (§4.2).
+
+Kaynak: `results/analiz/testler.csv` (H4-dis satırı), `results/analiz/testler_ayrinti.csv`, `results/analiz/goz_orani_dis.csv`.
 
 ### 4.6 Doğrulayıcı aile ve Holm düzeltmesi
 
-<K5-F'den sonra doldurulacak: `results/analiz/testler.csv` (S12: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2` + test planının istediği `plan_sapmasi`); GA, medyan fark ve çelişki `results/analiz/testler_ayrinti.csv`.>
+Holm düzeltmesi yalnızca önceden kayıtlı 5 doğrulayıcı teste uygulandı; keşif testleri (merkez haritası kıyasları, öğrenci kıyası) aileye girmez. Etki büyüklüğü rank-biserial r'dir (Mann–Whitney için bağımsız, Wilcoxon için eşleşmiş); pozitif değer ilk büyüklüğün (doğru; model; uzman) büyük olduğunu gösterir.
 
-| Hipotez | Test | İstatistik | p (ham) | p (Holm) | Etki büyüklüğü | n₁ | n₂ |
-|---|---|---|---|---|---|---|---|
-| H3 | Mann–Whitney U | — | — | — | — | — | — |
-| H4-CC | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
-| H4-SIM | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
-| H4-KL | Wilcoxon (eşleşmiş) | — | — | — | — | — | — |
-| H4-dis | Wilcoxon (tek örneklem) | — | — | — | — | — | — |
+| Hipotez | Test | İstatistik | p (ham) | p (Holm) | Etki büyüklüğü (r) | n₁ | n₂ | Sonuç (α = 0,05) |
+|---|---|---|---|---|---|---|---|---|
+| H3 | Mann–Whitney U | U = 1727 | 5,1 × 10⁻¹⁰ | 1,0 × 10⁻⁹ | +0,80 | 30 | 64 | H0 reddedildi; beklenen yönde |
+| H4-CC | Wilcoxon (eşleşmiş) | W = 231 | 6,7 × 10⁻¹⁶⁵ | 2,0 × 10⁻¹⁶⁴ | −0,999 | 1000 | 1000 | H0 reddedildi; beklenenin **tersi** yönde |
+| H4-SIM | Wilcoxon (eşleşmiş) | W = 14 | 3,5 × 10⁻¹⁶⁵ | 1,7 × 10⁻¹⁶⁴ | −1,000 | 1000 | 1000 | H0 reddedildi; beklenenin **tersi** yönde |
+| H4-KL | Wilcoxon (eşleşmiş) | W = 0 | 3,3 × 10⁻¹⁶⁵ | 1,7 × 10⁻¹⁶⁴ | +1,000 | 1000 | 1000 | H0 reddedildi; beklenenin **tersi** yönde (KL'de büyük = daha az benzer) |
+| H4-dis | Wilcoxon (tek örneklem, görüntü medyanı) | W = 551 | 8,0 × 10⁻⁹ | 8,0 × 10⁻⁹ | +0,71 | 87 | 87 | H0 reddedildi; uzman oranı ortalama haritanınkinden yüksek |
+
+- Beş testin hepsinde sıfır hipotezi Holm düzeltmesinden sonra da reddedildi. Düzeltme hiçbir testin sonucunu değiştirmedi.
+- H3 ve H4-dis'te küme bootstrap GA'sı ile test arasında çelişki yok (§4.3, §4.5).
+- Plan sapması yok: `testler.csv`'nin `plan_sapmasi` sütunu bütün satırlarda boş.
+
+Kaynak: `results/analiz/testler.csv` (S12: ilk 8 sütun + `plan_sapmasi`), `results/analiz/testler_ayrinti.csv` (medyan fark, GA, çelişki); kod `src/analysis/s9_analiz.py`.
 
 ### 4.7 Akıl sağlığı kontrolü (model yok)
 
@@ -233,7 +302,7 @@ Eşleşmiş Wilcoxon işaretli sıra, çift yönlü. Kaynaklar: `results/analiz/
 - **KL:** Model öğrenciden daha düşük, yani KL'ye göre uzmana daha yakın (787/998). Olası açıklama: KL, karşılaştırılan haritanın sıfıra yakın olduğu yerlerde uzman haritasında yoğunluk varsa çok büyük ceza verir. Model haritası bütün görüntüye yayıldığı için bu cezadan kaçınır, seyrek bir harita ise cezalanır. Öğrenci haritasının seyrekliği ölçülmedi; bu açıklama doğrulanmış değildir.
 - **Ölçütler çelişiyor:** CC ve SIM bir yönü, KL öbür yönü gösteriyor. Bu yüzden "model öğrenci kadar iyi" ya da "öğrenciden iyi" denemez.
 
-`kacirilan` ve `dogru` gibi ek grup karşılaştırmaları S9 gelince eklenecek.
+Test planı §4'teki ek grup karşılaştırmaları (ör. `kacirilan` ile `dogru` arasında Mann–Whitney) ve V6 gevşek tanım tekrarı isteğe bağlıdır; yapılmadı. Dört grubun betimsel değerleri §4.2'dedir.
 
 ## 5. Tartışma
 
