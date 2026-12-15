@@ -6,14 +6,14 @@
 
 Koşudan önce hepsi işaretli olmalı.
 
-- [ ] Ağırlık MD5'leri K2 ve K3'ün yazdıklarıyla aynı (2. hücre, koşu günü yeniden)
-- [ ] `configs/esik_dis.yaml` ve `configs/esik_tani.yaml` `main`'de commit'li
-- [ ] K3 teyidi: final tanı modeli hâlâ `tani_bulucu_h1.pt` (`results/tani_bulucu/final_agirlik.md`'deki `tani_v8m_1024` notu)
-- [ ] Ekip kararı yazıldı: "küretaj" ve "derin çürük" (aşağıda)
-- [ ] `results/veri/test_cikarilanlar.txt` uygulanıyor (akış komutunda `--haric`; 164 rapor beklenir)
-- [ ] `results/deneyler/*.csv` içinde DENTEX test skoru yok
+- [x] Ağırlık MD5'leri K2 ve K3'ün yazdıklarıyla aynı (2026-12-15, Colab 2. hücre: `dis_bulucu_final.pt` `07afd2a8fa45b2f62498b928bf28fe09`, `tani_bulucu_final.pt` `70977ef451af490419dd150ce74cc803` tuttu; Drive'da nihai rapor yedeği yok; 3. hücre `250 görüntü, 250 etiket`; Colab kodu `fb70d0f`, `git status` boş. Koşu günü 2. hücre yeniden çalıştırılır)
+- [x] `configs/esik_dis.yaml` ve `configs/esik_tani.yaml` `main`'de commit'li (2026-12-15: `git ls-files` ikisini de gösteriyor, son değişiklik `b48b356`, çalışma ağacı temiz)
+- [x] K3 teyidi: final tanı modeli hâlâ `tani_bulucu_h1.pt` (2026-12-14, K3: MD5 `70977ef451af490419dd150ce74cc803` kalıyor, `tani_v8m_1024` val'de h1'i geçmedi; `docs/BULGULAR.md` K6 → K3 satırı)
+- [x] Ekip kararı yazıldı: "küretaj" ve "derin çürük" (aşağıda; 2026-12-15, öneri A)
+- [x] `results/veri/test_cikarilanlar.txt` uygulanıyor (akış komutunda `--haric`; 164 rapor beklenir) (2026-12-15: dosyada 86 ad, yorum/boş satır yok, 250 − 86 = 164; `src/pipeline.py` `--haric` seçeneğini okuyor)
+- [x] `results/deneyler/*.csv` içinde DENTEX test skoru yok (2026-12-15: `results/deneyler/*.csv` içinde DENTEX test girdisi yok; `K4.csv`'deki `tufts_dis_test` Tufts'a ait; `results/dentex_test/sonuclar.csv` yok)
 
-**Ekip kararı (küretaj / derin çürük):** _koşudan önce yazılacak (tarih, karar)_
+**Ekip kararı (küretaj / derin çürük): 2026-12-15, öneri A.** Yalnızca karşılığı olan üç tanı (çürük, periapikal lezyon, gömülü diş) değerlendirilir; küretaj kutuları ayrıca işlenmez, o bölgedeki tahminler yanlış alarm sayılır ve bu sınırlılık olarak yazılır; "derin çürük" puanlanmaz. İtiraz süresi 15 Aralık'ta doldu: K3 ve K4 `docs/BULGULAR.md`'de "itiraz yok" yazdı, K1, K2 ve K5'in itiraz etmediği K6'ya bildirildi. Test sonucu görüldükten sonra değiştirilmez.
 
 Karar verilmezse kodun davranışı: testte yalnız çürük, periapikal lezyon ve gömülü diş etiketi alınır; "küretaj", "kanal" vb.
 dişlerdeki tahminler yanlış alarm sayılır; "derin çürük" puanlanmaz.
