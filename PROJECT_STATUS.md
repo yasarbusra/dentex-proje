@@ -189,7 +189,7 @@ flowchart LR
 | S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | ✅ `results/tufts/eslesme.csv` ve `duyarlilik.csv` dondurulmuş modelle (13 Ara, K4-E2); S9 sürüm 2 (D-22): isteğe bağlı `en_cok_ortusen` sütunu eklendi (13 Ara, mevcut raporlardan, model yeniden çalıştırılmadan; doğru 56 satırın 32'si True) | — |
 | S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ✅ 1000 harita, `<KOK>/outputs/dikkat_eigencam_tufts.zip` (tek arşiv: paylaşılan klasöre dosya dosya yazmak Colab'da her dosyada ayrı klasör açıyordu). Not: 5 örneğin 3'ünde tepe noktası kenarda (EigenCAM kenar etkisi) | — |
 | S11 deney kaydı | herkes → K6 | sürekli | ⬜ | — |
-| S12 analiz sonuçları | K5 → K6 | 20 Ara | ✅ `harita_benzerlik.csv` (K5-F3, 13 Ara); `goz_orani_gruplar.csv` (sürüm 2, `harita` sütunu, 12 satır) ve `testler.csv` (14 Ara; sona `plan_sapmasi` sütunu, bütün satırlarda boş; sözleşmeye eklenmesi K6'ya önerildi, BULGULAR 2026-12-13) | — |
+| S12 analiz sonuçları | K5 → K6 | 20 Ara | ✅ `harita_benzerlik.csv` (K5-F3, 13 Ara); `goz_orani_gruplar.csv` (sürüm 2, `harita` sütunu, 12 satır) ve `testler.csv` (14 Ara; sona `plan_sapmasi` sütunu, bütün satırlarda boş; sözleşmeye eklendi: S12 sürüm 3, D-26, 2026-12-15) | — |
 
 ## 5. Ortak teknik kararlar
 
@@ -220,6 +220,7 @@ flowchart LR
 | D-23 | S10'da dikkat haritaları tek arşivde: `<KOK>/outputs/dikkat_eigencam_tufts.zip` (S10 sürüm 2) | Teslim edilen biçim bu; harita biçimi değişmedi | K5 isteği, K2 teyidi, K6, 2026-12-13 |
 | D-24 | S12 göz oranı grup tablosuna `harita` sütunu (S12 sürüm 2); üç harita tek dosyada | Sayılar tek dosyadan izlenebilsin | K5 önerisi, K6 onayı, 2026-12-13 |
 | D-25 | H4 için kenar maskesi ve yumuşatma analizi yapılacak; yalnızca keşif, ayarlar sonuç görülmeden sabit, H4'ün kayıtlı sonucu değişmez | Düşük benzerliğin kenar şeridinden kaynaklanıp kaynaklanmadığı sorusuna cevap vermek | K5 sorusu, K6 kararı, 2026-12-13 |
+| D-26 | S12 `testler.csv`'ye isteğe bağlı son sütun `plan_sapmasi` (S12 sürüm 3) | Önceden kayıtlı test planı her sapmanın `testler.csv`'de ayrı bir sütunda yazılmasını istiyor; ilk 8 sütun değişmedi | K5 isteği, K6 onayı, 2026-12-15 |
 
 ## 6. Veri seti ve model bilgileri
 
