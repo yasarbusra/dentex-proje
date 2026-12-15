@@ -17,4 +17,4 @@
 
 Hata türleri: doğru 94, doğru diş/yanlış tanı 11, doğru tanı/yanlış numara 3, ikisi yanlış 2, yanlış alarm 64, kaçırılan 72.
 
-Not: YOLOv8m tanı bulucu (`tani_v8m_1024`) eğitiliyor. Val'de açık farkla önde biterse bu dosya ve eşikler yeniden üretilir, K6'ya ayrıca bildirilir.
+Not: YOLOv8m tanı bulucu (`tani_v8m_1024`, aynı ayarlar, T4) 2026-12-12'de bitti: dönem 53'te erken durdu, en iyi dönem 33 val mAP50 0.550 / mAP50-95 0.367. h1'i (0.563 / 0.359) geçemedi; nihai ağırlık h1 olarak kalır, bu dosya değişmez.
