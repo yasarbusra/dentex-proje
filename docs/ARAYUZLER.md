@@ -220,10 +220,12 @@ K6'nın `src/common/deney_kaydi.py` → `kaydet(...)` fonksiyonu satırı doğru
 
 ---
 
-## S12 — Analiz sonuçları · Üreten: K5 · Tüketen: K6 (rapor), herkes · Sürüm 2
+## S12 — Analiz sonuçları · Üreten: K5 · Tüketen: K6 (rapor), herkes · Sürüm 3
 
 `results/analiz/goz_orani_gruplar.csv`: `grup, n, medyan, ortalama, ci95_alt, ci95_ust, harita`
-`results/analiz/testler.csv`: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2`
+`results/analiz/testler.csv`: `hipotez, test, istatistik, p_ham, p_holm, etki_buyuklugu, n1, n2, plan_sapmasi`
 `results/analiz/harita_benzerlik.csv`: `goruntu, olcut (cc|sim|kl), model, ortalama_harita, merkez_harita, fark`
 
 `harita` = `uzman` | `ortalama` (bir-dışarıda) | `merkez`: göz oranının hesaplandığı harita. Dört grup × üç harita tek dosyada 12 satırdır.
+
+İsteğe bağlı son sütun `plan_sapmasi` (`testler.csv`): önceden kayıtlı test planından sapmanın açıklaması; boşsa sapma yok. İlk 8 sütun değişmedi, sütun adıyla okuyan tüketiciler etkilenmez. Satırlar yalnızca doğrulayıcı aile (H3, H4-CC, H4-SIM, H4-KL, H4-dis); Holm bu 5 teste uygulanır.
