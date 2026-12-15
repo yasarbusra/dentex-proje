@@ -1,6 +1,6 @@
 # Uzman göz analizi ve istatistik
 
-> Sahibi: K5 · Rapor bölümü (K5-H1) · Sürüm: TASLAK (2026-12-15). Yöntem, önceden kayıtlı kararlar, sonuçlar (§4.1–4.8; K5-F1–F5, K5-C2, K5-G1) ve sınırlılıklar yazıldı. Kalan: §5 Tartışma ve D-25 keşif analizi (test planı §7, henüz yapılmadı).
+> Sahibi: K5 · Rapor bölümü (K5-H1) · Sürüm: TASLAK (2026-12-15). Yöntem, önceden kayıtlı kararlar, sonuçlar (§4.1–4.8; K5-F1–F5, K5-C2, K5-G1) ve sınırlılıklar yazıldı. §5 Tartışma yazıldı. Kalan: D-25 keşif analizi (isteğe bağlı; test planı §7, henüz yapılmadı).
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar ve Şekil X yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -360,7 +360,23 @@ Test planı §4'teki ek grup karşılaştırmaları (ör. `kacirilan` ile `dogru
 
 ## 5. Tartışma
 
-<Birlikte yazılacak. Yazılırken: benzerlik "model doğru sebeple biliyor" diye klinik bir iddiaya çevrilmez; göz haritasından zaman yorumu yapılmaz.>
+Bu bölümün sorusu "model doğru sebeple mi biliyor?" idi. Sonuçlar bu soruya tek bir evet ya da hayır vermiyor; cevap, modelin hangi çıktısına baktığımıza bağlı.
+
+**Kutu düzeyinde uyum var.** Modelin tanı koyduğu dişlerde uzmanın bakışı, uzmanın genel bakış alışkanlığının öngördüğünden daha yoğun (H4-dis, §4.5). Bu yoğunlaşma modelin doğru bulgularında çok daha belirgin: doğru dişlerde medyan göz oranı 6,94, yanlış alarm dişlerinde 2,06 (H3, §4.3). Başka bir deyişle, modelin doğru bulguları uzmanın dikkatinin yoğunlaştığı dişlerde, yanlış alarmları ise uzmanın görece az baktığı dişlerde toplanıyor. Bu, iki grubun göz oranı dağılımlarının karşılaştırmasıdır; bakış düzeyine göre modelin isabet oranı ölçülmedi. Taban haritalarda dört grubun değerlerinin birbirine yakın olması (betimsel; §4.2), bu ayrımın dişlerin görüntüdeki konumundan ya da genel bakış alışkanlığından değil, uzmanın o röntgendeki gerçek bakışından geldiğini gösteriyor.
+
+Bu bulgu dikkatli okunmalıdır. Doğru dişlerde tanım gereği periapikal lezyon var, yanlış alarm dişlerinde yok; uzmanın lezyonlu dişe daha çok baktığı model olmadan da görülüyor (§4.7). Bu yüzden H3 "model uzmanla aynı gerekçeyle karar veriyor" demez; "modelin doğru bulguları, uzmanın dikkatinin yoğunlaştığı yerlerde" der. Bir araştırma önerisi olarak: uzman bakışının düşük olduğu dişlerdeki model tanıları, yanlış alarm olma olasılığı yüksek bulgular olarak ayrıca incelenebilir. Bu öneri bu çalışmada sınanmadı.
+
+**Piksel düzeyinde uyum yok.** EigenCAM dikkat haritası uzman göz haritasına, bir-dışarıda ortalama haritadan ve en basit kıyas noktası olan merkez haritasından daha az benziyor; üç ölçütte de ve röntgenlerin neredeyse hepsinde (§4.4). Bu sonuç ilk bakışta H4-dis ile çelişiyor gibi görünse de iki test farklı şeyleri ölçer. H4-dis modelin kutusuna, yani tanı koyduğu yere dayanır. H4 ise EigenCAM'in ürettiği, sınıfa ve tanıya özgü olmayan genel etkinlik haritasına dayanır. Gözle kontrolde bu haritanın görüntüye yayılmış bir kenar ve doku deseni olduğu ve görüntü kenarlarında parlak bir şerit taşıdığı görüldü (§4.4). Uzmanın birkaç yumuşak lekeden oluşan göz haritasıyla piksel piksel örtüşmemesi bu biçim farkıyla açıklanabilir. Dolayısıyla H4'ün sonucu, modelin karar mantığından çok kullanılan açıklama yönteminin sınırını yansıtıyor: EigenCAM, bu görevde modelin neye dayandığını uzman bakışıyla karşılaştırılabilir biçimde göstermek için uygun bir araç değil.
+
+Öğrenci kıyası (§4.8) bu yorumla uyumlu: tek bir öğrencinin göz haritası da uzmanınkine piksel düzeyinde az benziyor (CC medyanı 0,088). Piksel bazlı benzerlik iki insan gözlemci arasında bile düşük kalabiliyor; bu ölçütlerde düşük değer almak tek başına "yanlış yere bakmak" anlamına gelmiyor. Öğrenci verisi tek kişiye ait olduğu için bu yalnızca bir işarettir (V2).
+
+**Kaçırılan periapikal lezyonlar.** Uzmanın en çok baktığı grup, modelin kaçırdığı periapikal lezyonlardır (medyan göz oranı 10,10; §4.2). Bu betimsel bir bulgudur ve test edilmedi. Yine de uzmanın açıkça dikkat ettiği lezyonların bir kısmını modelin bulamadığını gösteriyor; modelin geliştirilmesi gereken yer burasıdır.
+
+**Sonuçları destekleyen yöntem kararları.** (1) Testler, grup tanımları ve dışlamalar sonuçlar görülmeden kaydedildi; plan sapması olmadı (§3.6). (2) Diş düzeyindeki sonuçlar, aynı röntgendeki dişlerin bağımsız olmamasına karşı görüntü düzeyinde küme bootstrap ile desteklendi; test ile güven aralığı H3'te de H4-dis'te de çelişmedi (§4.3, §4.5). (3) Her uzman sonucu iki taban haritayla karşılaştırıldı (§4.2). (4) Model kullanılmadan yapılan akıl sağlığı kontrolü, göz oranının ve koordinat hizalamasının beklenen yönde çalıştığını gösterdi (§4.7).
+
+**Sonraki adımlar.** Piksel düzeyindeki soru için tanıya ya da kutuya özgü bir dikkat haritası (ör. kutuya özgü Grad-CAM; Selvaraju ve ark., 2017) EigenCAM'den daha uygun bir adaydır. Kenar şeridinin etkisi D-25 keşif analiziyle ölçülebilir (§3.6). Birden çok uzmanın göz verisiyle uzmanlar arası değişkenlik ölçülebilir; diğer tanılar etiketlendiğinde analiz çürük ve derin çürük sınıflarına genişletilebilir.
+
+**Özet.** Modelin doğru bulguları, uzmanın dikkatinin yoğunlaştığı dişlerde; bu ilişki önceden kayıtlı testlerle ve güçlü bir etkiyle gösterildi (H3, H4-dis). Buna karşılık EigenCAM dikkat haritası uzmanın bakışını piksel düzeyinde yansıtmıyor (H4). Bu çalışmanın "model doğru sebeple mi biliyor?" sorusuna cevabı şudur: kutu düzeyinde modelin doğru bulguları uzmanın dikkatiyle örtüşüyor; modelin iç gerekçesini uzmanla karşılaştırmak için ise tanıya özgü bir açıklama yöntemi gerekiyor.
 
 ### Sınırlılıklar
 
