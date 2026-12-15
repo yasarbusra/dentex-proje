@@ -1,6 +1,6 @@
 # K4 — Başka hastanede çalışıyor mu? (Tufts dış test) · sunum içeriği
 
-> Şablon: `sunum/sunum_icerik_sablonu.md` · Slaytlar 9–10 · Süre 2 dk (varsayım, `sunum/README.md`) · Sürüm: 2026-12-13.
+> Şablon: `sunum/sunum_icerik_sablonu.md` · Slaytlar 9–10 · Süre 2 dk (varsayım, `sunum/README.md`) · Sürüm: 2026-12-15.
 > Sayılar **Tufts Dental Database (1000 röntgen)** sonuçlarıdır; model ve eşikler DENTEX'te donduruldu, Tufts'ta yeniden eğitim ya da ayar yok.
 > DENTEX → Tufts düşüşü K6'nın DENTEX test sonucu (K6-F3) gelince doldurulacak; değişecek yerler `[K6-F3 sonrası]` ile işaretli.
 
@@ -11,7 +11,7 @@
 - DENTEX test setindeki duyarlılıkla karşılaştırma: `[K6-F3 sonrası]`
 
 ## Slayt 10: Ne korunuyor, ne korunmuyor?
-**Ana mesaj:** Diş numaralandırma başka kurumda büyük ölçüde korunuyor, tanı korunmuyor.
+**Ana mesaj:** Diş numaralandırma başka kurumda büyük ölçüde korunuyor, periapikal lezyon tespiti korunmuyor.
 - Bulunan kalıcı dişlerin %91,5'i doğru FDI numarasını aldı (20.495 / 22.408 diş, Tufts, 968 röntgen)
 - Lezyonlu gömülü diş (keşif) 40 / 48; çürük ve derin çürük Tufts'ta etiketli olmadığı için değerlendirilemez
 - Rastgele seçilen 5 kaçırılan lezyonun hiçbiri sağlam bir dişin kök ucunda tipik, sınırları belirgin bir radyolüsensi değil (gözle inceleme, keşif)
@@ -37,6 +37,17 @@ Satır K6-F3 gelince doldurulacak. Tufts değeri hazır: `results/tufts/duyarlil
 | Dosya yolu (depo ya da Drive) | Ne gösteriyor | Hangi slayt | Tufts görseli içeriyor mu |
 |---|---|---|---|
 | `<KOK>/outputs/sunum/K4/kacirilan_ornekler/` (5 PNG; mor = uzman lezyon sınırı, beyaz = lezyonun dişi, yeşil = modelin aynı röntgende yakaladığı başka bir lezyon) | Seed 42 ile seçilen 5 kaçırılan periapikal lezyon: tam röntgen ve büyütülmüş bölge | 10 | evet; sunumda gösterilmesi `PROJECT_STATUS.md` §8 madde 8'deki izin teyidine bağlı |
+
+### Görselsiz sürüm (izin netleşmezse)
+Slayt 10'daki Tufts görselinin yerine aşağıdaki tablo konur. Slayt 9 ve iki slaydın metni aynı kalır; tabloda Tufts görüntüsü yoktur.
+
+| Tufts'ta ölçülen | Sonuç |
+|---|---|
+| Diş numarası doğru (bulunan kalıcı dişlerde) | %91,5 (20.495 / 22.408) |
+| Periapikal lezyon yakalandı | %21,2 (46 / 217) |
+| Periapikal lezyon doğru dişte yakalandı (katı ölçüt) | %13,8 (30 / 217) |
+
+Kaynaklar yukarıdaki "Sayılar ve kaynakları" tablosundadır.
 
 ## Sınırlılık (tek cümle)
 Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor (hata analizi de yalnızca bu sınıfı kapsıyor, çürüğe genellenemez) ve Tufts röntgenleri DENTEX'tekilerden küçük (1615 × 840), bu yüzden düşüşün ne kadarının kurum farkından, ne kadarının çözünürlük farkından geldiği ayrılamıyor.
