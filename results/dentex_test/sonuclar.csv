@@ -1,0 +1,49 @@
+bolme,kosu,duzey,olcut,deger,dogru,toplam,goruntu_sayisi
+test,son_islemli,Quadrant,AP,0.3974,,,164
+test,son_islemli,Quadrant,AP50,0.5945,,,164
+test,son_islemli,Quadrant,AP75,0.4702,,,164
+test,son_islemli,Quadrant,AR,0.7215,,,164
+test,son_islemli,Enumeration,AP,0.2274,,,164
+test,son_islemli,Enumeration,AP50,0.3282,,,164
+test,son_islemli,Enumeration,AP75,0.2751,,,164
+test,son_islemli,Enumeration,AR,0.5834,,,164
+test,son_islemli,Diagnosis,AP,0.3736,,,164
+test,son_islemli,Diagnosis,AP50,0.5513,,,164
+test,son_islemli,Diagnosis,AP75,0.4563,,,164
+test,son_islemli,Diagnosis,AR,0.632,,,164
+test,son_islemli,Aggregates,AP,0.3328,,,164
+test,son_islemli,Aggregates,AP50,0.4914,,,164
+test,son_islemli,Aggregates,AP75,0.4005,,,164
+test,son_islemli,Aggregates,AR,0.6456,,,164
+test,son_islemli,Duyarlilik,çürük,0.3173,152,479,164
+test,son_islemli,Duyarlilik,derin çürük,,0,0,164
+test,son_islemli,Duyarlilik,periapikal lezyon,0.1887,10,53,164
+test,son_islemli,Duyarlilik,gömülü diş,0.8929,150,168,164
+test,son_islemli,DuyarlilikDegiyor,çürük,0.5511,264,479,164
+test,son_islemli,DuyarlilikDegiyor,derin çürük,,0,0,164
+test,son_islemli,DuyarlilikDegiyor,periapikal lezyon,0.2264,12,53,164
+test,son_islemli,DuyarlilikDegiyor,gömülü diş,0.8988,151,168,164
+test,son_islemsiz,Quadrant,AP,0.3974,,,164
+test,son_islemsiz,Quadrant,AP50,0.5945,,,164
+test,son_islemsiz,Quadrant,AP75,0.4702,,,164
+test,son_islemsiz,Quadrant,AR,0.7215,,,164
+test,son_islemsiz,Enumeration,AP,0.2335,,,164
+test,son_islemsiz,Enumeration,AP50,0.3353,,,164
+test,son_islemsiz,Enumeration,AP75,0.2844,,,164
+test,son_islemsiz,Enumeration,AR,0.5979,,,164
+test,son_islemsiz,Diagnosis,AP,0.3736,,,164
+test,son_islemsiz,Diagnosis,AP50,0.5513,,,164
+test,son_islemsiz,Diagnosis,AP75,0.4563,,,164
+test,son_islemsiz,Diagnosis,AR,0.632,,,164
+test,son_islemsiz,Aggregates,AP,0.3348,,,164
+test,son_islemsiz,Aggregates,AP50,0.4937,,,164
+test,son_islemsiz,Aggregates,AP75,0.4036,,,164
+test,son_islemsiz,Aggregates,AR,0.6505,,,164
+test,son_islemsiz,Duyarlilik,çürük,0.3173,152,479,164
+test,son_islemsiz,Duyarlilik,derin çürük,,0,0,164
+test,son_islemsiz,Duyarlilik,periapikal lezyon,0.1887,10,53,164
+test,son_islemsiz,Duyarlilik,gömülü diş,0.8929,150,168,164
+test,son_islemsiz,DuyarlilikDegiyor,çürük,0.5511,264,479,164
+test,son_islemsiz,DuyarlilikDegiyor,derin çürük,,0,0,164
+test,son_islemsiz,DuyarlilikDegiyor,periapikal lezyon,0.2264,12,53,164
+test,son_islemsiz,DuyarlilikDegiyor,gömülü diş,0.8988,151,168,164

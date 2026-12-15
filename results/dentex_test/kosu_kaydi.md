@@ -1,6 +1,6 @@
 # DENTEX nihai test koşusu (K6-F) · koşu kaydı
 
-> **Durum: koşu YAPILMADI.** Test bir kez çalıştırılır (D-08). Bu dosya 16 Aralık'ta yukarıdan aşağı uygulanır.
+> **Durum: koşu YAPILDI (2026-12-15, 20:01, tek koşu, D-08).** Sonuçlar `sonuclar.csv`, tam çıktı `kosu.log` (aşağıda "Nihai koşu"). Yeniden koşulmaz; hata olursa raporlar Drive yedeğinden açılır.
 
 ## 1. Ön kontrol (K6-F1)
 
@@ -112,15 +112,50 @@ files.download('results/dentex_test/sonuclar.csv'); files.download('/content/tes
 
 ## 3. Koşudan sonra
 
-- [ ] `sonuclar.csv` depoya kondu (`results/dentex_test/`)
-- [ ] `sonuclar.csv`'de `DuyarlilikDegiyor` satırları var; `periapikal lezyon` `dogru` / `toplam` K4'e bildirildi (`rapor/bolumler/K4_tufts.md` §8.2)
-- [ ] Komut çıktısı (`kosu.log`) aşağıdaki "Nihai koşu" başlığına eklendi (K6-F2)
+- [x] `sonuclar.csv` depoya kondu (`results/dentex_test/`)
+- [x] `sonuclar.csv`'de `DuyarlilikDegiyor` satırları var (periapikal lezyon 12/53); K4'e bildirim `docs/BULGULAR.md` K6 → K4 satırı (2026-12-15)
+- [x] Komut çıktısı (`kosu.log`) aşağıdaki "Nihai koşu" başlığına eklendi (K6-F2)
 - [ ] Yarışma kıyas tablosu `yarisma_kiyasi.md`, "yaklaşık" etiketiyle (K6-F4)
-- [ ] K3'e rapor yedeğinin yolu bildirildi (`docs/BULGULAR.md`)
+- [x] K3'e rapor yedeğinin yolu bildirildi (`docs/BULGULAR.md` K6 → K3 satırı, 2026-12-15)
 
 ## Nihai koşu
 
-_Henüz yok._
+2026-12-15 (koşu günü öne alındı; ağırlıklar ve eşikler 12 Aralık'ta donmuştu). Colab CPU, tek sekme, kod `917b0a9` (`main`).
+Ön kontrol §1 tamam: iki MD5 tuttu, 250 görüntü + 250 etiket, `--haric` ile 86 görüntü çıkarıldı.
+Küretaj kararı A (§1): "derin çürük" testte etiketsiz, bu yüzden duyarlılığı `0/0` ve puanlanmaz.
+
+Komut (hücre 4, tek seferlik; ayrıntı §2):
+
+```
+python -m src.pipeline --girdi /content/data/raw/images/test --haric results/veri/test_cikarilanlar.txt --ap \
+    --cikti /content/test/son_islemli --son-islemsiz-cikti /content/test/son_islemsiz \
+    --dis <KOK>/weights/dis_bulucu_final.pt --tani <KOK>/weights/tani_bulucu_final.pt
+python -m src.eval --bolme test --raporlar /content/test/<kosu> --gt /content/data/raw/test_label \
+    --csv results/dentex_test/sonuclar.csv --kosu <son_islemli|son_islemsiz>
+```
+
+Çıktı: 164 + 164 rapor, 5.135 bulgu (`conf_ap`), dişsiz bulgu yok, hata yok. Rapor yedeği Drive'da
+`<KOK>/outputs/nihai_test_raporlar.zip`; sonuçlar ve günlük `<KOK>/outputs/nihai_test_sonuclar.csv`, `nihai_test_kosu.log`.
+Tam günlük: `results/dentex_test/kosu.log`. Sayıların kaynağı: `results/dentex_test/sonuclar.csv` (DENTEX test, 164 görüntü).
+
+| Düzey | Son işlemli AP | AP50 | Son işlemsiz AP | AP50 |
+|---|---|---|---|---|
+| Kadran | 0,3974 | 0,5945 | 0,3974 | 0,5945 |
+| Numara | 0,2274 | 0,3282 | 0,2335 | 0,3353 |
+| Tanı | 0,3736 | 0,5513 | 0,3736 | 0,5513 |
+| Ortalama | 0,3328 | 0,4914 | 0,3348 | 0,4937 |
+
+Sınıf başına duyarlılık (conf >= 0,35; iki koşuda aynı):
+
+| Sınıf | IoU >= 0,5 | değiyor |
+|---|---|---|
+| çürük | 152/479 (0,3173) | 264/479 (0,5511) |
+| derin çürük | 0/0 | 0/0 |
+| periapikal lezyon | 10/53 (0,1887) | 12/53 (0,2264) |
+| gömülü diş | 150/168 (0,8929) | 151/168 (0,8988) |
+
+Val ile aynı yönde: son işlem numara AP'sini artırmadı (0,2274 son işlemli, 0,2335 son işlemsiz). Sonuçlara bakılarak eşik,
+ağırlık ya da ölçüt değiştirilmedi.
 
 ## Prova (val, 2026-12-13)
 

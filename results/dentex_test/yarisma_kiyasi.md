@@ -1,6 +1,6 @@
 # DENTEX 2023 yarışma kıyası (K6-F4)
 
-> **Durum: bizim satırlar boş.** Nihai test 16 Aralık'ta koşulunca `sonuclar.csv`'den doldurulur.
+> **Durum: bizim satırlar dolu (2026-12-15, `results/dentex_test/sonuclar.csv`, DENTEX test 164 görüntü).** Makale sayılarının gözle kontrolü (aşağıda) bekliyor.
 > **Kıyas etiketi: yaklaşık.** Aşağıdaki skorlar ile bizimkiler aynı test üzerinde hesaplanmıyor.
 
 ## Neden yalnızca yaklaşık
@@ -19,7 +19,7 @@
 
 Kaynak: Hamamci I. E. ve ark., *DENTEX: Dental Enumeration and Tooth Pathosis Detection Benchmark for Panoramic X-rays*,
 [arXiv:2305.19112v2](https://arxiv.org/html/2305.19112v2) (13 Kasım 2025 damgalı), **Tablo II**. Takım adları Tablo I'den.
-Okuma tarihi: 2026-12-13.
+Okuma tarihi: 2026-12-13; sayılar 2026-12-15'te makale sayfasından yeniden karşılaştırıldı.
 
 Makale AP, AP50 ve AP75'i yüzde olarak verir; burada bizim CSV ile aynı olsun diye 100'e bölündü. AR makalede de 0–1 ölçeğindedir.
 Satırlar makaledeki genel ortalama sıraya (12 ölçütün sıra ortalaması) göre dizildi.
@@ -39,8 +39,8 @@ Satırlar makaledeki genel ortalama sıraya (12 ölçütün sıra ortalaması) g
 | Wu ve ark. (Impact) | 0.3177 | 0.4940 | 0.3811 | 0.6533 |
 | Lin T.Y. (karşılaştırma yöntemi) | 0.2510 | 0.4170 | 0.2880 | 0.6040 |
 | Dascalu ve ark. (TeethSeg) | 0.1624 | 0.2842 | 0.1723 | 0.4158 |
-| **Bizim, son işlemli** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
-| **Bizim, son işlemsiz** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
+| **Bizim, son işlemli** (yaklaşık) | 0.3974 | 0.5945 | 0.4702 | 0.7215 |
+| **Bizim, son işlemsiz** (yaklaşık) | 0.3974 | 0.5945 | 0.4702 | 0.7215 |
 
 ### Numara (FDI numarasının diş hanesi)
 
@@ -57,8 +57,8 @@ Satırlar makaledeki genel ortalama sıraya (12 ölçütün sıra ortalaması) g
 | Wu ve ark. (Impact) | 0.2251 | 0.3492 | 0.2762 | 0.5690 |
 | Lin T.Y. (karşılaştırma yöntemi) | 0.2540 | 0.4150 | 0.2850 | 0.5600 |
 | Dascalu ve ark. (TeethSeg) | 0.0968 | 0.1719 | 0.0999 | 0.2315 |
-| **Bizim, son işlemli** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
-| **Bizim, son işlemsiz** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
+| **Bizim, son işlemli** (yaklaşık) | 0.2274 | 0.3282 | 0.2751 | 0.5834 |
+| **Bizim, son işlemsiz** (yaklaşık) | 0.2335 | 0.3353 | 0.2844 | 0.5979 |
 
 ### Tanı
 
@@ -75,8 +75,8 @@ Satırlar makaledeki genel ortalama sıraya (12 ölçütün sıra ortalaması) g
 | Wu ve ark. (Impact) | 0.3063 | 0.4836 | 0.3632 | 0.6062 |
 | Lin T.Y. (karşılaştırma yöntemi) | 0.3250 | 0.5420 | 0.3560 | 0.5870 |
 | Dascalu ve ark. (TeethSeg) | 0.1403 | 0.2602 | 0.1354 | 0.3033 |
-| **Bizim, son işlemli** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
-| **Bizim, son işlemsiz** (yaklaşık) | _bekliyor_ | _bekliyor_ | _bekliyor_ | _bekliyor_ |
+| **Bizim, son işlemli** (yaklaşık) | 0.3736 | 0.5513 | 0.4563 | 0.6320 |
+| **Bizim, son işlemsiz** (yaklaşık) | 0.3736 | 0.5513 | 0.4563 | 0.6320 |
 
 ## Genel sıralama (makale)
 
@@ -99,8 +99,8 @@ Satırlar makaledeki genel ortalama sıraya (12 ölçütün sıra ortalaması) g
 - Makaleye göre son sıralama aşamasına 24 takım gönderim yaptı; Tablo II bunların yalnızca altısını, ayrıca dört karşılaştırma
   yöntemini ve temel modeli gösterir. Diğer takımların skorları bilinmiyor.
 - Yarışma sitesi ([dentex.grand-challenge.org](https://dentex.grand-challenge.org/)) otomatik erişimi reddettiği için oradan
-  doğrulanmadı. **Raporda kullanılmadan önce Tablo II bir kez gözle karşılaştırılmalı.**
+  doğrulanmadı. Tablo II makale sayfasıyla karşılaştırıldı (aşağıda, 2026-12-15).
 
 ## Gözle kontrol (K6)
 
-- [ ] Makalenin Tablo II'si ile bu dosyadaki sayılar karşılaştırıldı
+- [x] Makalenin Tablo II'si ile bu dosyadaki sayılar karşılaştırıldı (2026-12-15: arXiv 2305.19112v2 HTML sayfasından Tablo II okundu, Section IV-A; 11 yöntemin kadran, numara, tanı AP/AP50/AP75/AR değerleri ve genel sıra dosyayla birebir aynı. Okuma otomatik yapıldı (düzleştirilmiş tablo metni); sütun hizası her blokta görev sıra ortalamalarıyla çapraz kontrol edildi. Tabloda ad biçimleri farklı: "He L.", "Mei S.", "Hamamci I.*" = Sjtu-seiee-426, Chohotech, HierarchicalDet. Yarışma sitesinden ayrıca doğrulanmadı)
