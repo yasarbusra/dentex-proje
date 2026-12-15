@@ -38,7 +38,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). S9 sürüm 2 hazır (13 Ara): `eslesme.csv`'de `en_cok_ortusen` sütunu (doğru 56 satırın 32'si True). Düşüş için ölçüt testten önce belirlendi: iki veri setinde de "değiyor" kuralı. Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %92 | K5-F bitti (14 Ara; H3 ve H4-dis Holm sonrası reddedildi, plan sapması yok). Rapor bölümü (H1) ve sunum içeriği (I1, slayt 11–12) tamamlandı (15 Ara). Sırada: sunumun K6'ya teslimi (I2, 24 Ara), prova (I3); H4 ek analizi (D-25, keşif; 20 Ara'ya yetişmezse bırakılır) |
-| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %65 | K6-D3: çıktı kontrolünde K3 bekleniyor; K6-F test (16 Ara), küretaj için 15 Ara itiraz süresi |
+| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %71 | ✅ K6-D; ✅ K6-F1 ön kontrol (15 Ara: MD5'ler Colab'da tuttu, 250/250 test görüntüsü, küretaj kararı A); sırada 16 Ara tek test koşusu (F2) |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
 
@@ -81,8 +81,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K4-D | Koordinat hizalama + doğru/yanlış/kaçırılan kuralı (GT ile test) | K4 | H2 · 14 Ara | K4-B, K4-C | K4-E | ✅ |
 | K4-E | Modeli Tufts'ta çalıştır + kategori başına duyarlılık (S9) | K4 | H3 · 18 Ara | K6-D, K2-E, K3-D, K4-D | K5-F, K1-F | 🟦 E1, E2, E4 bitti (13 Ara): 1000/1000 geçerli rapor (Drive `<KOK>/outputs/tufts_rapor/`), `results/tufts/` S9 CSV'leri; periapikal duyarlılık 46/217 = 0,212 (katı 0,138). E3 (DENTEX → Tufts düşüşü) K6-F3'ü bekliyor; ölçüt testten önce belirlendi (iki tarafta da "değiyor", BULGULAR 2026-12-13). S9 sürüm 2 `en_cok_ortusen` sütunu eklendi (13 Ara; doğru 56 satırın 32'si True) |
 | K4-F | (koşullu) Tufts FDI numaralandırma doğruluğu | K4 | H3 | K4-A (FDI var mı?) | — | ✅ `results/tufts/numara_dogrulugu.csv` (13 Ara): bulunma %88,7, numara doğruluğu %91,5, kadran %99,7 |
-| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 `rapor/bolumler/K4_tufts.md`: yöntem, Tufts sonuçları (§8.1, 8.3–8.5) ve yorum yazıldı (13 Ara); §8.2 DENTEX → Tufts düşüşü K6-F3'ü bekliyor |
-| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | 🟦 H1 taslağı (`rapor/bolumler/K4_sunum.md`, 13 Ara, Tufts sayılarıyla); düşüş tablosu satırı K6-F3'ü bekliyor |
+| K4-G | Rapor bölümü | K4 | H4 · 23 Ara | K4-E | K3-I | 🟦 `rapor/bolumler/K4_tufts.md`: yöntem, Tufts sonuçları (§8.1, 8.3–8.5) ve yorum yazıldı (13 Ara); ana rapor yazım kurallarına uyarlandı (15 Ara); §8.2 DENTEX → Tufts düşüşü K6-F3'ü bekliyor |
+| K4-H | Sunum içeriği teslimi + prova | K4 | H4 · 24 Ara | K4-G | K6-J | 🟦 H1 taslağı (`rapor/bolumler/K4_sunum.md`, 13 Ara, Tufts sayılarıyla; K6 geri bildirimi işlendi, görselsiz sürüm eklendi 15 Ara); düşüş tablosu satırı K6-F3'ü bekliyor |
 | K5-A | Göz oranı fonksiyonu + testler (sentetik) | K5 | H1 · 3 Ara | — | K5-C | ✅ |
 | K5-B | Ortalama göz haritası (bir-dışarıda) + merkez haritası | K5 | H1 · 7 Ara | K4-B | K5-C | ✅ B1, B2 (`src/analysis/taban.py`); B3 Colab: 1000/1000 harita 1615 × 840 doğrulandı, 5 röntgende taban harita görseli Drive'da (D-17) |
 | K5-C | Dört grup analizi — Tufts maskeleriyle provası | K5 | H2 · 11 Ara | K5-A, K5-B, K4-B | K5-F | ✅ C1 `src/analysis/gruplar.py`, C3 kutu grafiği şablonu; C2 Colab provası (204 periapikal görüntü, akıl sağlığı kontrolü beklenen yönde; `rapor/bolumler/K5_goz_analizi.md` §4.7) |
@@ -95,8 +95,8 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K6-A | `requirements.txt` sürüm sabitleme, `.gitignore`, README iskeleti, PR şablonu (depo + `main` koruması + davetler depo sahibinde, yapıldı) | K6 | H1 · 1–2 Ara | — | herkes | ✅ |
 | K6-B | `src/common` (fdi, sabitler, yollar, deney_kaydi) + test | K6 | H1 · 1 Ara | — | K1-B, herkes | ✅ |
 | K6-C | DENTEX değerlendirme kodunu çalışır hale getirme | K6 | H1 · 7 Ara | K1-C | K2-D, K3-C, K6-F | ✅ |
-| K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | 🟨 |
-| K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | 🟦 test hazırlığı (değerlendirme kodu); koşu yapılmadı |
+| K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | ✅ |
+| K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | 🟦 F1 ön kontrol ✅ (15 Ara, `results/dentex_test/kosu_kaydi.md`); koşu yapılmadı, 16 Ara |
 | K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | ⬜ |
 | K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | 🟦 J1 (şablon), J2 (duyuru), J3 (prova planı) bitti; J4 ilk geri bildirim verildi (13 Ara), K5 içeriği ve K4 düşüş satırı bekleniyor |
 
