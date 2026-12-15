@@ -97,7 +97,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K6-C | DENTEX değerlendirme kodunu çalışır hale getirme | K6 | H1 · 7 Ara | K1-C | K2-D, K3-C, K6-F | ✅ |
 | K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | ✅ |
 | K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | ✅ nihai test koşuldu (15 Ara, tek koşu, 164 görüntü, `results/dentex_test/`); kıyas "yaklaşık"; Aşama 1 kilometre taşı ✅ |
-| K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | ⬜ |
+| K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | 🟦 I1 tur 1 yapıldı (15 Ara, `sunum/izlenebilirlik_kontrolu.md`: tutarsızlık yok; `results/deneyler.csv` birleştirildi); tur 2 24–27 Ara |
 | K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | 🟦 J1 (şablon), J2 (duyuru), J3 (prova planı) bitti; J4 ilk geri bildirim verildi (13 Ara), K5 içeriği ve K4 düşüş satırı bekleniyor |
 
 ## 3. Bağımlılık grafiği
