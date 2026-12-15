@@ -208,7 +208,7 @@ Eşlenen dişlerde ortanca kesişim oranı 0,733.
 
 ## 9. Yorum
 
-**Numaralandırma Tufts'ta büyük ölçüde korunuyor, tanı korunmuyor.** Model Tufts dişlerinin %88,7'sini buluyor ve bulduklarının %91,5'ine doğru numara veriyor. Buna karşılık periapikal lezyonların yalnızca %21,2'sini yakalıyor. Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; yani sorun çok sayıda yanlış bulgu değil, bulgunun hiç üretilmemesi.
+**Numaralandırma Tufts'ta büyük ölçüde korunuyor, periapikal lezyon tespiti korunmuyor.** Model Tufts dişlerinin %88,7'sini buluyor ve bulduklarının %91,5'ine doğru numara veriyor. Buna karşılık periapikal lezyonların yalnızca %21,2'sini yakalıyor. Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; yani sorun çok sayıda yanlış bulgu değil, bulgunun hiç üretilmemesi.
 
 Bu düşüşün nedenleri bu çalışmada birbirinden ayrılamıyor:
 - Tufts röntgenleri DENTEX'tekilerden küçük (§10 madde 5).
