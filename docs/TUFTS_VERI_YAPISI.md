@@ -447,17 +447,19 @@ K5-C2'deki provanın (anormal diş ile sağlam diş karşılaştırması) Tufts 
 - Dişleri bağımsız sayan Mann–Whitney testi yalnızca ek bilgi olarak verilsin; aynı röntgendeki dişler bağımsız olmadığı için p değerini yapay olarak küçültür.
 
 ### 11.7 [K5 ve K4 · karar: K4 kuralı, K5 analiz] "Değiyor" kuralının gevşekliği
-**Ölçüm** (200 periapikal görüntü, sağlam diş kutularıyla):
+**Ölçüm** (2026-12-18, tam veri: periapikal lezyonlu 210 görüntüde 217 lezyon, yükleyicinin poligondan hesapladığı kalıcı diş kutularıyla; değme testi `eslestir.degiyor`):
 
-| Lezyon maskesinin değdiği diş kutusu sayısı | Görüntü |
+| Lezyon maskesinin değdiği kalıcı diş kutusu sayısı | Lezyon |
 |---|---|
-| 1 | 53 |
-| 2 | 58 |
-| 3 | 29 |
-| 4 veya daha fazla | 60 |
-| 0 (dişsiz bölge) | 8 |
+| 1 | 52 |
+| 2 | 57 |
+| 3 | 34 |
+| 4 veya daha fazla | 67 |
+| 0 (dişsiz bölge) | 7 |
 
-Lezyon alanının en çok örtüşen dişe düşen payı ortanca %66. Lezyonların %26'sında bu pay yarının altında.
+Lezyonun diş kutularıyla örtüşen alanı içinde en çok örtüştüğü kutunun payı ortanca %63. Lezyonların %29'unda bu pay yarının altında.
+
+_Düzeltme notu:_ İlk sürümdeki sayılar (1: 53, 2: 58, 3: 29, 4+: 60, 0: 8; pay %66, yarının altı %26) 200 görüntülük bir örnekten alınmıştı ve tablo başlığı "görüntü" diyordu; toplamları da 208 ediyordu. Tablo tam veriyle ve lezyon başına yeniden hesaplandı. Sonuç değişmedi: lezyonların çoğu (158/217) birden fazla diş kutusuna değiyor.
 
 **Sonuç:** "Değiyor" kuralıyla, model lezyonun **komşu dişine** tanı koysa da doğru sayılabilir. Panoramikte diş kutuları birbirine bindiği için bu kaçınılmaz.
 

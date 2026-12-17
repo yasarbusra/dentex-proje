@@ -1,6 +1,6 @@
 # K4 — Başka hastanede çalışıyor mu? (Tufts dış test) · sunum içeriği
 
-> Şablon: `sunum/sunum_icerik_sablonu.md` · Slaytlar 9–10 · Süre 2 dk (varsayım, `sunum/README.md`) · Sürüm: 2026-12-18.
+> Şablon: `sunum/sunum_icerik_sablonu.md` · Slaytlar 9–10 · Süre 2 dk (varsayım, `sunum/README.md`) · Sürüm: 2026-12-18 (konuşma metni ve soru cevapları eklendi).
 > DENTEX testi dışındaki sayılar **Tufts Dental Database (1000 röntgen)** sonuçlarıdır; model ve eşikler DENTEX'te donduruldu, Tufts'ta yeniden eğitim ya da ayar yok.
 > DENTEX sayıları K6'nın tek seferlik nihai testindendir (K6-F3, 15 Aralık 2026, 164 görüntü).
 
@@ -58,5 +58,31 @@ Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor (hata analizi de
 - Panetta K., Rajendran R., Ramesh A., Rao S. P., Agaian S. Tufts Dental Database: A Multimodal Panoramic X-Ray Dataset for Benchmarking Diagnostic Systems. *IEEE Journal of Biomedical and Health Informatics*, 26(4):1650–1659, 2022.
 - Hamamci I. E. ve ark. DENTEX: An Abnormal Tooth Detection with Dental Enumeration and Diagnosis Benchmark for Panoramic X-rays. arXiv:2305.19112, 2023.
 
-## Gelmesi muhtemel soru
+## Gelmesi muhtemel soru (şablon alanı)
 Eşiği Tufts'ta düşürseydiniz daha çok lezyon yakalanmaz mıydı? — cevaplayacak: K4 (eşik DENTEX doğrulama setinde seçilip donduruldu; Tufts sonucuna bakarak değiştirmek test setinde ayar yapmak olur ve dış testi geçersiz kılar. Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi, gözle incelenen kaçırılan örnekler de tipik görünümde değil; `rapor/bolumler/K4_tufts.md` §8.1, §9)
+
+## Konuşma metni (2 dakika, yaklaşık 240 kelime)
+
+> Prova için. Sayılar yukarıdaki slaytlarla ve "Sayılar ve kaynakları" tablosuyla aynıdır.
+
+**Giriş (Slayt 9 açılırken):** Peki model başka bir hastanenin verisinde de çalışıyor mu? Bunu Tufts Dental Database'le sınadık: başka bir kurumdan 1000 panoramik röntgen. Modeli Tufts'ta yeniden eğitmedik, hiçbir ayarını değiştirmedik; eşikler DENTEX'te donduruldu.
+
+Tufts'ta çürük etiketi yok; bu yüzden karşılaştırabildiğimiz tek tanı periapikal lezyon. Bir bulguyu, uzmanın çizdiği lezyona en az bir pikselde değiyorsa yakalanmış saydık ve aynı kuralı DENTEX testine de uyguladık. Bu kuralı DENTEX test sonucunu görmeden belirledik.
+
+**Slayt 9:** Model Tufts'taki 217 periapikal lezyonun 46'sını yakaladı: 0,212. DENTEX testinde 53 lezyonun 12'sini yakalamıştı: 0,226. Fark yalnızca 0,014; Tufts'ta belirgin bir düşüş görmedik. Ama DENTEX testinde yalnızca 53 lezyon var ve güven aralığı geniş; düşüş olmadığını da kanıtlamış değiliz. Asıl önemli nokta şu: zayıflık Tufts'a özgü değil. Model kendi veri setinde de periapikal lezyonların ancak beşte birini buluyor.
+
+**Slayt 10:** Diş numaralandırma ise Tufts'ta güçlü: bulunan kalıcı dişlerin yüzde 91,5'i doğru FDI numarasını aldı. Kaçırılan lezyonlardan rastgele beşine baktık; hiçbiri sağlam bir dişin kök ucunda tipik, sınırları belirgin bir lezyon değildi. Bu küçük bir örnek, genellemiyoruz.
+
+**Kapanış:** Kısacası model başka bir kurumda dişleri iyi numaralandırıyor, periapikal lezyonda ise iki veri setinde de zayıf. Son soru: model doğru sebeple mi biliyor?
+
+## Gelmesi muhtemel sorular (prova planı §3 ve ek)
+
+**1. Tufts'ta neden her tanı sınıfı için sonuç yok?** — Tufts uzmanı lezyonları hastalığa göre değil konuma göre etiketlemiş: kök ucu çevresi, diş tacı çevresi, kökler arası, dişten kaynaklanmayan. Çürük ve derin çürük etiketi yok, gömülü diş de yalnızca çevresinde lezyon varsa işaretli. Bu yüzden ana sonuç yalnızca periapikal lezyon; lezyonlu gömülü diş (40 / 48) yalnızca keşif olarak raporlandı. Dayanak: `docs/TUFTS_VERI_YAPISI.md` §6, `docs/KATEGORI_ESLEME.md`.
+
+**2. Eşiği Tufts'ta düşürseydiniz daha çok lezyon yakalanmaz mıydı?** — Büyük olasılıkla evet, ama eşik DENTEX doğrulama setinde seçilip donduruldu. Tufts sonucuna bakarak değiştirmek test setinde ayar yapmak olur ve dış testi geçersiz kılar (D-06). Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; gözle incelenen kaçırılan örnekler de tipik görünümde değil (`rapor/bolumler/K4_tufts.md` §8.1, §9).
+
+**3. DENTEX → Tufts karşılaştırması hangi eşleşme ölçütüyle yapıldı?** — İki veri setinde de "değiyor" kuralıyla: aynı tanı, rapor eşiği 0,35, en az bir piksel kesişme. Kesişim oranı kullanılamazdı, çünkü Tufts maskesi yalnızca lezyonu, model kutusu ise dişi çevreliyor. Ölçüt DENTEX test sonucu görülmeden, 13 Aralık'ta yazıldı. İkincil ölçütler de aynı tabloyu veriyor: DENTEX'te kesişim oranı ≥ 0,5 ile 0,189, Tufts'ta katı ölçütle 0,138 (`results/tufts/dusus.csv`, `rapor/bolumler/K4_tufts.md` §8.2).
+
+**4. (Ek) Düşüş yoksa "model başka hastanede de çalışıyor" diyebilir miyiz?** — Hayır. Karşılaştırma tek tanıyla ve yalnızca 53 DENTEX lezyonuyla yapıldı; güven aralığı 0,15'e varan bir düşüşü dışlamıyor. Söyleyebildiğimiz: periapikal lezyondaki zayıflık Tufts'a özgü değil, model kendi verisinde de bu tanıda zayıf.
+
+**5. (Ek) Periapikal lezyon neden bu kadar zayıf?** — Bu çalışmada sınanmadı. Olası bir neden örnek azlığı: DENTEX eğitim setinde periapikal lezyon 158 kutuyla en küçük sınıf (`results/veri/sinif_dagilimi.csv`). Kesin bir neden söylemiyoruz.
