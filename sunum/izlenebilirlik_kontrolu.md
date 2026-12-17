@@ -26,6 +26,16 @@ Kural: rapordaki ve sunumdaki her sayının bir CSV satırına (ya da CSV'den bi
 - `K4_sunum.md`: `[K6-F3 sonrası]`, `K4_tufts.md` §8.2 (düşüş tablosu). Sayılar hazır: periapikal lezyon "değiyor" 12/53 (0,2264), `results/dentex_test/sonuclar.csv`.
 - Ana rapor (`rapor/ana_rapor.md`) birleştirilince ve K3-I bitince (26 Aralık) tam tur.
 
+## Tur 1b · 2026-12-17 (K6'nın yeni metinleri)
+
+**Kapsam.** `rapor/bolumler/K6_altyapi_degerlendirme.md` (yeni) ve `rapor/bolumler/K6_sunum.md` (slayt 13 dolduruldu). Aynı yöntem: her sayı `results/` ve `configs/` altında aranır; yüzde yazımı ondalığın 100 katı olarak da denenir.
+
+**Sonuç.** Rapor bölümünde eşleşmeyen sayı yok. `K6_sunum.md`'de üç yüzde eşleşmedi, üçü de CSV'den türetilmiş: %55,1 = `sonuclar.csv` `DuyarlilikDegiyor` çürük 0,5511; %89,9 = gömülü diş 0,8988; %91,5 = `numara_dogrulugu.csv` 20.495 / 22.408 (tur 1'de sayımla doğrulandı). Tek yuvarlama notu: son işlemsiz toplu AR `0,6505` (CSV), rapor bölümünde `0,651` (yarım yukarı).
+
+**Aynı gün kontrol edilen, değişmeyen yerler.** `K3_sunum.md` slayt 7–8 (0,841 · 0,580 · 0,458 · 0,394; 56/101 · 11/32 · 7/32 · 2/101; %94,9; 0,347 → 0,369) `sinif_sonuclari.csv`, `karisiklik_matrisi.csv`, `iou_esik_secimi.csv` ve `kahin_deneyi.csv` ile uyuşuyor; K4 slayt 9–10 (46/217, 30/217, 40/48) `duyarlilik.csv`, `duyarlilik_kati.csv`, `kesif_duyarlilik.csv` ile uyuşuyor. Bütün `K1..K6` bölüm ve sunum dosyalarındaki `results/`, `configs/`, `src/` yolları depoda var; terim sözlüğündeki "kullanma" yazımları yok (tek geçen "ısı haritası", K4'ün veri dosyası biçimini anlatan satırında).
+
+**Hâlâ açık (tur 2):** `K3_sunum.md` `[test sonrası]`, `K4_sunum.md` ve `K4_tufts.md` §8.2 düşüş satırı (periapikal lezyon DENTEX test "değiyor" 12/53 = 0,226; Tufts 0,212). Sahipleri 15 Aralık BULGULAR satırlarıyla bilgilendirildi.
+
 ## Tur 2 · 24–27 Aralık (yapılacak)
 
 Ana rapordaki sayılar, `K<n>_sunum.md` son sürümleri ve `sunum/taslak/`; test sonuçlarının doldurulmuş hâli.
