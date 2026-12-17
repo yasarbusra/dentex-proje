@@ -1,6 +1,6 @@
 # Veri: DENTEX, Sızıntı Kontrolü, Ön İşleme ve Dikkat Haritaları
 
-> Sahibi: K1 · Rapor bölümü (K1-H1) · Sürüm: 2026-12-13
+> Sahibi: K1 · Rapor bölümü (K1-H1) · Sürüm: 2026-12-17
 > Bu bir araştırma prototipidir. Raporda klinik tanı iddiası yoktur; model hiçbir koşulda hekimin yerine geçmez.
 
 ## DENTEX Veri Seti ve Kapsam
@@ -66,7 +66,7 @@ Kutu içi toplam dikkati en yüksek tutan **`model.15`** (FPN P3) katmanı sabit
 
 ## Tufts Hata Analizi Panelleri
 
-Tufts Dental Database (Panetta ve ark., 2022; 1.000 röntgen) üzerinde dondurulmuş modelin hata örüntülerini incelemek için `src/hata_analizi/paneller.py` ve `notebooks/07_hata_analizi.ipynb` ile 4'lü yan yana hata analizi panelleri (1. orijinal röntgen · 2. model tahmini · 3. EigenCAM dikkat · 4. uzman göz haritası) üretilmiştir. `results/tufts/eslesme.csv` (2.228 satır; `yanlis_alarm`: 62, `kacirilan`: 166 görüntü; toplam `46/217` periapikal lezyon yakalanmıştır) ve `results/tufts/numara_dogrulugu.csv` (`model_fdi` bulunanlarda yanlış numara içeren 628 görüntü) havuzlarından `seed=42` ile her kategoriden 6'şar olmak üzere toplam **18 örnek** seçilmiştir (`results/hata_analizi/secilen_ornekler.csv`). Tufts lisansı gereği 18 panel ve uzman sesli düşünme özet tablosu yalnızca Drive'da (`<KOK>/outputs/hata_analizi/{yanlis_alarm,kacirilan,yanlis_numara}/<kimlik>.png` ve `ozet_tablo.csv`) tutulmakta, depoya görsel veya ham uzman metni eklenmemektedir.
+Tufts Dental Database (Panetta ve ark., 2022; 1.000 röntgen) üzerinde dondurulmuş modelin hata örüntülerini incelemek için `src/hata_analizi/paneller.py` ve `notebooks/07_hata_analizi.ipynb` ile 4'lü yan yana hata analizi panelleri (1. orijinal röntgen · 2. model tahmini · 3. EigenCAM dikkat · 4. uzman göz haritası) üretilmiştir. `results/tufts/eslesme.csv` (2.228 satır; `yanlis_alarm`: 62, `kacirilan`: 166 görüntü (en az bir kaçırılan satırı olan görüntü); toplam `46/217` periapikal lezyon yakalanmıştır) ve `results/tufts/numara_dogrulugu.csv` (`model_fdi` bulunanlarda yanlış numara içeren 628 görüntü) havuzlarından `seed=42` ile her kategoriden 6'şar olmak üzere toplam **18 örnek** seçilmiştir (`results/hata_analizi/secilen_ornekler.csv`). Tufts lisansı gereği 18 panel ve uzman sesli düşünme özet tablosu yalnızca Drive'da (`<KOK>/outputs/hata_analizi/{yanlis_alarm,kacirilan,yanlis_numara}/<kimlik>.png` ve `ozet_tablo.csv`) tutulmakta, depoya görsel veya ham uzman metni eklenmemektedir.
 
 İncelenen örneklerdeki başlıca örüntüler şunlardır:
 
@@ -79,6 +79,8 @@ Tufts Dental Database (Panetta ve ark., 2022; 1.000 röntgen) üzerinde dondurul
 - **Sınıf dengesizliği:** DENTEX tanı bulucu eğitim setinde `çürük` ile `periapikal lezyon` arasında 13,9× fark vardır; DENTEX val (50 görüntü) içinde yalnızca 9 periapikal lezyon kutusu bulunduğundan tek kutuluk değişimler doğrulama skorunu oynatır.
 - **Sızıntı ve açık test uyuşmazlığı:** 86 sızıntılı görüntü çıkarıldıktan sonra DENTEX test (164 görüntü) kalmıştır; ayrıca test etiketlerinde `derin çürük` sınıfı yer almamaktadır.
 - **CLAHE temel koşusu:** Karşılaştırılan temel `tani_v8s_1024` koşusu 30 Kasım ön çalışmasına ait olduğundan tek koşulu bu deneyden genelleyici sonuç çıkarılmamalıdır.
+- **693'lük kadran seti:** Yalnızca kadran etiketi içeren 693 görüntü eğitimde kullanılmadığı için indirilmemiş ve sızıntı kontrolüne dahil edilmemiştir.
+- **EigenCAM kenar etkisi:** Sınıf hedeflemeyen EigenCAM (`model.15`) haritalarında PCA işaret belirsizliği ve sınır etkisi nedeniyle görüntü kenarlarında parlak şerit gözlenebilmektedir.
 - **Tufts sınıf kapsamı ve örneklem sınırı:** Tufts veri setinde `çürük` ve `derin çürük` etiketleri bulunmadığından dış test yalnızca `periapikal lezyon` için yapılabilmektedir; bu nedenle hata panellerindeki bulgular diğer tanı sınıflarına genellenemez. Hata panelleri kategori başına rastgele 6 görüntüyle (`n=18`) nitel inceleme amaçlıdır.
 
 ## Kaynaklar

@@ -1,0 +1,5 @@
+katman,blok_turu,ort_kutu_ici_pay,ort_kutu_ici_pay_yuzde,medyan_kutu_ici_pay,ort_yogunluk_orani,tepe_isabet_orani
+model.9,SPPF (omurga sonu),0.0253,2.53,0.0116,0.43,0.0
+model.15,C2f (FPN P3 - secilen),0.0704,7.04,0.0783,1.31,0.2
+model.18,C2f (PAN P4),0.0496,4.96,0.0231,0.88,0.2
+model.21,C2f (PAN P5 son),0.0463,4.63,0.048,1.05,0.7
