@@ -1,6 +1,6 @@
 # Tufts Dental Database'de dış test
 
-> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: 2026-12-18, bütün sonuçlar girildi. §8.2'nin karşılaştırma ölçütü DENTEX test sonucundan önce belirlendi (2026-12-13).
+> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: 2026-12-18, bütün sonuçlar girildi; §5'teki lezyon başına diş sayıları tam veriyle yeniden ölçüldü. §8.2'nin karşılaştırma ölçütü DENTEX test sonucundan önce belirlendi (2026-12-13).
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -91,7 +91,7 @@ Model bir bulguyu kutu olarak verir; Tufts uzmanı ise lezyonu poligonla işaret
 2. **Lezyon küçük, diş büyük.** Bir periapikal lezyon kök ucunda küçük bir alandır. Lezyonu kapsayan bir kutunun kesişim oranı, kutu dişi de kapsadığı için yapısal olarak küçüktür.
 3. **Ana ölçüt duyarlılıktır.** Soru "lezyon yakalandı mı?"dır; bunun için lezyona değen herhangi bir kutu yeterlidir.
 
-**Kuralın bilinen gevşekliği ve buna karşı alınan önlem:** Panoramik röntgende diş kutuları birbirine biner. Tufts'ta bir periapikal lezyon ortalama 2–3 diş kutusuna değer: 200 görüntünün 53'ünde 1 dişe, 58'inde 2 dişe, 29'unda 3 dişe, 60'ında 4 ya da daha fazla dişe değiyor. Lezyon alanının en çok örtüştüğü dişe düşen payı ortanca %66'dır. Bu yüzden model lezyonu komşu dişe atfetse bile "değiyor" kuralına göre doğru sayılabilir. Bunu ölçmek için ikinci, daha katı bir duyarlılık da raporlandı:
+**Kuralın bilinen gevşekliği ve buna karşı alınan önlem:** Panoramik röntgende diş kutuları birbirine biner. Tufts'taki 217 periapikal lezyonun 52'si 1 kalıcı diş kutusuna, 57'si 2'sine, 34'ü 3'üne, 67'si 4 ya da daha fazlasına değiyor; 7'si hiçbir kalıcı diş kutusuna değmiyor. Lezyonun diş kutularıyla örtüşen alanı içinde en çok örtüştüğü kutunun payı ortanca %63; lezyonların %29'unda bu pay yarının altında (Tufts, 1000 görüntü, 210 görüntüde 217 lezyon; kaynak: `docs/TUFTS_VERI_YAPISI.md` §11.7). Bu yüzden model lezyonu komşu dişe atfetse bile "değiyor" kuralına göre doğru sayılabilir. Bunu ölçmek için ikinci, daha katı bir duyarlılık da raporlandı:
 
 - **Katı ölçüt:** Lezyon, ancak onu yakalayan bulgunun dişi lezyonun **en çok örtüştüğü Tufts dişiyse** yakalanmış sayılır.
 - Diş kimliği numarayla değil piksel örtüşmesiyle belirlenir. Böylece modelin numaralandırma hatası bu ölçüte karışmaz.
