@@ -1,0 +1,3 @@
+karsilastirma,dentex_tani,dentex_olcut,dentex_yakalanan,dentex_lezyon,dentex_duyarlilik,dentex_ga_alt,dentex_ga_ust,tufts_olcut,tufts_yakalanan,tufts_lezyon,tufts_duyarlilik,tufts_ga_alt,tufts_ga_ust,fark,fark_ga_alt,fark_ga_ust
+ana,periapikal lezyon,değiyor,12,53,0.2264,0.1345,0.3553,değiyor,46,217,0.212,0.1629,0.2711,0.0144,-0.0948,0.1523
+ikincil,periapikal lezyon,"IoU >= 0,5",10,53,0.1887,0.1059,0.3136,katı (doğru diş),30,217,0.1382,0.0986,0.1905,,,

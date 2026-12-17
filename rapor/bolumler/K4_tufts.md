@@ -1,6 +1,6 @@
 # Tufts Dental Database'de dış test
 
-> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: Tufts sonuçları girildi (2026-12-13); §8.2'nin karşılaştırma ölçütü test sonucundan önce belirlendi (2026-12-13). §8.2'nin sayıları K6'nın DENTEX test sonucu (K6-F3) gelince doldurulacak.
+> Sahibi: K4 · Rapor bölümü (K4-G1) · Sürüm: 2026-12-18, bütün sonuçlar girildi. §8.2'nin karşılaştırma ölçütü DENTEX test sonucundan önce belirlendi (2026-12-13).
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17). Tablolar yalnızca sayı içerir.
 
 ## 1. Amaç
@@ -171,21 +171,37 @@ Kaynak: `results/tufts/eslesme.csv` (`grup` = dogru ve yanlis_alarm; `goruntu`, 
 
 Model 1000 röntgenin yalnızca 104'ünde periapikal lezyon bildirdi. Yanlış alarm veren 62 röntgenin 11'inde periapikal lezyon var, 51'inde yok. Yanlış alarm ana ölçüt değildir, çünkü Tufts uzmanı her lezyonu işaretlemiş olmayabilir (Sınırlılıklar madde 3). Güven farkı yalnızca betimleyicidir. Eşik, Tufts sonucuna bakılarak değiştirilmedi ve değiştirilmeyecek.
 
-### 8.2 DENTEX'ten Tufts'a düşüş
+### 8.2 DENTEX testi ile karşılaştırma
 
-_Sayılar, K6'nın DENTEX test koşusu (K6-F3, 16 Aralık) gelince doldurulacak (K4-E3)._
+Karşılaştırma ölçütü, DENTEX test sonucu görülmeden, 13 Aralık 2026'da belirlendi (`docs/BULGULAR.md`, K4 → K6) ve sonuçtan sonra değiştirilmedi. DENTEX testi 15 Aralık 2026'da bir kez koşuldu (K6).
 
-Karşılaştırma ölçütü, DENTEX test sonucu görülmeden, 13 Aralık 2026'da belirlendi (`docs/BULGULAR.md`, K4 → K6):
+**Tablo X.** Periapikal lezyon duyarlılığı, iki veri setinde de "değiyor" kuralıyla (DENTEX test, 164 görüntü; Tufts, 1000 görüntü).
 
-- **Ana karşılaştırma: iki veri setinde de "değiyor" kuralı.**
-  - DENTEX testinde bir periapikal lezyon kutusu, aynı tanıyı taşıyan ve güveni rapor eşiğinde (0,35) ya da üstünde olan bir model bulgusuyla en az bir pikselde kesişiyorsa yakalanmış sayılır.
-  - Tufts tarafı §8.1'deki 0,212'dir.
-  - DENTEX duyarlılığı kaydedilmiş test raporlarından hesaplanır; model yeniden çalıştırılmaz.
-  - Fark, iki oranın %95 Wilson aralıklarıyla birlikte verilir.
-- **İkincil:**
-  - DENTEX'te ekibin değerlendirme kodundaki ölçüt kullanılır: aynı tanı, kesişim oranı ≥ 0,5, bire bir eşleşme.
-  - Tufts'ta katı ölçüt kullanılır (0,138).
-  - Bu iki sayı aynı kuralla hesaplanmadığı için aralarındaki fark yorumlanmaz. Yalnızca sonucun ölçüt seçimine ne kadar bağlı olduğunu göstermek için verilir.
+| Veri seti | Yakalanan / lezyon | Duyarlılık | %95 güven aralığı |
+|---|---|---|---|
+| DENTEX test | 12 / 53 | 0,226 | 0,135 – 0,355 |
+| Tufts | 46 / 217 | 0,212 | 0,163 – 0,271 |
+| Fark (DENTEX − Tufts) | — | **0,014** | −0,095 – 0,152 |
+
+Kaynak: `results/tufts/dusus.csv` (`karsilastirma` = ana); girdileri `results/dentex_test/sonuclar.csv` (`DuyarlilikDegiyor`) ve `results/tufts/duyarlilik.csv`. Oranların aralığı Wilson, farkın aralığı Newcombe yöntemiyle hesaplandı (`src/tufts/dusus.py`).
+
+- **Tufts'ta belirgin bir düşüş gösterilemedi.** İki duyarlılık birbirine yakın ve farkın güven aralığı sıfırı içeriyor. Beklenen düşüş (H2) bu veriyle desteklenmedi.
+- **Bu, düşüş olmadığının kanıtı değildir.** DENTEX testinde yalnızca 53 periapikal lezyon var. Güven aralığı, duyarlılıkta 0,152'ye varan bir düşüşle de 0,095'e varan bir artışla da uyumlu.
+- **Düşük duyarlılık Tufts'a özgü değil.** Model, kendi veri setinin testinde de periapikal lezyonların yalnızca yaklaşık beşte birini yakaladı.
+
+**Tablo X.** İkincil ölçütlerle periapikal lezyon duyarlılığı (DENTEX test, 164 görüntü; Tufts, 1000 görüntü).
+
+| Veri seti | Ölçüt | Yakalanan / lezyon | Duyarlılık | %95 güven aralığı |
+|---|---|---|---|---|
+| DENTEX test | Kesişim oranı ≥ 0,5, bire bir | 10 / 53 | 0,189 | 0,106 – 0,314 |
+| Tufts | Katı ölçüt (doğru diş) | 30 / 217 | 0,138 | 0,099 – 0,190 |
+
+Kaynak: `results/tufts/dusus.csv` (`karsilastirma` = ikincil).
+
+Bu iki satır farklı kurallarla hesaplandı; bu yüzden aralarındaki fark verilmedi ve yorumlanmadı. Yalnızca her veri setinde sonucun ölçüt seçimine ne kadar bağlı olduğunu gösterirler.
+
+**Ölçütle ilgili notlar:**
+- **"Değiyor" kuralı DENTEX'te şöyle uygulandı:** Bir periapikal lezyon kutusu, aynı tanıyı taşıyan ve güveni rapor eşiğinde (0,35) ya da üstünde olan bir model bulgusuyla en az bir pikselde kesişiyorsa yakalanmış sayılır. Sayım kaydedilmiş test raporlarından yapıldı; model yeniden çalıştırılmadı.
 - **Neden kesişim oranı değil:** Tufts maskesi yalnızca lezyonu, model kutusu ise dişi çevreler (§5). Bu yüzden kesişim oranı Tufts'ta doğru tespitleri de kaçırılmış sayar. İki veri setine aynı kural ancak "değiyor" ile uygulanabilir.
 - **Bilinen sınır:** DENTEX'te de "değiyor" kuralı cömert olabilir, çünkü komşu diş kutuları birbirine bindiği için komşu dişe konan bir periapikal bulgu da gerçek kutuya değip yakalanmış sayılabilir.
 
@@ -244,14 +260,15 @@ Kaynak: `results/tufts/numara_dogrulugu.csv` (diş türü `tufts_fdi` sütununda
 
 ## 9. Yorum
 
-**Numaralandırma Tufts'ta büyük ölçüde korunuyor, periapikal lezyon tespiti korunmuyor.** Model Tufts dişlerinin %88,7'sini buluyor ve bulduklarının %91,5'ine doğru numara veriyor. Buna karşılık periapikal lezyonların yalnızca %21,2'sini yakalıyor. Model periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; yani sorun çok sayıda yanlış bulgu değil, bulgunun hiç üretilmemesi.
+**Model periapikal lezyonların iki veri setinde de yalnızca yaklaşık beşte birini yakaladı; Tufts'ta belirgin bir düşüş görülmedi.** Duyarlılık DENTEX testinde 0,226, Tufts'ta 0,212 (§8.2). Model Tufts'ta periapikal lezyonu 1000 röntgenin yalnızca 104'ünde bildirdi; yani sorun çok sayıda yanlış bulgu değil, bulgunun çoğu lezyonda hiç üretilmemesi.
 
-Bu düşüşün nedenleri bu çalışmada birbirinden ayrılamıyor:
-- Tufts röntgenleri DENTEX'tekilerden küçük (Sınırlılıklar madde 5).
-- İki veri setinde etiketleme mantığı farklı: DENTEX tanı kutusu dişi ya da dişin bir bölümünü çevreler, Tufts ise yalnızca lezyonu işaretler (§5). Ancak "değiyor" kuralı bir pikselde kesişmeyi yeterli saydığı için bu farkın duyarlılığa etkisi sınırlı olmalı.
-- Kurum ve cihaz farkı.
+Bu sonuç iki noktaya işaret ediyor:
+- Zayıflık modelin kendi veri setinde de var. Bu yüzden Tufts'taki düşük duyarlılık yalnızca kurum, cihaz ya da çözünürlük farkıyla açıklanamaz. Olası bir neden eğitimdeki örnek azlığı: DENTEX eğitim setinde periapikal lezyon 158 kutuyla en küçük sınıf (`results/veri/sinif_dagilimi.csv`). Bu çalışmada bu neden ayrıca sınanmadı.
+- Benzer duyarlılık, modelin Tufts'a sorunsuz genellendiği anlamına gelmez. Karşılaştırma tek bir tanıyla, az sayıda DENTEX lezyonuyla ve farklı etiketleme kurallarıyla yapıldı (Sınırlılıklar madde 5 ve 9).
 
-DENTEX'teki performansla doğrudan karşılaştırma ve düşüşün büyüklüğü §8.2'de K6-F3 sonucuyla yapılacak. Bu bulgular bir araştırma prototipine aittir; klinik kullanım hakkında bir sonuç çıkarılmamalıdır.
+**Numaralandırma Tufts'ta yüksek doğrulukta.** Model Tufts dişlerinin %88,7'sini buldu ve bulduklarının %91,5'ine doğru numara verdi. DENTEX'te aynı ölçütle hesaplanmış bir sayı olmadığı için bu doğruluğun ne kadar korunduğu söylenemez.
+
+Bu bulgular bir araştırma prototipine aittir; klinik kullanım hakkında bir sonuç çıkarılmamalıdır.
 
 ### Sınırlılıklar
 
@@ -259,10 +276,11 @@ DENTEX'teki performansla doğrudan karşılaştırma ve düşüşün büyüklü�
 2. Gömülü diş için ölçülen şey, gömülü diş tespiti değil, "lezyonlu gömülü diş" duyarlılığıdır. Örnek sayısı da azdır (46 görüntü).
 3. Tufts uzmanı her lezyonu işaretlemiş olmayabilir. Bu yüzden yanlış alarm sayısı ana ölçüt olarak kullanılmadı.
 4. "Değiyor" kuralı gevşektir: Lezyonu komşu dişe atfeden bir bulgu da doğru sayılabilir. Bu etki katı ölçütle ayrıca raporlandı. DENTEX tarafındaki karşılığı §8.2'dedir.
-5. Tufts röntgenleri DENTEX'tekilerden küçüktür (1615 × 840). Görülecek performans düşüşünün bir kısmı kurum farkından değil, çözünürlük farkından kaynaklanıyor olabilir. Bu çalışmada iki etki birbirinden ayrılamıyor.
+5. Tufts röntgenleri DENTEX'tekilerden küçüktür (1615 × 840). Kurum ve çözünürlük farkının duyarlılığa etkisi bu çalışmada birbirinden ayrılamıyor; zıt yönde etkiler birbirini gizlemiş de olabilir.
 6. Süt dişleri değerlendirme dışında tutuldu. Karışık dişlenmeli (çocuk) röntgenlerde numaralandırma doğruluğu yalnızca kalıcı dişlerle ölçüldü.
 7. Uzman etiketleri tek bir uzmana, öğrenci etiketleri tek bir öğrenciye aittir.
 8. Tufts'taki hata analizi yalnızca periapikal lezyonu kapsar. Buna K1'in hata panelleri (18 örnek, seed 42; `results/hata_analizi/secilen_ornekler.csv`) ve §8.1'deki gözle inceleme dahildir. Tufts'ta başka tanı etiketi olmadığı için bu gözlemler çürük ve derin çürüğe genellenemez.
+9. DENTEX testi ile karşılaştırma yalnızca 53 DENTEX lezyonuna dayanır ve iki veri setinin etiketleri farklı kurallarla yapılmıştır: DENTEX kutusu dişi ya da bir bölümünü, Tufts maskesi yalnızca lezyonu işaretler. Güven aralıkları lezyonları birbirinden bağımsız sayar.
 
 ## Kaynaklar (ana rapor listesinde olmayanlar)
 
