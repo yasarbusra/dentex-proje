@@ -38,7 +38,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). S9 sürüm 2 hazır (13 Ara): `eslesme.csv`'de `en_cok_ortusen` sütunu (doğru 56 satırın 32'si True). Düşüş için ölçüt testten önce belirlendi: iki veri setinde de "değiyor" kuralı. Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %92 | K5-F bitti (14 Ara; H3 ve H4-dis Holm sonrası reddedildi, plan sapması yok). Rapor bölümü (H1) ve sunum içeriği (I1, slayt 11–12) tamamlandı (15 Ara). Sırada: sunumun K6'ya teslimi (I2, 24 Ara), prova (I3); H4 ek analizi (D-25, keşif; 20 Ara'ya yetişmezse bırakılır) |
-| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %84 | ✅ K6-D, ✅ K6-F (nihai test 15 Ara, 164 görüntü, Aşama 1 kilometre taşı); sırada K6-I (sayı izlenebilirliği, teslim listesi) ve K6-J4–J6 (sunum içerikleri, birleştirme, provalar) |
+| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %81 | ✅ K6-D, ✅ K6-F (nihai test 15 Ara, 164 görüntü, Aşama 1 kilometre taşı); sırada K6-K (rapor bölümü taslağı yazıldı, 23 Ara), K6-I (sayı izlenebilirliği, teslim listesi) ve K6-J4–J6 (sunum içerikleri, birleştirme, provalar) |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
 
@@ -98,6 +98,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | ✅ |
 | K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | ✅ nihai test koşuldu (15 Ara, tek koşu, 164 görüntü, `results/dentex_test/`); kıyas "yaklaşık"; Aşama 1 kilometre taşı ✅ |
 | K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | 🟦 I1 tur 1 yapıldı (15 Ara, `sunum/izlenebilirlik_kontrolu.md`: tutarsızlık yok; `results/deneyler.csv` birleştirildi); tur 2 24–27 Ara |
+| K6-K | Rapor bölümü (ana rapor bölüm 5: akış, DENTEX değerlendirmesi, test protokolü) | K6 | H4 · 23 Ara | K6-F | K3-I | 🟦 K1 taslak yazıldı (17 Ara, `rapor/bolumler/K6_altyapi_degerlendirme.md`); gözden geçirme bekliyor |
 | K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | 🟦 J1 (şablon), J2 (duyuru), J3 (prova planı) bitti; J4 ilk geri bildirim verildi (13 Ara), K5 içeriği ve K4 düşüş satırı bekleniyor |
 
 ## 3. Bağımlılık grafiği
