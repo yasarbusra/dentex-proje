@@ -33,7 +33,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 
 | Kişi | Rol | İsim | Branch öneki | İnceleme eşi (ops.) | Genel durum | İlerleme | Sıradaki iş |
 |---|---|---|---|---|---|---|---|
-| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %83 | ✅ K1-F (18 Tufts paneli + özet tablo Drive'da) ve ✅ K1-H (`K1_veri.md`); sırada K1-G (K6 bekleniyor) ve K1-I2/I3 prova |
+| K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %89 | ✅ K1-F/H/I1 ve K6 sunum düzeltmesi; sırada K1-G (temiz kurulum) ve K1-I2/I3 (sunum teslim/prova) |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %84 | ✅ zorunlu işlerin hepsi (dondurma, S10, rapor, sunum teslimi); kalan: K2-H3 prova; K2-C1/C2, F1, J1 için K6 ⏭️ kararı |
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %83 | Tufts gerçek koşusu bitti (13 Ara, dondurulmuş dosyalarla 1000/1000 geçerli rapor); S9 hazır: periapikal duyarlılık 46/217 = 0,212; numara doğruluğu %91,5. Rapor bölümünün Tufts sonuçları ve sunum taslağı (K4-H1) yazıldı (13 Ara). S9 sürüm 2 hazır (13 Ara): `eslesme.csv`'de `en_cok_ortusen` sütunu (doğru 56 satırın 32'si True). Düşüş için ölçüt testten önce belirlendi: iki veri setinde de "değiyor" kuralı. Sırada: K4-E3, ardından rapordaki (§8.2) ve sunumdaki düşüş tablosu; hepsi K6'nın DENTEX test sonucunu (K6-F3) bekliyor |
@@ -47,7 +47,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | ID | Paket | Sahip | Hafta / son gün | Bağımlı olduğu | Engellediği | Durum |
 |---|---|---|---|---|---|---|
 | K1-A | DENTEX indirme + JSON alan adlarının belgelenmesi | K1 | H1 · 2 Ara | — | K1-B | ✅ |
-| K1-B | Pilot dönüşüm (~50 görüntü) | K1 | H1 · 3 Ara | K1-A, K6-B | K2-C, K3-B (pilot) | 🟦 B1 bitti; B2/B3 için K6'nın ⏭️ kararı bekleniyor |
+| K1-B | Pilot dönüşüm (~50 görüntü) | K1 | H1 · 3 Ara | K1-A, K6-B | K2-C, K3-B (pilot) | ✅ B1; B2/B3 ⏭️ (K6 kararı 13 Ara) |
 | K1-C | Tam dönüşüm + FDI görsel kontrol (20 görüntü) | K1 | H1 · 4 Ara | K1-B | K2-C, K3-B (tam) | ✅ |
 | K1-D | Sızıntı kontrolü (MD5 + algısal hash) + sınıf istatistikleri | K1 | H1 · 5 Ara | K1-C | K6-F | ✅ |
 | K1-E | CLAHE deneyi (ileri düzey) | K1 | H2 · 14 Ara | K1-C, K2-A, K3-B (karşılaştırma için tanı eğitimi) | — | ✅ |
