@@ -153,6 +153,7 @@ Depoyu açtıktan sonra Claude Code'da `/durum` yazın. İlk seferde hangi ekip 
 - Herkes kendi branch'inde (`k<n>/is-adi`) çalışır; `main`'e PR ile girilir.
 - Sahibi olmadığınız dosyayı değiştirmeyin: `python .claude/skills/proje-yoneticisi/scripts/sahiplik.py --kim K<n> --degisenler`
 - Veri, ağırlık (`*.pt`) ve Tufts dosyaları depoya konmaz.
+- Dondurulmuş ağırlıkların (`dis_bulucu_final.pt`, `tani_bulucu_final.pt`) Drive bağlantısı ve MD5'leri teslimde buraya eklenecek (MD5: `results/dis_bulucu/final_agirlik.md`, `results/tani_bulucu/final_agirlik.md`).
 - DENTEX test setine yalnızca K6, 16 Aralık'taki nihai koşuda bir kez bakar.
 
 ## Atıflar
