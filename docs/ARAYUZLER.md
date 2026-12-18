@@ -38,13 +38,15 @@ Teslim: 1. gün (1 Aralık) sonu. Birim testi: `tests/test_fdi.py` 32 numaranın
 
 ---
 
-## S1 — DENTEX YOLO veri setleri · Üreten: K1 · Tüketen: K2, K3 · Sürüm 1
+## S1 — DENTEX YOLO veri setleri · Üreten: K1 · Tüketen: K2, K3 · Sürüm 2
+
+Sürüm 2 (2026-12-18): kök klasör `<KOK>/data/yolo/` (Drive) yerine `/content/data/yolo/` (Colab diski). Veri her oturumda `notebooks/01_veri.ipynb` ile yeniden üretilir; klasör yapısı, dosya adları ve alanlar değişmedi.
 
 | Set | Klasör | Sınıf sayısı | Bölme |
 |---|---|---|---|
-| Diş numarası | `<KOK>/data/yolo/dis_numara/` | 32 (FDI → `fdi_to_sinif`) | `train` %90 / `val` %10, seed=42, görüntü düzeyinde |
-| Tanı | `<KOK>/data/yolo/tani/` | 4 (`TANI_ADLARI` sırası) | Resmi bölme: `train` 705 / `val` 50 / `test` 250 (çakışma kontrolünden sonra test sayısı azalabilir) |
-| Pilot (erken teslim) | `<KOK>/data/yolo/pilot_dis_numara/`, `<KOK>/data/yolo/pilot_tani/` | aynı | ~50 eğitim + ~10 doğrulama görüntüsü |
+| Diş numarası | `/content/data/yolo/dis_numara/` | 32 (FDI → `fdi_to_sinif`) | `train` %90 / `val` %10, seed=42, görüntü düzeyinde |
+| Tanı | `/content/data/yolo/tani/` | 4 (`TANI_ADLARI` sırası) | Resmi bölme: `train` 705 / `val` 50 / `test` 250 (çakışma kontrolünden sonra test sayısı azalabilir) |
+| Pilot (⏭️ üretilmedi) | `/content/data/yolo/pilot_dis_numara/`, `/content/data/yolo/pilot_tani/` | aynı | ~50 eğitim + ~10 doğrulama görüntüsü |
 
 Klasör içi yapı (Ultralytics standardı):
 
@@ -57,7 +59,7 @@ dis_numara/
 
 `tani.yaml` içinde `names: {0: çürük, 1: derin çürük, 2: periapikal lezyon, 3: gömülü diş}` ve ayrıca `test: images/test`.
 
-Ek dosya: `<KOK>/data/yolo/donusum_bilgisi.json` → `{"kaynak_json": "...", "alan_adlari": {...}, "tarih": "...", "goruntu_sayilari": {...}, "atlanan_kutular": n}`.
+Ek dosya: `/content/data/yolo/donusum_bilgisi.json` → `{"kaynak_json": "...", "alan_adlari": {...}, "tarih": "...", "goruntu_sayilari": {...}, "atlanan_kutular": n}`.
 
 **Test seti kuralı:** `tani/images/test` klasörüne yalnızca K6 nihai koşuda (16 Aralık) erişir. K2/K3 eğitim ve ayar için sadece `train`/`val` kullanır.
 

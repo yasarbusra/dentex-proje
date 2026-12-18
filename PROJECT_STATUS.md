@@ -38,7 +38,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %93 | Tufts dış testi, DENTEX ile karşılaştırma, rapor bölümü ve sunum içeriği bitti (18 Ara). Periapikal duyarlılık: DENTEX test 12/53 = 0,226, Tufts 46/217 = 0,212; belirgin düşüş gösterilemedi. Numara doğruluğu %91,5. Sırada: K4-H2 (K6'ya teslim, 24 Ara; geri bildirim 25 Ara), K4-H3 prova |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %92 | K5-F bitti (14 Ara; H3 ve H4-dis Holm sonrası reddedildi, plan sapması yok). Rapor bölümü (H1) ve sunum içeriği (I1, slayt 11–12) tamamlandı (15 Ara). Sırada: sunumun K6'ya teslimi (I2, 24 Ara), prova (I3); H4 ek analizi (D-25, keşif; 20 Ara'ya yetişmezse bırakılır) |
-| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %84 | ✅ K6-D, ✅ K6-F (nihai test 15 Ara, 164 görüntü, Aşama 1 kilometre taşı); ✅ K6-K (rapor bölümü, 17 Ara); sırada K6-I (sayı izlenebilirliği, teslim listesi) ve K6-J4–J6 (sunum içerikleri, birleştirme, provalar) |
+| K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %84 | ✅ K6-D, ✅ K6-F, ✅ K6-K; 18 Ara: README güncellendi, S1 sürüm 2 (D-27), slayt 13 düzeltildi, izlenebilirlik tur 1c; sırada K6-J4 (24–26 Ara), K6-J5, K6-I1 tur 2 ve K6-I3 |
 
 > "İlerleme" yüzdesi `python .claude/skills/proje-yoneticisi/scripts/ilerleme.py --hepsi` ile plan dosyalarındaki checkbox'lardan hesaplanır; elle tahmin yazılmaz.
 
@@ -97,7 +97,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K6-C | DENTEX değerlendirme kodunu çalışır hale getirme | K6 | H1 · 7 Ara | K1-C | K2-D, K3-C, K6-F | ✅ |
 | K6-D | Uçtan uca `src/pipeline.py` (S7) | K6 | H2 · 13 Ara | K2-B, K3-A, K2-D (`dis_tahmin`, 12 Ara), K3-B (`tani_tahmin`, 11 Ara) | K4-E, K1-G, K6-F | ✅ |
 | K6-F | **Nihai DENTEX test koşusu (tek sefer) + yarışma kıyas tablosu** | K6 | H3 · **16 Ara** | K2-E, K3-D, K1-C, K1-D, K6-C, K6-D | Aşama 1 | ✅ nihai test koşuldu (15 Ara, tek koşu, 164 görüntü, `results/dentex_test/`); kıyas "yaklaşık"; Aşama 1 kilometre taşı ✅ |
-| K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | 🟦 I1 tur 1 yapıldı (15 Ara, `sunum/izlenebilirlik_kontrolu.md`: tutarsızlık yok; `results/deneyler.csv` birleştirildi); tur 2 24–27 Ara |
+| K6-I | `deneyler.csv` birleştirme + rapordaki sayıların CSV'ye izlenebilirliği + teslim listesi (ana raporu K3-I birleştirir) | K6 | H4 · 27 Ara | K3-I, K1-G | teslim | 🟦 I1 tur 1 yapıldı (15 Ara, `sunum/izlenebilirlik_kontrolu.md`: tutarsızlık yok; `results/deneyler.csv` birleştirildi); 1c (18 Ara) tutarsızlık yok, teslim listesi ön durumu aynı dosyada; tur 2 24–27 Ara |
 | K6-K | Rapor bölümü (ana rapor bölüm 5: akış, DENTEX değerlendirmesi, test protokolü) | K6 | H4 · 23 Ara | K6-F | K3-I | ✅ K1 (17 Ara): `rapor/bolumler/K6_altyapi_degerlendirme.md`, Tablo 1–3 sayıları CSV ile betikle doğrulandı; K3 birleştirmeye alacak |
 | K6-J | **Sunum:** iskelet/şablon, içerik toplama, birleştirme, tasarım-akış tutarlılığı, prova planı ve provalar (`<sunum tarihi>`) | K6 | H2–H4 · `<sunum tarihi>` | K1-I … K5-I (24 Ara), K3-I | sunum | 🟦 J1 (şablon), J2 (duyuru), J3 (prova planı) bitti; J4 ilk geri bildirim verildi (13 Ara), K5 içeriği ve K4 düşüş satırı bekleniyor |
 
@@ -185,7 +185,7 @@ flowchart LR
 | S4 diş tahmini + son işlem (`son_islem` 4 Ara, `dis_tahmin` 12 Ara, ağırlık 15 Ara) | K2 → K3, K6 | 4 / 12 / 15 Ara | ✅ `son_islem` (#9), `dis_tahmin` (#11) `main`'de; ağırlık `dis_bulucu_final.pt` + `configs/esik_dis.yaml` donduruldu 12 Ara | — |
 | S5 tanı tahmini (`tani_tahmin` 11 Ara, ağırlık 15 Ara) | K3 → K6 | 11 / 15 Ara | 🟦 `tani_tahmin` (#24) `main`'de; ağırlık `tani_bulucu_final.pt` donduruldu 12 Ara (MD5 `results/tani_bulucu/final_agirlik.md`) | — |
 | S6 rapor JSON'u | K3 → K4, K5, K6 | 4 Ara (kod) | ✅ kod `main`'de (#4); örnek `results/tani_bulucu/ornek_rapor.json` | — |
-| S7 pipeline | K6 → K4, K1, K3 | 13 Ara | 🟨 | — |
+| S7 pipeline | K6 → K4, K1, K3 | 13 Ara | ✅ `src/pipeline.py` `main`'de; gerçek ağırlıklarla çalıştı | K4 (1000 Tufts raporu), K1 (temiz kurulum, `docs/TEMIZ_KURULUM_TESTI.md`) |
 | S8 Tufts yükleyici | K4 → K5, K6, K1 | 7 Ara | ✅ `main`'de (#6, #7); 1000 gerçek görüntüde rapor, 5 görüntüde gözle kontrol. `dentex_tani` `configs/kategori_esleme.yaml`'dan (yalnız periapikal; perikoronal yalnız `kesif=True` ile). K5'e not K4-D birleştirme isteğinde | — |
 | S9 Tufts eşleşme CSV | K4 → K5, K1 | 18 Ara | ✅ `results/tufts/eslesme.csv` ve `duyarlilik.csv` dondurulmuş modelle (13 Ara, K4-E2); S9 sürüm 2 (D-22): isteğe bağlı `en_cok_ortusen` sütunu eklendi (13 Ara, mevcut raporlardan, model yeniden çalıştırılmadan; doğru 56 satırın 32'si True) | — |
 | S10 dikkat haritaları (Tufts üzerinde) | K2 → K5, K1 (K1'in `eigencam_haritasi()` fonksiyonuyla; 14 Ara) | 18 Ara | ✅ 1000 harita, `<KOK>/outputs/dikkat_eigencam_tufts.zip` (tek arşiv: paylaşılan klasöre dosya dosya yazmak Colab'da her dosyada ayrı klasör açıyordu). Not: 5 örneğin 3'ünde tepe noktası kenarda (EigenCAM kenar etkisi) | — |
@@ -222,6 +222,7 @@ flowchart LR
 | D-24 | S12 göz oranı grup tablosuna `harita` sütunu (S12 sürüm 2); üç harita tek dosyada | Sayılar tek dosyadan izlenebilsin | K5 önerisi, K6 onayı, 2026-12-13 |
 | D-25 | H4 için kenar maskesi ve yumuşatma analizi yapılacak; yalnızca keşif, ayarlar sonuç görülmeden sabit, H4'ün kayıtlı sonucu değişmez | Düşük benzerliğin kenar şeridinden kaynaklanıp kaynaklanmadığı sorusuna cevap vermek | K5 sorusu, K6 kararı, 2026-12-13 |
 | D-26 | S12 `testler.csv`'ye isteğe bağlı son sütun `plan_sapmasi` (S12 sürüm 3) | Önceden kayıtlı test planı her sapmanın `testler.csv`'de ayrı bir sütunda yazılmasını istiyor; ilk 8 sütun değişmedi | K5 isteği, K6 onayı, 2026-12-15 |
+| D-27 | S1 veri setlerinin kökü Colab diski: `/content/data/yolo/` (S1 sürüm 2) | Kod ve defterler veriyi zaten orada üretiyor; Drive'dan binlerce küçük dosya okumak yavaş. K1 yazılı onay verdi; K2/K3'ten itiraz kaydı yok | K6 kararı, 2026-12-18 |
 
 ## 6. Veri seti ve model bilgileri
 

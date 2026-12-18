@@ -20,10 +20,10 @@
 
 ## Slayt 13: Sonuç ve sınırlılıklar
 
-**Ana mesaj:** Model DENTEX'te dişi ve tanıyı orta düzeyde buluyor, başka hastanede numaralandırmayı büyük ölçüde koruyor, ama periapikal lezyonları az yakalıyor ve dikkat haritası uzmanın bakışına benzemiyor; yine de uzman modelin doğru dişlerine daha çok bakıyor.
+**Ana mesaj:** Model DENTEX'te dişi ve tanıyı orta düzeyde buluyor, başka hastanede bulduğu dişlerin çoğuna doğru numara veriyor, ama periapikal lezyonları iki veri setinde de az yakalıyor ve dikkat haritası uzmanın bakışına benzemiyor; yine de uzman modelin doğru dişlerine daha çok bakıyor.
 
 - **Doğru mu biliyor?** DENTEX test (164 görüntü) AP50: kadran 0,595, numara 0,328, tanı 0,551 (yarışma kıyası yalnızca yaklaşık; derin çürük testte yok). Sınıf başına duyarlılık (değiyor): gömülü diş %89,9, çürük %55,1, periapikal lezyon %22,6.
-- **Başka hastanede?** Diş numaralandırma büyük ölçüde korunuyor (%91,5), periapikal lezyonların yalnızca beşte biri yakalanıyor (46/217).
+- **Başka hastanede?** Tufts'ta bulunan dişlerin %91,5'i doğru numara aldı. Periapikal lezyon duyarlılığı (değiyor): DENTEX test 12/53 (%22,6), Tufts 46/217 (%21,2).
 - **Doğru sebeple mi?** Model dikkat haritası uzmanın bakışına, ortalama bakış haritasından daha az benziyor; uzman, modelin doğru tanı koyduğu dişlere yanlış alarm dişlerinden daha çok bakıyor (medyan göz oranı 6,94 ve 2,06; Holm p = 1,0 × 10⁻⁹).
 
 **Sınırlılık:** Eşikler küçük doğrulama setlerinde seçildi; test setinde derin çürük yok; Tufts'ta yalnızca periapikal lezyon karşılaştırılabiliyor (hata analizi de yalnız bu sınıfı kapsıyor, çürüğe genellenemez); göz verisi tek uzmandan ve zaman bilgisi içermiyor.
@@ -46,7 +46,7 @@
 | %89,9; %55,1; %22,6 | `results/dentex_test/sonuclar.csv` | `kosu = son_islemli`, `duzey = DuyarlilikDegiyor` / `deger` (gömülü diş, çürük, periapikal lezyon) | DENTEX test, 164 görüntü |
 | 6,94 ve 2,06; Holm p = 1,0 × 10⁻⁹ | `results/analiz/goz_orani_gruplar.csv`, `results/analiz/testler.csv` | `harita = uzman`, `dogru` ve `yanlis_alarm` / `medyan`; `hipotez = H3` / `p_holm` | Tufts (dış test), H3: 87 görüntü |
 | %91,5 | `results/tufts/numara_dogrulugu.csv` | `model_fdi` dolu satırlarda `dogru` = 1 oranı (20.495 / 22.408) | Tufts (dış test), 968 röntgen |
-| 46 / 217 | `results/tufts/duyarlilik.csv` | `dentex_tani` = periapikal lezyon / `yakalanan`, `gercek_bulgu` | Tufts (dış test), 1000 röntgen |
+| 12 / 53 (%22,6) ve 46 / 217 (%21,2) | `results/tufts/dusus.csv` | `karsilastirma = ana` / `dentex_yakalanan`, `dentex_lezyon`, `dentex_duyarlilik`, `tufts_yakalanan`, `tufts_lezyon`, `tufts_duyarlilik` | DENTEX test, 164 görüntü; Tufts (dış test), 1000 röntgen |
 | dikkat haritası benzerliği (yön) | `results/analiz/h4_benzerlik_testleri.csv` | `H4-CC`, `H4-SIM`, `H4-KL` / `medyan_fark` (ham p; Holm K5-F5'te) | Tufts, 1000 röntgen |
 
 ## Görseller

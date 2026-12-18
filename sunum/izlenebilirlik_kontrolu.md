@@ -36,6 +36,33 @@ Kural: rapordaki ve sunumdaki her sayının bir CSV satırına (ya da CSV'den bi
 
 **Hâlâ açık (tur 2):** `K3_sunum.md` `[test sonrası]`, `K4_sunum.md` ve `K4_tufts.md` §8.2 düşüş satırı (periapikal lezyon DENTEX test "değiyor" 12/53 = 0,226; Tufts 0,212). Sahipleri 15 Aralık BULGULAR satırlarıyla bilgilendirildi.
 
+## Tur 1c · 2026-12-18 (K1 ve K4'ün 17–18 Aralık metinleri, K6 slayt 13)
+
+**Kapsam.** `rapor/bolumler/` altındaki 12 dosya, `results/` ve `configs/` değerlerine karşı betikle tarandı (yıl, sayfa ve arXiv numaraları elle ayıklandı).
+
+**Sonuç.** Tutarsızlık bulunmadı. Tur 1'de olmayan sayılar:
+
+| Sayı | Kaynak | Sonuç |
+|---|---|---|
+| 22.351, 1856, 1816 (K4_tufts) | `results/tufts/numara_dogrulugu.csv` | Sayımla doğrulandı |
+| 26.005, 25.999 (K4_tufts) | `docs/TUFTS_VERI_YAPISI.md` (26.005; 6 diş atılınca 25.999) | CSV dışı kaynak |
+| 5.135 (K6 bölümü) | `results/dentex_test/kosu_kaydi.md` | Eşleşiyor |
+| 12/53, 46/217 (slayt 13, K4) | `results/tufts/dusus.csv` | Eşleşiyor |
+
+**Hâlâ açık (tur 2):** `K3_sunum.md` `[test sonrası]`; ana rapor birleştirilince tam tur.
+
+## Teslim listesi ön durumu (K6-I3) · 2026-12-18
+
+| Kalem | Durum |
+|---|---|
+| Depoda Tufts görseli ve ağırlık (`*.pt`) | Yok (`git ls-files`: Tufts adlı dosyalar yalnızca kod, CSV, belge ve not defteri) |
+| Ağırlık bağlantısı | MD5'ler `README.md`'de; Drive bağlantısı eksik |
+| Sonuç tabloları | `results/` altında |
+| Örnek rapor | `results/tani_bulucu/ornek_rapor.json` |
+| Hata görselleri | `results/dentex_hata/ornekler_val/`, Drive `<KOK>/outputs/hata_analizi/`; DENTEX görselleri kararı açık (`docs/BULGULAR.md` 2026-12-17) |
+| Rapor | Bölümler hazır olanlardan birleştirilecek (K3-I) |
+| Sunum | İçerik teslimi 24 Aralık; `sunum/final/` boş |
+
 ## Tur 2 · 24–27 Aralık (yapılacak)
 
 Ana rapordaki sayılar, `K<n>_sunum.md` son sürümleri ve `sunum/taslak/`; test sonuçlarının doldurulmuş hâli.
