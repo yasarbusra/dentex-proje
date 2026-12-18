@@ -73,7 +73,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-Testler veri ve GPU istemez; gerçek Tufts verisi gerektirenler veri yoksa atlanır. 2026-12-03'te macOS'ta Python 3.11.7 ile: 247 geçti, 2 atlandı.
+Testler veri ve GPU istemez; gerçek Tufts verisi gerektirenler veri yoksa atlanır. 2026-12-18'de temiz Colab kurulumunda: 403 geçti, 3 atlandı ([docs/TEMIZ_KURULUM_TESTI.md](docs/TEMIZ_KURULUM_TESTI.md)).
 
 ## Sürümler
 
@@ -98,12 +98,13 @@ Kodda Drive yolu sabit yazılmaz; `src.common.yollar.drive_kok()` kullanılır.
 ```
 <KOK>/
 ├── data/raw/Tufts/            # Tufts verisi (başka yerdeyse TUFTS_KOK ortam değişkeni)
-├── weights/                   # model ağırlıkları (*_h1.pt ilk eğitim; *_final.pt 15 Aralık'ta dondurulur)
+├── weights/                   # model ağırlıkları (*_h1.pt ilk eğitim; *_final.pt 12 Aralık'ta donduruldu)
 ├── runs/<deney adı>/          # eğitim yedekleri: last.pt, best.pt, results.csv, epoch_log.txt, args.yaml
 └── outputs/
     ├── tufts_rapor/           # Tufts üzerinde rapor JSON'ları
     ├── tufts_disler/          # Tufts diş tahminleri
-    ├── dikkat/eigencam/       # dikkat haritaları (S10)
+    ├── dikkat_eigencam_tufts.zip  # Tufts dikkat haritaları (S10; içinde eigencam/<kimlik>.npy)
+    ├── hata_analizi/          # Tufts hata panelleri ve özet tablo (K1-F)
     └── sunum/K<n>/            # Tufts görseli içeren sunum malzemesi (kısıtlı paylaşım)
 ```
 
@@ -118,8 +119,10 @@ Not defterleri yalnızca `src/` kodunu çalıştırır ve sonuçları gösterir.
 | [01_veri.ipynb](notebooks/01_veri.ipynb) | K1 | DENTEX indirme, sızıntı kontrolü (S2), YOLO dönüşümü (S1), istatistikler (S3), FDI görsel kontrolü | CPU |
 | [02_dis_bulucu.ipynb](notebooks/02_dis_bulucu.ipynb) | K2 | Diş bulucuyu doğrulama setinde ölçme, yeni eğitim başlatma ve izleme | T4 GPU |
 | [03_tani.ipynb](notebooks/03_tani.ipynb) | K3 | Tanı bulucunun sınıf başına sonuçları ve karışıklık matrisi, yeni eğitim | T4 GPU |
-
-Henüz depoda olmayanlar: `04_tufts` (K4), `05_analiz` (K5), `06_dikkat` ve `07_hata_analizi` (K1).
+| [04_tufts.ipynb](notebooks/04_tufts.ipynb) | K4 | Tufts dış testi: raporlar, eşleşme ve duyarlılık (S9), DENTEX ile karşılaştırma, numara doğruluğu | T4 GPU |
+| [05_analiz.ipynb](notebooks/05_analiz.ipynb) | K5 | Ortalama göz haritaları, göz oranı analizi ve harita benzerliği | CPU |
+| [06_dikkat.ipynb](notebooks/06_dikkat.ipynb) | K1 | EigenCAM dikkat haritası ve katman seçimi | T4 GPU |
+| [07_hata_analizi.ipynb](notebooks/07_hata_analizi.ipynb) | K1 | Tufts hata analizi panelleri ve özet tablo | CPU |
 
 ## Uçtan uca akış (S7)
 
@@ -153,8 +156,8 @@ Depoyu açtıktan sonra Claude Code'da `/durum` yazın. İlk seferde hangi ekip 
 - Herkes kendi branch'inde (`k<n>/is-adi`) çalışır; `main`'e PR ile girilir.
 - Sahibi olmadığınız dosyayı değiştirmeyin: `python .claude/skills/proje-yoneticisi/scripts/sahiplik.py --kim K<n> --degisenler`
 - Veri, ağırlık (`*.pt`) ve Tufts dosyaları depoya konmaz.
-- Dondurulmuş ağırlıkların (`dis_bulucu_final.pt`, `tani_bulucu_final.pt`) Drive bağlantısı ve MD5'leri teslimde buraya eklenecek (MD5: `results/dis_bulucu/final_agirlik.md`, `results/tani_bulucu/final_agirlik.md`).
-- DENTEX test setine yalnızca K6, 16 Aralık'taki nihai koşuda bir kez bakar.
+- Dondurulmuş ağırlıkların (`dis_bulucu_final.pt`, `tani_bulucu_final.pt`) Drive bağlantısı teslimde buraya eklenecek. MD5: diş `07afd2a8fa45b2f62498b928bf28fe09`, tanı `70977ef451af490419dd150ce74cc803` (`results/dis_bulucu/final_agirlik.md`, `results/tani_bulucu/final_agirlik.md`).
+- DENTEX test seti yalnızca nihai koşuda, bir kez, K6 tarafından kullanıldı (15 Aralık, `results/dentex_test/`). Sonuca bakılarak eşik, ağırlık ya da ölçüt değiştirilmez.
 
 ## Atıflar
 
