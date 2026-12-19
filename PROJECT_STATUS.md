@@ -223,6 +223,7 @@ flowchart LR
 | D-25 | H4 için kenar maskesi ve yumuşatma analizi yapılacak; yalnızca keşif, ayarlar sonuç görülmeden sabit, H4'ün kayıtlı sonucu değişmez | Düşük benzerliğin kenar şeridinden kaynaklanıp kaynaklanmadığı sorusuna cevap vermek | K5 sorusu, K6 kararı, 2026-12-13 |
 | D-26 | S12 `testler.csv`'ye isteğe bağlı son sütun `plan_sapmasi` (S12 sürüm 3) | Önceden kayıtlı test planı her sapmanın `testler.csv`'de ayrı bir sütunda yazılmasını istiyor; ilk 8 sütun değişmedi | K5 isteği, K6 onayı, 2026-12-15 |
 | D-27 | S1 veri setlerinin kökü Colab diski: `/content/data/yolo/` (S1 sürüm 2) | Kod ve defterler veriyi zaten orada üretiyor; Drive'dan binlerce küçük dosya okumak yavaş. K1 yazılı onay verdi; K2/K3'ten itiraz kaydı yok | K6 kararı, 2026-12-18 |
+| D-28 | DENTEX'ten türetilen etiketli görseller depoda kalır; yanlarında kaynak atfı ve CC BY-NC-SA 4.0 lisans notu bulunur. Ham veri, Tufts görselleri ve ağırlıklar yine depoya girmez | Raporun dayandığı örnekler depoda görülebilsin; K1 "kalsın" önerdi | K6 kararı, 2026-12-19 |
 
 ## 6. Veri seti ve model bilgileri
 
