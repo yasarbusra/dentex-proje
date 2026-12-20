@@ -51,17 +51,24 @@ Kural: rapordaki ve sunumdaki her sayının bir CSV satırına (ya da CSV'den bi
 
 **Hâlâ açık (tur 2):** `K3_sunum.md` `[test sonrası]`; ana rapor birleştirilince tam tur.
 
-## Teslim listesi ön durumu (K6-I3) · 2026-12-18
+## Teslim listesi ön kontrolü (K6-I3) · 2026-12-20
 
-| Kalem | Durum |
-|---|---|
-| Depoda Tufts görseli ve ağırlık (`*.pt`) | Yok (`git ls-files`: Tufts adlı dosyalar yalnızca kod, CSV, belge ve not defteri) |
-| Ağırlık bağlantısı | MD5'ler `README.md`'de; Drive bağlantısı eksik |
-| Sonuç tabloları | `results/` altında |
-| Örnek rapor | `results/tani_bulucu/ornek_rapor.json` |
-| Hata görselleri | `results/dentex_hata/ornekler_val/`, Drive `<KOK>/outputs/hata_analizi/`; DENTEX görselleri kararı açık (`docs/BULGULAR.md` 2026-12-17) |
-| Rapor | Bölümler hazır olanlardan birleştirilecek (K3-I) |
-| Sunum | İçerik teslimi 24 Aralık; `sunum/final/` boş |
+Önceki durumun (18 Aralık) yerini alır. K6-I3 açık kalır; son kontrol K3 çıktıları ve sunum geldikten sonra.
+
+| Kalem | Durum | Kanıt / eksik | Kimde |
+|---|---|---|---|
+| Depo | tamam | `README.md` içindeki yerel bağlantılarda kırık yok | — |
+| Depoda Tufts görseli | yok | Adında `tufts` geçen görsel yok; `results/` görselleri (`gorsel_kontrol`, `ornekler_val`, `clahe_ornekler` hariç) ile iki `.pptx` içindeki görseller gözle bakıldı, Tufts röntgeni yok (Tufts grafikleri yalnız sayısal) | — |
+| Depoda ağırlık / dizi / arşiv | yok | `git ls-files`: `.pt`, `.pth`, `.onnx`, `.npy`, `.zip` yok | — |
+| Ağırlık bağlantısı | **eksik** | `README.md`'de MD5'ler var, Drive bağlantısı yok | K6 |
+| Sonuç tabloları | tamam | `results/` altında; DENTEX test `results/dentex_test/sonuclar.csv`, Tufts `results/tufts/` | — |
+| Örnek raporlar | tamam | `ornek_rapor.json` ve `ornek_rapor_val_0.json` `rapor_dogrula`'dan geçti | — |
+| Hata görselleri | **kısmen** | DENTEX val 20 örnek (`results/dentex_hata/ornekler_val/`); test örnekleri (K3-E1/E3) yok; Tufts panelleri Drive'da, burada doğrulanamadı | K3 |
+| DENTEX atıf ve lisans notu (D-28) | **eksik** | `ornekler_val/`, `results/tani_bulucu/` (K3) ve `results/dikkat/katman_karsilastirma.png` (K1) yanında not yok; `gorsel_kontrol/` ve `clahe_ornekler/` tamam | K3, K1 |
+| Rapor | **eksik** | `rapor/ana_rapor.md` iskelet; bölümler birleştirilmedi | K3 |
+| Sunum | **eksik** | `sunum/final/` boş; taslakta doldurulacak yerler: slayt 1 (adlar, ders/kurum, tarih), slayt 7 ("K3 son hâli bekleniyor"), slayt 8 (DENTEX test sayısı) | K6, K3 |
+
+Testler bu kontrolde çalıştırılmadı (bu makinede `pytest` yok); temiz kurulum testi `docs/TEMIZ_KURULUM_TESTI.md` (K1-G2).
 
 ## Tur 2 · 24–27 Aralık (yapılacak)
 
