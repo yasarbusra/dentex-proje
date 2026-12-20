@@ -82,6 +82,25 @@ Aynı gün bütün testler: `pytest -q` → 407 passed, 3 skipped (yerel geçici
 
 Sayı dışı iki ifade K3'e yazıldı (`docs/BULGULAR.md`, K6 → K3, 20 Aralık). Bölüm 5'teki düzeltmeler rapora yeniden üretimden sonra yansır.
 
-## Tur 2 sonrası (rapor yeniden üretilince)
+## Tur 2 kapanışı · 2026-12-20 (yeniden tasarlanan final sunum, rapor #105)
 
-Ana rapordaki sayılar, `K<n>_sunum.md` son sürümleri ve `sunum/taslak/`; test sonuçlarının doldurulmuş hâli.
+**Sunum.** `sunum/final/sunum_v1.pptx` için 100 değer, ait olduğu CSV satırından yeniden hesaplanıp slaytta (metin, tablo, grafik) arandı. Gerçek uyumsuzluk yok. Betiğin işaretlediği dört değer yuvarlama kaynaklıydı; kesirlerden doğrulandı: %94,9 (94/99), %22,6 (12/53), %21,2 (46/217), 30/217 için Wilson üst sınırı 0,19049 → 0,190. CSV dışı tek sayı grubu: slayt 3'teki "0 ters etiket, 20 röntgen" (gözle kontrol, `rapor/bolumler/K1_veri.md`).
+
+**Rapor.** #103'ten sonra değişen satırlardaki sayılar (0,328 · 0,348 · 0,491 · 0,595 · 15/336) `results/` ile uyuşuyor.
+
+**Deney kaydı.** `results/deneyler.csv`, `results/deneyler/K1–K6.csv` satırlarının birleşimiyle aynı (5 satır; eksik ve fazla yok).
+
+## Teslim listesi (K6-I3) · 2026-12-20, son durum
+
+| Kalem | Durum | Kanıt / not |
+|---|---|---|
+| Depo | tamam | `README.md` yerel bağlantılarında kırık yok; depo GitHub'da özel (private) |
+| Testler | tamam | `pytest -q`: 409 passed, 3 skipped |
+| Depoda Tufts görseli | yok | Adında `tufts` geçenler yalnız kod, CSV, metin; sunum görselleri DENTEX |
+| Depoda ağırlık / dizi / arşiv | yok | `.pt`, `.pth`, `.onnx`, `.npy`, `.zip` yok |
+| Ağırlık bağlantısı | tamam | `README.md`'de iki Drive bağlantısı ve MD5; indirip MD5 karşılaştırılmadı |
+| Sonuç tabloları | tamam | `results/` |
+| Örnek raporlar | tamam | iki JSON `rapor_dogrula`'dan geçti |
+| Hata görselleri | tamam (depo) | `results/dentex_hata/`; Tufts panelleri Drive'da, burada doğrulanamadı |
+| Rapor | tamam, **bir kusur** | `rapor/ana_rapor.md` birleştirilmiş; Şekil 7 bağlantısı kırık (`results/analiz/...`, `rapor/` içinden `../results/...` olmalı). Kaynağı `rapor/bolumler/K5_goz_analizi.md` (K5) |
+| Sunum | tamam | `sunum/final/sunum_v1.{pptx,pdf}`, 14 slayt |
