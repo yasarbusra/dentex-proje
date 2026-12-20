@@ -84,6 +84,8 @@ S9 sürüm 2 (`results/tufts/eslesme.csv`, K4 PR #64, 2026-12-13) görüldükten
 
 > **Bu bölüm H4 sonucu (K5-F3, `results/analiz/harita_benzerlik.csv`) görüldükten sonra eklendi.** Önceden kayıtlı değildir; yalnızca **keşif** analizidir. Holm ailesine girmez, p değerleri "keşif" etiketiyle verilir. H4-CC/SIM/KL'nin önceden kayıtlı sonucu ve yorumu değişmez. Ayarlar analiz kodu yazılmadan ve çalıştırılmadan sabitlendi (2026-12-13); sonuca bakılarak değiştirilmez.
 
+> **Durum (2026-12-20):** Analiz yapılmadı (isteğe bağlıydı, K6 kararıyla bırakıldı). K6'nın kararı, analizin 20 Aralık'a yetişmezse bırakılmasını öngörüyordu; K5 bu kurala göre 2026-12-20 tarihinde bıraktı. Analiz kodu yazılmadı, hiçbir sonuç üretilmedi; aşağıdaki çıktı dosyaları yoktur. Ayarlar kayıt için olduğu gibi duruyor.
+
 **Soru:** Model haritasının uzman haritasına düşük benzerliği ne ölçüde görüntü kenarı boyunca uzanan parlak şeritten (EigenCAM kenar etkisi, K2'nin S10 notu; K1 ve K2'nin görüşü `docs/BULGULAR.md` 2026-12-13) ve iki haritanın biçim farkından (yaygın kenar ve doku haritası ile birkaç yumuşak leke) kaynaklanıyor?
 
 **Karar:** K6, D-25 (`PROJECT_STATUS.md` §5; `docs/BULGULAR.md` 2026-12-13 K6 → K5). Son tarih **20 Aralık**; yetişmezse yapılmaz ve rapor bölümünde "yapılmadı" diye yazılır. H1 ve ana analizler önceliklidir.
