@@ -257,6 +257,9 @@ HARITA_ADLARI = {"oran_uzman": "Uzman göz haritası", "oran_ortalama": "Ortalam
                  "oran_merkez": "Merkez haritası"}
 GRUP_ADLARI = {"dogru": "Doğru", "yanlis_alarm": "Yanlış alarm", "kacirilan": "Kaçırılan",
                "saglikli_rastgele": "Rastgele sağlıklı"}
+# Grafikte iç kod yerine okunur tanım; CSV'lerdeki `dogru_tanimi` değeri değişmez.
+DOGRU_ACIKLAMA = {DOGRU_KATI: "lezyonla en çok örtüşen diş",
+                  DOGRU_GEVSEK: "lezyonun değdiği bütün dişler (plan sapması)"}
 _MUREKKEP, _IKINCIL, _IZGARA = "#191919", "#666666", "#e5e5e5"
 
 
@@ -317,7 +320,9 @@ def kutu_grafigi(oranlar: pd.DataFrame, yol=None, baslik: str | None = None, sen
     ax.spines["bottom"].set_color(_IZGARA)
 
     tanim = oranlar.attrs.get("dogru_tanimi")
-    alt_baslik = f"'Doğru' grubu: {tanim}" if tanim else None
+    alt_baslik = f"Doğru: {DOGRU_ACIKLAMA.get(tanim, tanim)}" if tanim else None
+    if alt_baslik and not sentetik:
+        alt_baslik = "Tufts dış test · " + alt_baslik
     if baslik is None:
         baslik = "Göz oranı — dört grup, üç harita"
     if sentetik:
