@@ -24,7 +24,19 @@ def rapor_uret(goruntu_yolu, dis_agirlik, tani_agirlik):
         raise gr.Error("Önce bir röntgen yükleyin.")
     cikti = tempfile.mkdtemp(prefix="dentex_demo_")  # girdi klasöründen ayrı olmak zorunda (pipeline kuralı)
     json_yolu = Path(calistir([goruntu_yolu], cikti, dis_agirlik, tani_agirlik)[0])
-    return str(json_yolu.with_suffix(".png")), json.loads(json_yolu.read_text(encoding="utf-8"))
+    rapor = json.loads(json_yolu.read_text(encoding="utf-8"))
+    return str(json_yolu.with_suffix(".png")), rapor, ozet(rapor)
+
+
+def ozet(rapor) -> str:
+    """Boş rapor sessiz kalmasın: bulgu yoksa eşiği ve olası nedeni söyler."""
+    esik = rapor["model"]["conf_rapor"]
+    if not rapor["bulgular"]:
+        return (f"**Rapor eşiği ({esik}) üstünde bulgu yok.** Model bu görüntüde hiçbir tanıdan yeterince emin "
+                "değil. DENTEX dışı bir cihazdan gelen görüntülerde güven düşebilir (model yalnız DENTEX'te eğitildi).")
+    satirlar = [f"- {b['tani']} · diş {b['dis'] if b['dis'] is not None else '?'} · güven {b['guven']:.2f}"
+                + (" · düşük güvenli eşleşme" if b.get("dusuk_guven") else "") for b in rapor["bulgular"]]
+    return f"**{len(satirlar)} bulgu** (rapor eşiği {esik}):\n" + "\n".join(satirlar)
 
 
 def arayuz(dis_agirlik, tani_agirlik, ornekler=None):
@@ -33,7 +45,7 @@ def arayuz(dis_agirlik, tani_agirlik, ornekler=None):
     return gr.Interface(
         fn=lambda yol: rapor_uret(yol, dis_agirlik, tani_agirlik),
         inputs=gr.Image(type="filepath", label="Panoramik röntgen (DENTEX)"),
-        outputs=[gr.Image(label="Rapor görseli"), gr.JSON(label="Dental rapor (S6)")],
+        outputs=[gr.Image(label="Rapor görseli"), gr.JSON(label="Dental rapor (S6)"), gr.Markdown(label="Özet")],
         examples=ornek_listesi,
         title="DENTEX: diş numaralandırma ve tanı",
         description=f"Diş bulucu + tanı bulucu + birleştirme. {UYARI}",
