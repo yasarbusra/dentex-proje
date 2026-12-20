@@ -10,7 +10,7 @@ sebeple mi karar veriyor. Sistem iki YOLOv8s modelinden oluşur: 32 FDI numaras�
 (çürük, derin çürük, periapikal lezyon, gömülü diş) bulan tanı bulucu. Her tanı kutusuna örtüşmeye göre bir diş numarası
 atanır ve görüntü başına bir dental rapor yazılır. Diş bulucu DENTEX doğrulama setinde (63 görüntü) AP50 0,940, tanı
 bulucu (50 görüntü) 0,569 verdi. Eğitim setiyle birebir aynı olan 86 test görüntüsü çıkarıldıktan sonra DENTEX testinde
-(164 görüntü) üç düzeyli resmî ölçütte genel AP50 0,491'dir. Testte derin çürük etiketi olmadığı için iki set aynı koşula
+(164 görüntü) üç düzeyli resmî ölçütün eşdeğeriyle (§5.3.1) hesaplanan genel AP50 0,491'dir. Testte derin çürük etiketi olmadığı için iki set aynı koşula
 getirildiğinde doğrulama ve test arasındaki fark 0,009'dur (0,514 / 0,504). Tufts Dental Database'de (1000 görüntü)
 hiçbir ayar değiştirilmeden yapılan dış testte periapikal lezyon duyarlılığı 0,212'dir; DENTEX testindeki 0,226'dan
 belirgin bir düşüş gösterilemedi, düşüş yokluğu da kanıtlanmadı. Tufts'ta dişlerin %88,7'si bulundu ve bulunanların
@@ -1471,7 +1471,9 @@ Her bölümün ana bulgusu:
 - **Uzman göz analizi (bölüm 8):** Modelin doğru bulguları uzmanın dikkatinin yoğunlaştığı dişlerde; EigenCAM haritası uzman
   bakışını piksel düzeyinde yansıtmıyor.
 
-Genel değerlendirme: sistem dişleri ve numaralarını iyi buluyor, gömülü dişi güvenilir biçimde tanıyor; çürük ve
+Genel değerlendirme: diş bulucu dişleri ve numaralarını iyi buluyor (testte eşleşen bulguların yalnız 15/336'sında numara
+yanlış); yine de DENTEX testinde numara düzeyi AP50 0,328 ile en düşük skordur ve bunun bir kısmı etiketsiz derin çürük
+tahminlerinden gelir (§4.8.6). Sistem gömülü dişi güvenilir biçimde tanıyor; çürük ve
 periapikal lezyonda bulguların çoğunu kaçırıyor. Geliştirmenin önceliği tanı bulucunun duyarlılığıdır. Modelin karar
 gerekçesini uzmanla piksel düzeyinde karşılaştırmak için tanıya özgü bir açıklama yöntemi gerekir. Bu sonuçlar bir
 araştırma prototipine aittir; klinik kullanım hakkında bir sonuç çıkarılmamalıdır.
