@@ -55,7 +55,7 @@ DENTEX val (50 görüntü) üzerinde `AP50` farkı `+0,008` (`+0,0077`) olup tek
 
 ## EigenCAM Dikkat Haritası ve Katman Seçimi
 
-Uzman göz haritası karşılaştırmasında (Aşama 2) modelin nereye odaklandığını görmek için EigenCAM (Muhammad & Yeasin, 2020) sarmalayıcısı (`src/dikkat/eigencam.py`) geliştirilmiş ve *letterbox* kenar kırpma testleri (`tests/test_dikkat.py`, `3/3`) doğrulanmıştır. `tani_bulucu_h1.pt` ile 10 DENTEX val görüntüsünde 4 aday katman kıyaslanmıştır (`results/dikkat/katman_secimi.md`, `results/dikkat/katman_karsilastirma.png`):
+Uzman göz haritası karşılaştırmasında (Aşama 2) modelin nereye odaklandığını görmek için EigenCAM (Muhammad & Yeasin, 2020) sarmalayıcısı (`src/dikkat/eigencam.py`) geliştirilmiş ve *letterbox* kenar kırpma testleri (`tests/test_dikkat.py`, `3/3`) doğrulanmıştır. `tani_bulucu_h1.pt` ile 10 DENTEX val görüntüsünde 4 aday katman kıyaslanmıştır (`results/dikkat/katman_secimi.md`, `results/dikkat/katman_karsilastirma.png`; görsel DENTEX val_15 röntgenini içerir, Hamamci ve ark., 2023, CC BY-NC-SA 4.0):
 
 - `model.9`: %2,5 kutu içi dikkat (`0,43×` yoğunluk)
 - **`model.15` (seçilen):** **%7,0** (`%7,04`) kutu içi dikkat (**`1,31×`** yoğunluk)

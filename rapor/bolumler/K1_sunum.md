@@ -30,7 +30,7 @@
 | Dosya yolu (depo ya da Drive) | Ne gösteriyor | Hangi slayt | Tufts görseli içeriyor mu |
 |---|---|---|---|
 | `results/veri/clahe_ornekler/clahe_ornek_1_val_45.png` | Orijinal ve CLAHE uygulanmış panoramik röntgen karşılaştırması (DENTEX, CC BY-NC-SA 4.0) | 4 | hayır |
-| `results/dikkat/katman_karsilastirma.png` | 4 aday katmanda (`model.9/15/18/21`) EigenCAM dikkat haritası karşılaştırması | 4 | hayır |
+| `results/dikkat/katman_karsilastirma.png` | 4 aday katmanda (`model.9/15/18/21`) EigenCAM dikkat haritası karşılaştırması (DENTEX val_15, CC BY-NC-SA 4.0) | 4 | hayır |
 
 ## Sınırlılık (tek cümle)
 DENTEX tanı bulucu setinde `periapikal lezyon` sınıfının çok az örnekle temsil edilmesi (`158` eğitim, `9` doğrulama kutusu) ve açık test etiketlerinde `derin çürük` sınıfının bulunmaması, doğrulama karşılaştırmalarının genellenebilirliğini sınırlar.
