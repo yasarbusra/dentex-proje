@@ -35,7 +35,7 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 |---|---|---|---|---|---|---|---|
 | K1 | Veri ve ön işleme | _(ekip yazar)_ | `k1/` | K2 | 🟦 | %94 | ✅ K1-F/H, K1-G1/G2 (temiz kurulum, iki koşu); sırada K1-I2 (24 Ara teslim) ve K1-I3 (prova) |
 | K2 | Diş bulucu ve numaralandırma | Mehmet Emre Erdoğan | `k2/` | K3 | 🟦 | %84 | ✅ zorunlu işlerin hepsi (dondurma, S10, rapor, sunum teslimi); kalan: K2-H3 prova; K2-C1/C2, F1, J1 için K6 ⏭️ kararı |
-| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %75 | K3-I1 duyuru; K3-E1/E3 test koşusu (kod ve val provası hazır, K6-F'yi bekliyor) |
+| K3 | Tanı bulucu, birleştirme ve rapor | _(ekip yazar)_ | `k3/` | K4 | 🟦 | %89 | ✅ K3-E (test hata analizi 20 Ara), ✅ K3-H1 (`K3_sunum.md` test sayılarıyla, 20 Ara); sırada rapor bölümünde test sonuçları (23 Ara), K3-H3 prova, K3-I2 birleştirme (26 Ara) |
 | K4 | Tufts ve dış test | _(ekip yazar)_ | `k4/` | K5 | 🟦 | %97 | Tufts dış testi, DENTEX ile karşılaştırma, rapor bölümü ve sunum içeriği bitti; K6'nın sunum geri bildirimi uygulandı (19 Ara). Periapikal duyarlılık: DENTEX test 12/53 = 0,226, Tufts 46/217 = 0,212; belirgin düşüş gösterilemedi. Sırada: K4-H3 prova (sunum tarihi bekleniyor) |
 | K5 | Göz analizi ve istatistik | _(ekip yazar)_ | `k5/` | K6 | 🟦 | %92 | K5-F bitti (14 Ara; H3 ve H4-dis Holm sonrası reddedildi, plan sapması yok). Rapor bölümü (H1) ve sunum içeriği (I1, slayt 11–12) tamamlandı (15 Ara). K6'nın 18 Ara sunum geri bildirimi uygulandı (20 Ara). H4 ek analizi (D-25) yapılmadı (isteğe bağlıydı, K6 kararıyla bırakıldı). Sırada: sunumun K6'ya teslimi (I2, 24 Ara), prova (I3) |
 | K6 | Altyapı, değerlendirme, sunum, koordinasyon | _(ekip yazar)_ | `k6/` | K1 | 🟦 | %84 | ✅ K6-D, ✅ K6-F, ✅ K6-K; 18 Ara: README güncellendi, S1 sürüm 2 (D-27), slayt 13 düzeltildi, izlenebilirlik tur 1c; 19 Ara: taslak slayt 9–10 K4'ün güncel içeriğine göre yenilendi; 20 Ara: slayt 11–12 K5'in güncel içeriğine göre yenilendi, D-25 satırı güncellendi; sırada K6-J4 (24–26 Ara), K6-J5, K6-I1 tur 2 ve K6-I3 |
@@ -70,11 +70,11 @@ Bir kişinin işini **başka biri** 🟨/✅ yapamaz. Tüketen kişi, girdiyi ke
 | K3-B | Tanı bulucu pilot → ilk tam eğitim + `tani_tahmin()` (S5) | K3 | H1 · 7 Ara (`tani_tahmin` 11 Ara) | K2-A, K1-B, K1-C | K3-C, K6-D | ✅ B1, B3, B4, B5 bitti; B2 ⏭️ (K6 kararı 13 Ara) |
 | K3-C | Sınıf başına sonuçlar, karışıklık matrisi, çürük+derin birleşik | K3 | H2 · 12 Ara | K3-B, K6-C | K3-D | ✅ |
 | K3-D | `esik_tani.yaml` (rapor eşiği + IoU eşiği) + ağırlık dondurma | K3 | H2 sonu · 15 Ara | K3-C, K2-C (ara ağırlık; IoU taraması için) | K6-F, K4-E | 🟦 ✅ `tani_bulucu_final.pt` (= h1) + `configs/esik_tani.yaml` (conf_rapor 0.35, iou 0.3) donduruldu 12 Ara; D4 pipeline 5/5 rapor geçti |
-| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | 🟦 E2 kâhin bitti (val); E1/E3 kodu `hata_dentex.py` + val provası (20 örnek görsel) hazır, test K6-F'yi bekliyor |
+| K3-E | DENTEX hata analizi + kâhin deneyi | K3 | H3 · 20 Ara | K3-D, K6-F | rapor | ✅ E2 kâhin (val); E1/E3 test (20 Ara): `results/dentex_hata/hata_turleri_test.csv`, `ornekler_test/` (23 görsel) |
 | K3-F | (ops.) Gradio demo | K3 | H4 | K6-D | sunum | ✅ `demo/app.py` (15 Ara) |
 | K3-G | Rapor bölümü | K3 | H4 · 23 Ara | K3-E | K3-I | 🟦 G1 val sonuçlarıyla yazıldı (`rapor/bolumler/K3_tani_rapor.md`); test sonuçları K6-F'den sonra |
-| K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | 🟦 H1 taslağı (`K3_sunum.md`, val sayılarıyla); test skoru K6-F'den sonra |
-| K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | ⬜ |
+| K3-H | Sunum içeriği teslimi + prova | K3 | H4 · 24 Ara | K3-G | K6-J | 🟦 ✅ H1 (`K3_sunum.md`, slayt 8 DENTEX test skoruyla, 20 Ara); H2 teslim, H3 prova |
+| K3-I | Ana rapor birleştirme (iskelet 21 Ara, birleştirme 26 Ara) — K6-I2'den devredildi | K3 | H3–H4 · 26 Ara | herkesin rapor bölümü (23 Ara) | K6-I, teslim | 🟦 I1 bitti (iskelet + duyuru 15 Ara); I2 23–26 Ara |
 | K4-A | Tufts klasör yapısı belgesi | K4 | H1 · 3 Ara | Tufts erişimi | K4-B, K5-B | ✅ |
 | K4-B | `src/tufts/yukle.py` (S8) + testler | K4 | H1 · 7 Ara | K4-A | K5-B, K5-C, K2-I | ✅ |
 | K4-C | Kategori eşleme tablosu | K4 | H2 · 9 Ara | K4-A | K4-D | ✅ |
