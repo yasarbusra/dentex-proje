@@ -1,6 +1,6 @@
 # Proje sonu sunumu
 
-> **Sahibi:** K6. Sunumu K6 hazırlar, ekip birlikte sunar. Sunum tarihi: `<sunum tarihi>`.
+> **Sahibi:** K6. Sunumu K6 hazırlar, ekip birlikte sunar. Sunum tarihi: **22 Aralık 2026 Salı, 09:30**.
 > Ayrıntılı adımlar: [plans/K6.md](../plans/K6.md) (K6-J).
 
 ## Araç
@@ -9,7 +9,7 @@
 
 ## Akış ve slayt bütçesi
 
-Sunum tarihi ve süresi **henüz belli değil**. Aşağıdaki süreler **15 dakika varsayımıdır**; sınır netleşince bu tablo ve konuşmacı notları güncellenir.
+Sunum **22 Aralık 2026 Salı, 09:30**; süre sınırı **henüz belli değil**. Aşağıdaki süreler **15 dakika varsayımıdır**; sınır netleşince bu tablo ve konuşmacı notları güncellenir.
 
 | Slayt | Bölüm | Sunan | Süre (varsayım) |
 |---|---|---|---|

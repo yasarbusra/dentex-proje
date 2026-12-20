@@ -63,13 +63,25 @@ Kural: rapordaki ve sunumdaki her sayının bir CSV satırına (ya da CSV'den bi
 | Ağırlık bağlantısı | tamam | `README.md`'de iki Drive bağlantısı ve MD5 (20 Aralık); dosya adları bağlantılardan doğrulandı, indirip MD5 karşılaştırılmadı | — |
 | Sonuç tabloları | tamam | `results/` altında; DENTEX test `results/dentex_test/sonuclar.csv`, Tufts `results/tufts/` | — |
 | Örnek raporlar | tamam | `ornek_rapor.json` ve `ornek_rapor_val_0.json` `rapor_dogrula`'dan geçti | — |
-| Hata görselleri | **kısmen** | DENTEX val 20 örnek (`results/dentex_hata/ornekler_val/`); test örnekleri (K3-E1/E3) yok; Tufts panelleri Drive'da, burada doğrulanamadı | K3 |
-| DENTEX atıf ve lisans notu (D-28) | **eksik** | `ornekler_val/`, `results/tani_bulucu/` (K3) ve `results/dikkat/katman_karsilastirma.png` (K1) yanında not yok; `gorsel_kontrol/` ve `clahe_ornekler/` tamam | K3, K1 |
-| Rapor | **eksik** | `rapor/ana_rapor.md` iskelet; bölümler birleştirilmedi | K3 |
-| Sunum | **eksik** | `sunum/final/` boş; taslakta doldurulacak yerler: slayt 1 (adlar, ders/kurum, tarih), slayt 7 ("K3 son hâli bekleniyor"), slayt 8 (DENTEX test sayısı) | K6, K3 |
+| Hata görselleri | tamam (depo) | DENTEX val 20 ve test 23 örnek (`results/dentex_hata/`, K3, 20 Aralık); Tufts panelleri Drive'da, burada doğrulanamadı | — |
+| DENTEX atıf ve lisans notu (D-28) | tamam | `dentex_hata/`, `tani_bulucu/`, `gorsel_kontrol/`, `clahe_ornekler/` ve `dikkat/` yanında not var (20 Aralık) | — |
+| Rapor | **eksik** | `rapor/ana_rapor.md` iskelet; bölümler yazıldı (K3 test sonuçları 20 Aralık), birleştirme 26 Aralık | K3 |
+| Sunum | **kısmen** | ilk sürüm `sunum/final/sunum_v1.{pptx,pdf}` (14 slayt); taslakta kapak ve K3 test skoru dolduruldu (20 Aralık); K2 slayt 5 düzeltmesi bekleniyor | K6, K2 |
 
-Testler bu kontrolde çalıştırılmadı (bu makinede `pytest` yok); temiz kurulum testi `docs/TEMIZ_KURULUM_TESTI.md` (K1-G2).
+Testler aynı gün ayrıca koşuldu (aşağıda, tur 2 ön koşusu); temiz kurulum testi `docs/TEMIZ_KURULUM_TESTI.md` (K1-G2).
 
-## Tur 2 · 24–27 Aralık (yapılacak)
+## Tur 2 ön koşusu · 2026-12-20
+
+`rapor/bolumler/` altındaki 12 dosya `results/` ve `configs/` değerlerine karşı betikle tarandı. Tutarsızlık bulunmadı: eşleşmeyenler atıf yılı, sayfa ve DOI numaraları, CSV'den sayım ya da çarpımla türetilen değerler ve önceki turlarda kaydedilen dış kaynaklı sayılar. Taslak sunumdaki maddeler `K<n>_sunum.md` metinleriyle aynı (kaynak satırları kısaltılmış). Ana rapor birleştirilmediği için tur 2 açık.
+
+Aynı gün bütün testler: `pytest -q` → 407 passed, 3 skipped (yerel geçici ortam, Python 3.11, `requirements.txt` sürümleri).
+
+## Tur 2 · 2026-12-20 (ana rapor birleştirildikten sonra, #103)
+
+`rapor/ana_rapor.md` (kaynakça hariç) `results/` ve `configs/` değerlerine karşı betikle tarandı. Eşleşmeyenler önceki turlarda kayıtlı sayım, Drive çıktısı ve depo dışı belge değerleri. Özet ve sonuçtaki AP50, duyarlılık ve göz oranı değerleri bölüm metinleriyle tutuyor (tanı val AP50 0,569 ile 0,563 farkı bölüm 4.4'te açıklanmış). Betik yalnız sayının bir dosyada var olduğunu gösterir, doğru satıra ait olduğunu göstermez.
+
+Sayı dışı iki ifade K3'e yazıldı (`docs/BULGULAR.md`, K6 → K3, 20 Aralık). Bölüm 5'teki düzeltmeler rapora yeniden üretimden sonra yansır.
+
+## Tur 2 sonrası (rapor yeniden üretilince)
 
 Ana rapordaki sayılar, `K<n>_sunum.md` son sürümleri ve `sunum/taslak/`; test sonuçlarının doldurulmuş hâli.

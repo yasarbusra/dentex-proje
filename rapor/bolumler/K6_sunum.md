@@ -1,13 +1,13 @@
-# K6 — Açılış, sonuç ve atıflar · sunum içeriği (taslak)
+# K6 — Açılış, sonuç ve atıflar · sunum içeriği
 
-> Slaytlar: 1, 2, 13, 14 (`sunum/README.md`). Slayt 13 sonuçlarla dolduruldu (2026-12-17); kapak yer tutucuları (ekip adları, ders, sunum tarihi) tarih belli olunca doldurulur.
+> Slaytlar: 1, 2, 13, 14 (`sunum/README.md`). Slayt 13 sonuçlarla dolduruldu (2026-12-17); kapak bilgileri dolduruldu (2026-12-20).
 
 ## Slayt 1: Kapak
 
 **Panoramik Röntgende Diş Tanısı ve Yapay Zekanın Uzmanla Karşılaştırılması**
 
-- <ekip üyelerinin adları>
-- <ders / kurum> · <sunum tarihi>
+- Alaattin Emre Erkuş · Büşra Yaşar · Kübra Tüten · Furkan Kızıltoprak · İkbal Kuga · Mehmet Emre Erdoğan
+- Medikal Görüntü İşleme · 22 Aralık 2026, Salı
 - Araştırma prototipi; klinik kullanım için değildir.
 
 ## Slayt 2: Üç soru
@@ -53,6 +53,11 @@
 
 Yok.
 
-## Gelmesi muhtemel soru
+## Gelmesi muhtemel sorular ve cevapları (K6)
 
-`sunum/prova_plani.md` §3'te.
+Soruların tam listesi `sunum/prova_plani.md` §3'te.
+
+1. **Eşikler hangi veride seçildi? Test setine kaç kez bakıldı?** Eşikler doğrulama (val) setinde seçildi ve testten önce donduruldu. Nihai test 15 Aralık'ta tek kez koşuldu; sonuca bakılarak eşik, ağırlık ya da ölçüt değiştirilmedi. Kaynak: `results/dentex_test/kosu_kaydi.md`.
+2. **Yarışma sonuçlarıyla kıyas neden "yaklaşık"?** Yarışma 250 gizli görüntüde skorlandı; biz açık test setinin eğitimle çakışmayan 164 görüntüsünü kullandık, derin çürük etiketi yok ve etiketler farklı. Kaynak: `results/dentex_test/yarisma_kiyasi.md`.
+3. **Testte "küretaj" ve "derin çürük" nasıl ele alındı?** Açık test etiketlerinde derin çürük yok, "küretaj"ın anlamı belirsiz. Koşudan önce alınan karar: yalnız karşılığı olan üç tanı değerlendirildi; küretaj bölgesine düşen tahminler yanlış alarm sayıldı. Derin çürük tahminleri tanı düzeyinde puanlanmadı, ama kadran ve numara düzeyinde çoğunlukla yanlış alarm sayıldı. Bu bir sınırlılık. Kaynak: `results/dentex_test/kosu_kaydi.md` §1.
+4. **Bu sistem klinikte kullanılabilir mi?** Hayır. Araştırma prototipidir; klinik geçerlilik sınanmadı ve klinik iddia yok.
