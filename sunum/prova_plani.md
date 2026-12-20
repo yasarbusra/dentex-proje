@@ -64,7 +64,7 @@ Soru kime ait değilse K6 yanıtlayacak kişiyi söyler.
 ## 4. Teknik düzen
 
 - **Ekranı paylaşan:** K6; slaytları da K6 ilerletir.
-- **Yedek paylaşımcı:** K1 (öneri; K1 onaylayacak).
+- **Yedek paylaşımcı:** belirlenecek. K1 önerilmişti; bağlantı ve performans sorunu riski nedeniyle başka birinin almasını istedi (17 Ara).
 - **Dosyalar:** ortak Google Slaytlar dosyası; ayrıca `sunum/final/` altındaki `.pptx` ve PDF, paylaşımcıların bilgisayarında çevrimdışı hazır.
 - **Bağlantı sorunu:** yerel PDF'ten devam edilir.
 - **Demo:** planda yok. K3-F (isteğe bağlı) hazır olursa süresi ayrıca belirlenir.
@@ -93,5 +93,5 @@ Her provada doldurulur:
 ## 6. Açık kalanlar
 
 - Sunum tarihi, süre sınırı ve soru-cevap süresi.
-- Yedek paylaşımcının onayı.
+- Yedek paylaşımcının belirlenmesi.
 - Tufts görsellerinin gösterim izni.
