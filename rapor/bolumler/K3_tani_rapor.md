@@ -1,8 +1,8 @@
 # Tanı bulucu, birleştirme ve dental rapor
 
-> Sahibi: K3 · Rapor bölümü (K3-G1) · Sürüm: 2026-12-12 (DENTEX val sonuçları). DENTEX test sonuçları ve hata
-> örnekleri K6-F (nihai test koşusu) ve K3-E1/E3 tamamlanınca eklenecek.
-> Bütün sayılar DENTEX doğrulama setinden (val, 50 görüntü, 182 tanı kutusu). Test seti bu bölümdeki hiçbir seçimde kullanılmadı.
+> Sahibi: K3 · Rapor bölümü (K3-G1) · Sürüm: 2026-12-20 (DENTEX val + DENTEX test sonuçları).
+> Bölüm 2–8.3 ve 9'daki sayılar DENTEX doğrulama setinden (val, 50 görüntü, 182 tanı kutusu); bütün seçimler orada yapıldı.
+> Bölüm 8.4–8.5 DENTEX test setindendir (164 görüntü, K6-F nihai koşusu, tek sefer). Test sonucu görüldükten sonra hiçbir ayar değiştirilmedi.
 
 ## 1. Amaç
 
@@ -47,8 +47,9 @@ izlemiyor: en sık sınıf olan çürük (2.189 kutu) en düşük AP'yi veriyor.
 görüntüleri tekrar göstermenin ezberi artıracağını düşündürüyor.
 
 Dondurulan ağırlık bu modeldir: `<KOK>/weights/tani_bulucu_final.pt`, MD5 `70977ef451af490419dd150ce74cc803`
-(`results/tani_bulucu/final_agirlik.md`). Daha büyük bir model (YOLOv8m) aynı ayarlarla eğitiliyor; val'de açık farkla
-önde biterse sonucu bu bölüme eklenecek.
+(`results/tani_bulucu/final_agirlik.md`). Daha büyük bir model (YOLOv8m) aynı ayarlarla eğitildi: 53. dönemde erken durdu,
+en iyi dönem 33'te val AP50 0,550, AP (0,50:0,95) 0,367. YOLOv8s'yi (0,563 / 0,359) geçemediği için dondurulan ağırlık değişmedi
+(aynı dosya).
 
 ## 4. Sınıf başına sonuçlar
 
@@ -125,7 +126,8 @@ bulgu rapora yine yazılır.
 ### 7.2 Birleştirme eşiği (IoU)
 
 Eşik 0,10 ile 0,50 arasında tarandı. Ölçüt, rapor eşiğinde doğru tanılanmış bulguların doğru FDI numarasını alma oranıdır.
-Diş kutuları diş bulucunun 1. hafta ağırlığından geldi (`dis_bulucu_h1.pt`, güven eşiği 0,25).
+Diş kutuları diş bulucunun 1. hafta ağırlığından geldi (`dis_bulucu_h1.pt`, güven eşiği 0,25); bu ağırlık daha sonra
+değiştirilmeden dondurulan diş ağırlığıdır (`dis_bulucu_final.pt`, `results/dis_bulucu/final_agirlik.md`).
 
 Tarama düz çıktı: her eşikte 99 bulgunun %94,9'u doğru dişe atandı; eşiğin altında kalan bulgu yalnızca %1,0'dı. Eşik val'de
 sonucu değiştirmediği için varsayılan değer olan **0,30** seçildi. Kaynak: `results/tani_bulucu/iou_esik_secimi.csv`
@@ -152,7 +154,7 @@ belirsizlik içindedir. Eşik yükseldikçe yanlış alarm azalır ama kaçırı
 
 Dondurulan eşikler: `configs/esik_tani.yaml` (`conf_ap` 0,001, `conf_rapor` 0,35, `iou_birlestirme` 0,30, görüntü boyutu 1024).
 
-## 8. DENTEX val skoru ve kâhin deneyi
+## 8. DENTEX skoru, kâhin deneyi ve hata analizi
 
 ### 8.1 Uçtan uca DENTEX skoru
 
@@ -197,7 +199,111 @@ az olduğu için eşleşme gerçekte olduğundan kolaydır.
 Tablo X: Rapor eşiğinde (0,35) hata türleri, DENTEX val (50 görüntü, 182 kutu). Kaynak: `results/dentex_hata/hata_turleri_val.csv`
 
 Numara hatası yalnızca 5 bulguda (3 + 2) var. Hataların büyük çoğunluğu yanlış alarm (64) ve kaçırılan bulgudur (72); kâhin
-deneyiyle aynı sonucu gösterir. DENTEX test setindeki hata analizi K6'nın nihai koşusundan sonra eklenecek.
+deneyiyle aynı sonucu gösterir.
+
+### 8.4 DENTEX test skoru
+
+Dondurulan ağırlıklar ve eşiklerle akış DENTEX test setinde bir kez çalıştırıldı (K6-F, bölüm 5). Test setinin 86 görüntüsü
+eğitim setiyle aynı olduğu için çıkarıldı; 164 görüntü kaldı. Açık test etiketlerinde derin çürük yoktur; ekip kararıyla
+(karar A) yalnızca karşılığı olan üç tanı (çürük, periapikal lezyon, gömülü diş) değerlendirildi, derin çürük puanlanmadı.
+
+| Düzey | Val AP | Val AP50 | Test AP | Test AP50 |
+|---|---|---|---|---|
+| Kadran | 0,406 | 0,623 | 0,397 | 0,595 |
+| Numara | 0,286 | 0,451 | 0,227 | 0,328 |
+| Tanı | 0,348 | 0,543 | 0,374 | 0,551 |
+| **Genel (üçünün ortalaması)** | **0,347** | **0,539** | **0,333** | **0,491** |
+
+Tablo X: Uçtan uca DENTEX skoru, val (50 görüntü) ve test (164 görüntü), son işlemli koşu, aynı değerlendirme kodu.
+Kaynak: test `results/dentex_test/sonuclar.csv` (`kosu` = son_islemli); val `results/dentex_test/kosu_kaydi.md` (prova, 2026-12-13). Val sütunu K6'nın test koduyla yapılan provadandır; 8.1'deki
+kâhin deneyi koşusundan son basamakta farklıdır (numara AP50 0,451 / 0,456, genel 0,539 / 0,540).
+
+| Sınıf (rapor eşiği 0,35, IoU ≥ 0,5) | Val duyarlılık | Test duyarlılık |
+|---|---|---|
+| çürük | 44/101 (0,436) | 152/479 (0,317) |
+| derin çürük | 15/32 (0,469) | etiket yok |
+| periapikal lezyon | 4/9 (0,444) | 10/53 (0,189) |
+| gömülü diş | 36/40 (0,900) | 150/168 (0,893) |
+
+Tablo X: Sınıf başına duyarlılık, val ve test. Kaynak: test `results/dentex_test/sonuclar.csv` (`duzey` = Duyarlilik);
+val `results/dentex_test/kosu_kaydi.md` (prova)
+
+Genel AP50 val'den teste 0,539'dan 0,491'e indi. Düşüş en çok numara düzeyinde (0,451 → 0,328). Tanı düzeyi düşmedi
+(0,543 → 0,551), ama iki değer doğrudan karşılaştırılamaz: val'de dört, testte üç tanı değerlendirildi ve en zor
+sınıflardan biri (derin çürük) testte yok. İki set aynı koşula getirilince genel fark 0,009'a iner (8.6). Gömülü diş duyarlılığı testte de korundu (0,893). Çürükte duyarlılık 0,436'dan
+0,317'ye, periapikal lezyonda 0,444'ten 0,189'a indi. Val'deki periapikal lezyon sayısı 9 kutuya dayandığı için bu sınıfın
+tarafsız ölçümü testteki 53 kutudur.
+
+### 8.5 Test setinde hata türleri
+
+| Doğru | Doğru diş, yanlış tanı | Doğru tanı, yanlış numara | İkisi de yanlış | Yanlış alarm | Kaçırılan |
+|---|---|---|---|---|---|
+| 295 | 26 | 12 | 3 | 218 | 364 |
+
+Tablo X: Rapor eşiğinde (0,35) hata türleri, DENTEX test (164 görüntü, son işlemli raporlar, 700 gerçek kutu). Kaynak:
+`results/dentex_hata/hata_turleri_test.csv` (`src/report/hata_dentex.py`; eşleşme kuralı val tablosuyla aynı)
+
+Val'deki tablo testte de aynı resmi veriyor: eşleşen 336 bulgunun yalnızca 15'inde (12 + 3) numara yanlış. Hataların büyük
+çoğunluğu kaçırılan (364) ve yanlış alarmdır (218). Sınıflara bölünce:
+
+- **Kaçırılanların 320'si çürük.** Testteki 479 çürük kutusunun 140'ı tanısı ve numarasıyla doğru bulundu. Periapikal
+  lezyonda 53 kutunun 30'u, gömülü dişte 168 kutunun 14'ü kaçırıldı.
+- **66 derin çürük bulgusu hata sayıldı** (49 yanlış alarm, 14 doğru diş/yanlış tanı, 3 ikisi de yanlış), çünkü testte bu
+  sınıfın etiketi yok. 14'ünde aynı dişin gerçek etiketi çürüktür; açık test etiketlerinde derin çürük ayrı bir sınıf
+  olmadığı için bu bulguların bir kısmı model hatası değil, etiket şeması farkı olabilir. Bu ayrım bu çalışmada yapılmadı.
+- Yanlış alarmların 146'sı çürük, 17'si gömülü diş, 6'sı periapikal lezyon.
+
+Şekil X: Test setinde hata türü başına örnekler (yeşil = gerçek, kırmızı = tahmin; her türden en çok 5, "ikisi de yanlış"
+için 3). Kaynak: `results/dentex_hata/ornekler_test/`. Görseller DENTEX'ten türetilmiştir (Hamamci ve ark., 2023;
+CC BY-NC-SA 4.0).
+
+### 8.6 Val → test düşüşünün kaynağı
+
+Eşleşen bulgularda numara hatası az olduğu için (8.5) numara düzeyindeki düşüş yanlış FDI atamasından gelmiyor. İki
+kaynak ölçüldü (`src/report/numara_dusus.py`; değerlendirme `src.eval` ile aynı, val raporları dondurulmuş ağırlıklarla
+yeniden üretildi ve K6 provasıyla aynı skoru verdi). Bu analiz test sonucu görüldükten sonra yapıldı; hiçbir ayar değişmedi.
+
+**1. Etiket şeması asimetrisi.** Testte derin çürük etiketi yok. Tanı düzeyinde değerlendirme, etiketi olmayan sınıfı
+hesaptan çıkarır; o sınıftaki tahminler ne doğru ne yanlış sayılır. Kadran ve numara düzeyinde ise aynı tahminler kendi
+kadran ve numara sınıfında sayılır ve eşleşecek gerçek kutu olmadığı için çoğu yanlış alarm olur (testte 5.135 tahminin
+561'i derin çürük). Val bu koşula getirilince (derin çürük etiketleri silinip tahminler bırakılınca) aynı örüntü val'de de
+çıkıyor:
+
+| Koşu | Kadran | Numara | Tanı | Genel |
+|---|---|---|---|---|
+| Val, resmî (dört tanı) | 0,623 | 0,451 | 0,543 | 0,539 |
+| Val, derin çürük etiketi yok (testteki gibi) | 0,520 | 0,379 | 0,559 | 0,486 |
+| Val, derin çürük dışarıda (etiket ve tahmin) | 0,565 | 0,416 | 0,559 | 0,514 |
+| Test, resmî | 0,595 | 0,328 | 0,551 | 0,491 |
+| Test, derin çürük dışarıda (tahmin) | 0,614 | 0,348 | 0,551 | 0,504 |
+
+Tablo X: AP50, val (50 görüntü) ve test (164 görüntü), son işlemli. Kaynak: `results/dentex_hata/numara_dusus.csv`
+
+Val'i testteki etiket şemasına getirmek tek başına genel AP50'yi 0,539'dan 0,486'ya, numarayı 0,451'den 0,379'a indiriyor.
+İki set aynı koşulda (derin çürük her ikisinde de dışarıda) karşılaştırılınca genel AP50 0,514 ve 0,504'tür; fark 0,009.
+Kadran testte daha yüksek, tanı neredeyse aynı (0,559 / 0,551). **Resmî val ve test skorları arasındaki farkın büyük kısmı
+modelden değil, iki setin etiket şemasından gelir.**
+
+**2. Az kutulu numaralar.** Aynı koşulda bile numara düzeyinde 0,068'lik fark kalıyor (0,416 → 0,348). Numara AP'si sekiz
+numaranın ağırlıksız ortalamasıdır; ön dişlerde tanılı kutu azdır:
+
+| Numara (kadran içi) | Val gerçek kutu | Val AP50 | Test gerçek kutu | Test AP50 |
+|---|---|---|---|---|
+| 1 | 3 | 0,681 | 19 | 0,090 |
+| 2 | 4 | 0,212 | 16 | 0,303 |
+| 3 | 2 | 0,103 | 18 | 0,084 |
+| 4 | 8 | 0,327 | 41 | 0,184 |
+| 5 | 12 | 0,231 | 74 | 0,378 |
+| 6 | 42 | 0,572 | 182 | 0,527 |
+| 7 | 29 | 0,459 | 124 | 0,382 |
+| 8 | 50 | 0,743 | 226 | 0,836 |
+
+Tablo X: Numara başına AP50, derin çürük dışarıda, val ve test. Kaynak: `results/dentex_hata/numara_basi.csv`
+
+Kutusu çok olan 6, 7 ve 8 numaralarda val ve test yakındır. Kalan fark daha çok val'de 2–8 kutuya dayanan 1, 3 ve 4
+numaralardan gelir: val'deki 1 numaranın 0,681'i üç kutudan hesaplanmıştır, testte aynı numara 19 kutuyla 0,090'dır. Bu
+numaraların val skoru güvenilir değildi; tarafsız değer testteki değerdir. Ön dişlerde numara skorunun düşük olmasının
+nedeni (diş bulucu mu, birleştirme mi) bu çalışmada ayrılmadı.
 
 ## 9. Dental rapor
 
@@ -216,12 +322,16 @@ Akışın bütünü (`src/pipeline.py`, K6) 5 val görüntüsünde çalıştır�
 ### Sınırlılıklar
 
 - **Val seti küçük (50 görüntü).** Eşik seçimleri ve sınıf sonuçları belirsizlik içerir; periapikal lezyon yalnızca 9 kutuya
-  dayanır. Eşikler val'de seçildiği için val skorları iyimserdir; tarafsız ölçüm DENTEX test setindedir (K6).
+  dayanır. Eşikler val'de seçildiği için val skorları iyimserdir; tarafsız ölçüm DENTEX testidir (8.4): genel AP50 0,539'dan
+  0,491'e indi.
 - **Birleştirme eşiği seçilmedi, varsayıldı.** Tarama val'de düz çıktı (bütün eşiklerde %94,9); 0,30 bir ölçümden değil,
-  varsayılandan geliyor. Diş kutuları diş bulucunun 1. hafta ağırlığından; nihai diş ağırlığıyla tarama tekrarlanmalıdır.
+  varsayılandan geliyor.
 - **Kâhin deneyi iyimserdir.** Gerçek kutular yalnızca tanılı dişler için var; diş bulucunun payı en fazla bu kadardır.
 - **İki ayrı AP hesabı var.** Sınıf tablosu Ultralytics ile, birleşik skor ve DENTEX skoru kendi kodumuz ve pycocotools ile
   üretildi; tablolar arası doğrudan karşılaştırma yapılmamalıdır.
 - **Model 35. dönemden sonra ezberliyor.** Veri artırma ya da daha büyük model bu sınırı değiştirebilir; bu çalışmada yalnızca
   daha büyük model (YOLOv8m) denendi.
-- **DENTEX test setinde derin çürük etiketi yok** (bölüm 2); tanı düzeyinde yarışma sonuçlarıyla doğrudan kıyas yapılamaz.
+- **DENTEX test setinde derin çürük etiketi yok** (bölüm 2); test tanı düzeyi val ile ve yarışma sonuçlarıyla doğrudan
+  kıyaslanamaz, 66 derin çürük bulgusu hata sayıldı.
+- **Test hata analizi tek koşudur** (164 görüntü, son işlemli raporlar). Val → test farkının kaynağı (8.6) test sonucu
+  görüldükten sonra incelendi; ön dişlerdeki düşük numara skorunun diş bulucudan mı birleştirmeden mi geldiği ayrılmadı.

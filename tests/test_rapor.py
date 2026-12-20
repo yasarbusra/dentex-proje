@@ -254,3 +254,27 @@ def test_hata_dentex_labelme_okuma_ve_turler(tmp_path):
     say = {t: sum(k["tur"] == t for k in kayit) for t in hd.TURLER}
     assert say == va.hata_turleri(bulgular, gt)
     assert say["dogru_dis_yanlis_tani"] == 1 and say["yanlis_alarm"] == 1 and say["kacirilan"] == 1
+
+def test_numara_dusus_resmi_degerlendirmeyle_ayni_ve_derinsiz():
+    """numara_dusus.ap50 src.eval ile aynı sayıyı verir; derinsiz derin çürük GT'sini ve tahminini çıkarır."""
+    from src.eval.dentex_eval import evaluate
+    from src.report.numara_dusus import ap50, derinsiz, numara_basi
+    gt = {"images": [{"id": 1, "file_name": "val_0.png", "width": 500, "height": 300}],
+          "categories_1": [{"id": i, "name": str(i + 1)} for i in range(4)],
+          "categories_2": [{"id": i, "name": str(i + 1)} for i in range(8)],
+          "categories_3": [{"id": 0, "name": "Caries"}, {"id": 1, "name": "Deep Caries"}],
+          "annotations": [{"id": 1, "image_id": 1, "bbox": [10, 10, 50, 80], "area": 4000, "iscrowd": 0,
+                           "category_id_1": 0, "category_id_2": 5, "category_id_3": 0},
+                          {"id": 2, "image_id": 1, "bbox": [200, 10, 50, 80], "area": 4000, "iscrowd": 0,
+                           "category_id_1": 1, "category_id_2": 6, "category_id_3": 1}]}
+    tahmin = [{"image_id": 1, "bbox": a["bbox"], "score": 0.9, **{k: a[k] for k in
+               ("category_id_1", "category_id_2", "category_id_3")}} for a in gt["annotations"]]
+    tahmin.append({"image_id": 1, "bbox": [400, 10, 50, 80], "score": 0.95,
+                   "category_id_1": 2, "category_id_2": 5, "category_id_3": 1})  # yanlış alarm, derin çürük
+    resmi = evaluate(gt, tahmin)
+    benim = ap50(gt, tahmin)
+    assert all(abs(benim[n] - resmi[n]["AP50"]) < 1e-9 for n in ("Quadrant", "Enumeration", "Diagnosis", "Aggregates"))
+    g, p = derinsiz(gt, tahmin)
+    assert [a["id"] for a in g["annotations"]] == [1] and len(p) == 1
+    assert abs(ap50(g, p)["Enumeration"] - 1) < 1e-9
+    assert numara_basi(g, p)[6] == (pytest.approx(1.0), 1) and numara_basi(g, p)[1] == (None, 0)
