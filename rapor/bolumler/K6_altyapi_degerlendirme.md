@@ -1,6 +1,6 @@
 # Altyapı, uçtan uca akış ve DENTEX değerlendirmesi
 
-> Sahibi: K6 · Rapor bölümü (K6-K1) · Sürüm: taslak (2026-12-17); sayılar `results/dentex_test/sonuclar.csv` ile kontrol edildi.
+> Sahibi: K6 · Rapor bölümü (K6-K1) · Sürüm: son hâl (2026-12-20); sayılar `results/dentex_test/sonuclar.csv` ile kontrol edildi.
 > Bu bölümde Tufts röntgeni, maskesi ya da göz haritası içeren görsel yoktur (karar D-17).
 
 ## 1. Amaç
@@ -54,7 +54,7 @@ DENTEX test setine **yalnızca bir kez** bakıldı (karar D-08), 15 Aralık 2026
 
 Kaynak: `results/dentex_test/kosu_kaydi.md`, `results/dentex_test/kosu.log`, `results/veri/sizinti_notu.md`.
 
-**Etiket sorunu ve ekip kararı.** Herkese açık test etiketleri yarışmanın etiketleri değildir: LabelMe biçimindedir, "derin çürük" sınıfı yoktur ve karşılığı olmayan sınıflar vardır (ör. kanal, küretaj). Yarışmanın COCO biçimli test etiketi bulunamadı. Ekip testten önce şunu kararlaştırdı (15 Aralık 2026): yalnızca karşılığı olan üç tanı (çürük, periapikal lezyon, gömülü diş) değerlendirilir; "küretaj" gibi sınıflardaki tahminler yanlış alarm sayılır; "derin çürük" puanlanmaz. Karar test sonucu görüldükten sonra değiştirilmedi.
+**Etiket sorunu ve ekip kararı.** Herkese açık test etiketleri yarışmanın etiketleri değildir: LabelMe biçimindedir, "derin çürük" sınıfı yoktur ve karşılığı olmayan sınıflar vardır (ör. kanal, küretaj). Yarışmanın COCO biçimli test etiketi bulunamadı. Ekip testten önce şunu kararlaştırdı (15 Aralık 2026): yalnızca karşılığı olan üç tanı (çürük, periapikal lezyon, gömülü diş) değerlendirilir; "küretaj" gibi sınıflardaki tahminler yanlış alarm sayılır; "derin çürük" puanlanmaz. Bu son nokta yalnız tanı düzeyi için geçerlidir: kadran ve numara düzeyinde derin çürük tahminleri kendi kadran ve numara sınıfında sayılır ve eşleşecek gerçek kutu olmadığı için çoğu yanlış alarm olur (bölüm 4, val → test düşüşünün kaynağı). Karar test sonucu görüldükten sonra değiştirilmedi.
 
 ## 5. Sonuçlar
 
@@ -119,7 +119,7 @@ Sayılar yan yana okunabilir: bu çalışmada numara düzeyi temel modelin belir
 
 ## 6. Yorum
 
-- **Numaralandırma en zayıf halka.** Numara düzeyinde AP50 (0,328) kadran düzeyinin (0,595) belirgin altındadır. Kadranı bulmak kolay, kadran içindeki dişin sırasını doğru vermek zordur. Bu, tanı düzeyinin de sınırını belirler: tanı kutusu yanlış dişe bağlanırsa raporda numara yanlış olur.
+- **Numara düzeyi en düşük skoru veriyor.** Numara düzeyinde AP50 (0,328) kadran düzeyinin (0,595) belirgin altındadır. Bu fark esas olarak yanlış FDI atamasından gelmiyor: rapor eşiğinde eşleşen 336 bulgunun 15'inde numara yanlış. Düşüşün bir kısmı testte etiketi olmayan derin çürük tahminlerinden kaynaklanıyor (bunlar dışarıda bırakılınca numara AP50 0,348); ayrıca az kutulu numaraların AP'si ortalamayı etkiliyor (bölüm 4, hata türleri ve val → test düşüşünün kaynağı; `results/dentex_hata/hata_turleri_test.csv`, `numara_dusus.csv`). Bu analiz test sonucu görüldükten sonra yapıldı; hiçbir ayar değişmedi.
 - **Sınıflar arasında büyük fark var.** Gömülü diş neredeyse tamamen bulunurken periapikal lezyonların yalnızca beşte biri yakalandı. Tufts'ta da periapikal lezyon duyarlılığı düşüktü (bölüm 6); iki veri setinde aynı zayıf sınıf çıkması, sorunun yalnızca veri kaymasından gelmediğini düşündürür. Bu bir nedensel iddia değildir; sınıf başına eğitim örneği sayısı ve kutu boyutuyla ilişkisi ayrıca incelenmedi.
 - **Son işlem testte de yarar sağlamadı.** Eklenmesi gerekçeli bir tasarım kararıydı (D-05) ve sonuç iki ayrı sette aynı yönde çıktı.
 
@@ -137,7 +137,7 @@ Eğitim ve çıkarım Google Colab'da yapıldı. Veri ve ağırlıklar depoda de
 
 ### Sınırlılıklar
 
-- **Derin çürük puanlanmadı.** Açık test etiketlerinde bu sınıf yok; tanı düzeyi yarışmayla doğrudan kıyaslanamaz.
+- **Derin çürük etiketi yok.** Açık test etiketlerinde bu sınıf yok; tanı düzeyinde puanlanmadı, kadran ve numara düzeyinde bu sınıfın tahminleri çoğunlukla yanlış alarm sayıldı. Tanı düzeyi yarışmayla doğrudan kıyaslanamaz.
 - **Test seti 164 görüntü.** 86 görüntü eğitimle çakıştığı için çıkarıldı. Nadir sınıflarda (periapikal lezyon: 53 kutu) bir kutunun sonucu değiştirmesi mümkündür; güven aralığı hesaplanmadı.
 - **Etiket farkı.** Açık test etiketleri yarışmanınkiyle aynı olmayabilir; kıyas yaklaşık etiketlidir.
 - **Değerlendirme kodu doğrudan sınanmadı.** Resmi konteyner çalıştırılıp sayısal karşılaştırma yapılmadı; eşdeğerlik kodun okunmasına dayanır.

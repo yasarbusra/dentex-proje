@@ -1,6 +1,6 @@
 # Prova planı (taslak)
 
-> **Sahibi:** K6. **Sunum tarihi:** `<sunum tarihi>`. Süreler **15 dakikalık sunum varsayımıdır**; tarih ve süre sınırı belli olunca güncellenir.
+> **Sahibi:** K6. **Sunum tarihi:** 22 Aralık 2026 Salı, 09:30. Süreler **15 dakikalık sunum varsayımıdır**; süre sınırı belli olunca güncellenir.
 > Slayt akışı ve stil: [README.md](README.md).
 
 ## 1. Konuşma sırası ve süreler
@@ -74,8 +74,8 @@ Soru kime ait değilse K6 yanıtlayacak kişiyi söyler.
 
 | Prova | Zaman | Bakılacaklar |
 |---|---|---|
-| 1 | `<sunum tarihi>` − 3 gün | Süre ölçümü, akış, sayıların kaynağı, geçişler |
-| 2 | `<sunum tarihi>` − 1 gün | Son sürümle baştan sona, yedek plan denemesi, sorular |
+| 1 | 21 Aralık Pazartesi (ilk yarı; öneri) | Süre ölçümü, akış, sayıların kaynağı, geçişler |
+| 2 | 21 Aralık Pazartesi (akşam; öneri) | Son sürümle baştan sona, yedek plan denemesi, sorular |
 
 Her provada doldurulur:
 
@@ -92,6 +92,6 @@ Her provada doldurulur:
 
 ## 6. Açık kalanlar
 
-- Sunum tarihi, süre sınırı ve soru-cevap süresi.
+- Süre sınırı, soru-cevap süresi ve 21 Aralık prova saatleri.
 - Yedek paylaşımcının belirlenmesi.
 - Tufts görsellerinin gösterim izni.
