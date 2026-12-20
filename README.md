@@ -156,7 +156,7 @@ Depoyu açtıktan sonra Claude Code'da `/durum` yazın. İlk seferde hangi ekip 
 - Herkes kendi branch'inde (`k<n>/is-adi`) çalışır; `main`'e PR ile girilir.
 - Sahibi olmadığınız dosyayı değiştirmeyin: `python .claude/skills/proje-yoneticisi/scripts/sahiplik.py --kim K<n> --degisenler`
 - Veri, ağırlık (`*.pt`) ve Tufts dosyaları depoya konmaz.
-- Dondurulmuş ağırlıkların (`dis_bulucu_final.pt`, `tani_bulucu_final.pt`) Drive bağlantısı teslimde buraya eklenecek. MD5: diş `07afd2a8fa45b2f62498b928bf28fe09`, tanı `70977ef451af490419dd150ce74cc803` (`results/dis_bulucu/final_agirlik.md`, `results/tani_bulucu/final_agirlik.md`).
+- Dondurulmuş ağırlıkların (`dis_bulucu_final.pt`, `tani_bulucu_final.pt`) Drive bağlantıları: [dis_bulucu_final.pt](https://drive.google.com/file/d/1OwLg8m6jXtuEv-KSMS25D5aF7Bt-9WKy/view?usp=drive_link), [tani_bulucu_final.pt](https://drive.google.com/file/d/1M3nFkEMlQVv_4REFJUtgdDHGdIf-9VpT/view?usp=drive_link). İndirdikten sonra MD5'i karşılaştırın: diş `07afd2a8fa45b2f62498b928bf28fe09`, tanı `70977ef451af490419dd150ce74cc803` (`results/dis_bulucu/final_agirlik.md`, `results/tani_bulucu/final_agirlik.md`).
 - DENTEX test seti yalnızca nihai koşuda, bir kez, K6 tarafından kullanıldı (15 Aralık, `results/dentex_test/`). Sonuca bakılarak eşik, ağırlık ya da ölçüt değiştirilmez.
 
 ## Atıflar

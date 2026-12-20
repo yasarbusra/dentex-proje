@@ -60,7 +60,7 @@ Kural: rapordaki ve sunumdaki her sayının bir CSV satırına (ya da CSV'den bi
 | Depo | tamam | `README.md` içindeki yerel bağlantılarda kırık yok | — |
 | Depoda Tufts görseli | yok | Adında `tufts` geçen görsel yok; `results/` görselleri (`gorsel_kontrol`, `ornekler_val`, `clahe_ornekler` hariç) ile iki `.pptx` içindeki görseller gözle bakıldı, Tufts röntgeni yok (Tufts grafikleri yalnız sayısal) | — |
 | Depoda ağırlık / dizi / arşiv | yok | `git ls-files`: `.pt`, `.pth`, `.onnx`, `.npy`, `.zip` yok | — |
-| Ağırlık bağlantısı | **eksik** | `README.md`'de MD5'ler var, Drive bağlantısı yok | K6 |
+| Ağırlık bağlantısı | tamam | `README.md`'de iki Drive bağlantısı ve MD5 (20 Aralık); dosya adları bağlantılardan doğrulandı, indirip MD5 karşılaştırılmadı | — |
 | Sonuç tabloları | tamam | `results/` altında; DENTEX test `results/dentex_test/sonuclar.csv`, Tufts `results/tufts/` | — |
 | Örnek raporlar | tamam | `ornek_rapor.json` ve `ornek_rapor_val_0.json` `rapor_dogrula`'dan geçti | — |
 | Hata görselleri | **kısmen** | DENTEX val 20 örnek (`results/dentex_hata/ornekler_val/`); test örnekleri (K3-E1/E3) yok; Tufts panelleri Drive'da, burada doğrulanamadı | K3 |
