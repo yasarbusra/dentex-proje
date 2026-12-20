@@ -278,3 +278,15 @@ def test_numara_dusus_resmi_degerlendirmeyle_ayni_ve_derinsiz():
     assert [a["id"] for a in g["annotations"]] == [1] and len(p) == 1
     assert abs(ap50(g, p)["Enumeration"] - 1) < 1e-9
     assert numara_basi(g, p)[6] == (pytest.approx(1.0), 1) and numara_basi(g, p)[1] == (None, 0)
+
+
+def test_ana_rapor_gondermeleri_ve_uretim():
+    """Bölüm içi gönderme çevrilir; düz sayı ve başka belgeye gönderme değişmez; ana rapor hatasız üretilir."""
+    from src.report.ana_rapor import gonderme_cevir, uret
+    harita = {"4.2": "8.4.2", "4": "8.4", "8.6": "4.8.6"}
+    log = []
+    out = gonderme_cevir(["bkz. §4.2 ve (8.6); (7 görüntü), (1) madde", "test planı §4 madde 4", "`a.md` §4"],
+                         harita, "x.md", log)
+    assert out == ["bkz. §8.4.2 ve (4.8.6); (7 görüntü), (1) madde", "test planı §4 madde 4", "`a.md` §4"]
+    metin = uret()
+    assert "## 9. Sınırlılıklar" in metin and "Tablo X" not in metin and "Şekil X" not in metin
