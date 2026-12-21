@@ -1,6 +1,6 @@
 import re,glob
 p='makale/makale_taslak.md'; s=open(p,encoding='utf-8').read()
-govde,kay=s.split('## 6. Kaynaklar\n\n'); refs=kay.strip().split('\n\n')
+govde,kay=s.split('## Kaynaklar\n\n'); refs=kay.strip().split('\n\n')
 ilk=[]
 for n in re.findall(r'\[(\d+)\]',govde):
     if int(n) not in ilk: ilk.append(int(n))
