@@ -9,21 +9,21 @@
 
 ## Akış ve slayt bütçesi
 
-Sunum **22 Aralık 2026 Salı, 09:30**; süre sınırı **henüz belli değil**. Aşağıdaki süreler **15 dakika varsayımıdır**; sınır netleşince bu tablo ve konuşmacı notları güncellenir.
+Sunum **22 Aralık 2026 Salı, 09:30**; süre sınırı **henüz belli değil**. Aşağıdaki süreler **18 dakika varsayımıdır** (makaledeki yeni görseller için slayt 7, 9 ve 11 eklenmeden önce 15 dakikaydı); sınır netleşince bu tablo ve konuşmacı notları güncellenir.
 
 | Slayt | Bölüm | Sunan | Süre (varsayım) |
 |---|---|---|---|
 | 1 | Kapak | K6 | 0,5 dk |
 | 2 | Araştırma soruları (S1–S3) | K6 | 1,5 dk |
 | 3–4 | Veri | K1 | 2 dk |
-| 5–6 | Diş bulucu ve numaralandırma | K2 | 2 dk |
-| 7–8 | Tanı ve dental rapor | K3 | 2 dk |
-| 9–10 | Tufts dış test | K4 | 2 dk |
-| 11–12 | Göz analizi | K5 | 2 dk |
-| 13 | Sonuç ve sınırlılıklar | K6 | 2,5 dk |
-| 14 | Atıflar | K6 | 0,5 dk |
+| 5–7 | Diş bulucu, numaralandırma ve eğitim eğrileri | K2 | 3 dk |
+| 8–11 | Tanı, rapor eşiği, dental rapor ve hata örnekleri | K3 | 4 dk |
+| 12–13 | Tufts dış test | K4 | 2 dk |
+| 14–15 | Göz analizi | K5 | 2 dk |
+| 16 | Sonuç ve sınırlılıklar | K6 | 2,5 dk |
+| 17 | Atıflar | K6 | 0,5 dk |
 
-Kişi başına en çok 2 slayt.
+Kişi başına en çok 2 slayt kuralı K2 (3) ve K3 (4) için aşıldı; slayt 7, 9 ve 11 makaledeki Şekil 7, 9–10 ve 16'dır. Süre sınırı 15 dakikaysa K3 slayt 9'u ve 11'i, K2 slayt 7'yi yedeğe alır.
 
 ## Görsel stil
 

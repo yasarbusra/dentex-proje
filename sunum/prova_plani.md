@@ -1,6 +1,6 @@
 # Prova planı (taslak)
 
-> **Sahibi:** K6. **Sunum tarihi:** 22 Aralık 2026 Salı, 09:30. Süreler **15 dakikalık sunum varsayımıdır**; süre sınırı belli olunca güncellenir.
+> **Sahibi:** K6. **Sunum tarihi:** 22 Aralık 2026 Salı, 09:30. Süreler **18 dakikalık sunum varsayımıdır**; süre sınırı belli olunca güncellenir.
 > Slayt akışı ve stil: [README.md](README.md).
 
 ## 1. Konuşma sırası ve süreler
@@ -10,16 +10,16 @@
 | 1 | 1 | Kapak | K6 | 0,5 dk | 0:30 |
 | 2 | 2 | Araştırma soruları | K6 | 1,5 dk | 2:00 |
 | 3 | 3–4 | Veri | K1 | 2 dk | 4:00 |
-| 4 | 5–6 | Diş bulucu ve numaralandırma | K2 | 2 dk | 6:00 |
-| 5 | 7–8 | Tanı ve dental rapor | K3 | 2 dk | 8:00 |
-| 6 | 9–10 | Tufts dış test | K4 | 2 dk | 10:00 |
-| 7 | 11–12 | Göz analizi | K5 | 2 dk | 12:00 |
-| 8 | 13 | Sonuç ve sınırlılıklar | K6 | 2,5 dk | 14:30 |
-| 9 | 14 | Atıflar | K6 | 0,5 dk | 15:00 |
+| 4 | 5–7 | Diş bulucu, numaralandırma, eğitim eğrileri | K2 | 3 dk | 7:00 |
+| 5 | 8–11 | Tanı, rapor eşiği, dental rapor, hata örnekleri | K3 | 4 dk | 11:00 |
+| 6 | 12–13 | Tufts dış test | K4 | 2 dk | 13:00 |
+| 7 | 14–15 | Göz analizi | K5 | 2 dk | 15:00 |
+| 8 | 16 | Sonuç ve sınırlılıklar | K6 | 2,5 dk | 17:30 |
+| 9 | 17 | Atıflar | K6 | 0,5 dk | 18:00 |
 
-Soru-cevap süresi bu 15 dakikaya dahil değildir (varsayım).
+Soru-cevap süresi bu 18 dakikaya dahil değildir (varsayım).
 
-K2'nin 5–6 numaralı slaytlarına ek bir **yedek slaytı** var; akışta gösterilmez, yalnızca soru gelirse açılır.
+Slayt 7, 9 ve 11 makaledeki yeni görsellerdir (Şekil 7, 9–10, 16). Süre sınırı 15 dakikaysa bu üçü yedeğe alınır (akışta gösterilmez, yalnızca soru gelirse açılır).
 
 ## 2. Geçiş cümleleri
 
