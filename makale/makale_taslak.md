@@ -1,6 +1,6 @@
-# Panoramik Röntgenlerde Diş Numaralandırma ve Tanı: Dış Test ve Uzman Göz Verisiyle Karşılaştırma
+# Panoramik Röntgenlerde Diş Numaralandırma ve Tanı: Dış Test ve Uzman Göz Verisiyle Değerlendirme
 
-:: *Tooth Numbering and Diagnosis in Panoramic Radiographs: External Testing and Comparison with Expert Gaze Data*
+:: *Tooth Numbering and Diagnosis in Panoramic Radiographs: Evaluation with External Testing and Expert Gaze Data*
 
 :: **Büşra Yaşar, İkbal Kuga, Mehmet Emre Erdoğan, Alaattin Emre Erkuş, Kübra Tüten, Furkan Kızıltoprak**
 
